@@ -1,0 +1,17 @@
+{
+  "generado": "2026-12-11T12:10:41+00:00",
+  "duracion_s": 566.3,
+  "python": "3.13.15",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.10.0",
+  "shap": "0.54.1",
+  "sha256_secom_data": "20f0e7ee434f7dcbae0eea9ffff009a2b57f42d6b0dc9a5bd4f00782c0a3374c",
+  "detectores_recalculados": [
+    "Isolation Forest",
+    "Mahalanobis",
+    "Error PCA"
+  ],
+  "autoencoder_recalculado": false,
+  "caso_unidad": 634
+}

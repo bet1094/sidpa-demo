@@ -1,0 +1,591 @@
+sensor,ausencias_%,desv_tipica,estado
+sensor_000,0.41,72.4618090297368,Conservado
+sensor_001,0.41,81.03347634871051,Conservado
+sensor_002,0.96,29.391944450708632,Conservado
+sensor_003,0.96,447.9849479781441,Conservado
+sensor_004,0.96,58.3386749692009,Conservado
+sensor_005,0.96,0.0,Sin variabilidad
+sensor_006,0.96,6.317479957547951,Conservado
+sensor_007,0.62,0.009261872097018755,Conservado
+sensor_008,0.14,0.07478316852261246,Conservado
+sensor_009,0.14,0.015206784481365625,Conservado
+sensor_010,0.14,0.009249252171340478,Conservado
+sensor_011,0.14,0.012612490323633393,Conservado
+sensor_012,0.14,3.2996509177337265,Conservado
+sensor_013,0.21,0.0,Sin variabilidad
+sensor_014,0.21,2.793905836052143,Conservado
+sensor_015,0.21,17.71133278838309,Conservado
+sensor_016,0.21,2.4835354619724734,Conservado
+sensor_017,0.21,0.012344583866537301,Conservado
+sensor_018,0.21,2.795719726031603,Conservado
+sensor_019,0.62,0.2248686079029101,Conservado
+sensor_020,0.0,0.01687796256845148,Conservado
+sensor_021,0.07,593.7987686616148,Conservado
+sensor_022,0.07,279.78002244286,Conservado
+sensor_023,0.07,1375.6439629865126,Conservado
+sensor_024,0.07,2936.246798462382,Conservado
+sensor_025,0.07,0.17075213952920176,Conservado
+sensor_026,0.07,0.17317726053092902,Conservado
+sensor_027,0.07,1.2067264064222765,Redundante
+sensor_028,0.07,3.453360914645812,Conservado
+sensor_029,0.07,0.41026366144643334,Conservado
+sensor_030,0.07,0.032989524285203894,Conservado
+sensor_031,0.07,0.5405456424955843,Conservado
+sensor_032,0.07,1.9390094906697126,Conservado
+sensor_033,0.07,1.2265800859225726,Conservado
+sensor_034,0.07,1.1785503027313253,Conservado
+sensor_035,0.07,2.6214649388483875,Conservado
+sensor_036,0.07,1.1785509678495592,Redundante
+sensor_037,0.07,0.30543006492463987,Conservado
+sensor_038,0.07,0.4242684570017001,Conservado
+sensor_039,0.07,1.8218965700790006,Conservado
+sensor_040,1.64,23.84658248587885,Conservado
+sensor_041,1.64,2.425804643551322,Conservado
+sensor_042,0.07,0.0,Sin variabilidad
+sensor_043,0.07,6.270188077180444,Conservado
+sensor_044,0.07,0.17625611428638077,Conservado
+sensor_045,0.07,7.80976877535137,Conservado
+sensor_046,0.07,12.214129534688992,Conservado
+sensor_047,0.07,0.19034109899217352,Conservado
+sensor_048,0.07,4.510793464363277,Conservado
+sensor_049,0.07,0.0,Sin variabilidad
+sensor_050,0.07,8.708733665046621,Conservado
+sensor_051,0.07,60.65929684085189,Conservado
+sensor_052,0.07,0.0,Sin variabilidad
+sensor_053,0.21,0.05615577511615546,Conservado
+sensor_054,0.21,0.060625651635821926,Conservado
+sensor_055,0.21,25.401982127593723,Conservado
+sensor_056,0.21,0.006913717827107929,Conservado
+sensor_057,0.21,0.004157397996505199,Conservado
+sensor_058,0.21,0.08553171920018171,Conservado
+sensor_059,0.48,9.313120881760621,Conservado
+sensor_060,0.41,6.055208617426642,Conservado
+sensor_061,0.41,0.26942833739426864,Conservado
+sensor_062,0.41,8.502703227748151,Conservado
+sensor_063,0.48,7.067502133252002,Conservado
+sensor_064,0.48,4.729374695078945,Conservado
+sensor_065,0.48,6.9511833111391255,Conservado
+sensor_066,0.41,11.5875470887993,Conservado
+sensor_067,0.41,271.32121286803596,Conservado
+sensor_068,0.41,3.970156500699164,Conservado
+sensor_069,0.41,0.0,Sin variabilidad
+sensor_070,0.41,9.508010590671613,Conservado
+sensor_071,0.41,31.19679076879557,Conservado
+sensor_072,51.81,18.924114506781905,Exceso de ausencias
+sensor_073,51.81,18.396295222718646,Exceso de ausencias
+sensor_074,0.41,0.10991423701673265,Conservado
+sensor_075,1.64,0.021393207796837045,Conservado
+sensor_076,1.64,0.03305060484658637,Conservado
+sensor_077,1.64,0.03117997868251186,Conservado
+sensor_078,1.64,0.04775647096256493,Conservado
+sensor_079,1.64,0.022847846491149723,Conservado
+sensor_080,1.64,0.048555761235403484,Conservado
+sensor_081,1.64,0.016866198714039042,Conservado
+sensor_082,1.64,0.03613937716814478,Conservado
+sensor_083,0.07,0.5143760158577544,Conservado
+sensor_084,0.82,0.005083863980971503,Conservado
+sensor_085,85.3,0.002917652469994697,Exceso de ausencias
+sensor_086,0.0,0.03759414260162862,Conservado
+sensor_087,0.0,0.011883662121597237,Conservado
+sensor_088,0.0,53.50905201889311,Conservado
+sensor_089,3.42,0.04327830917576684,Conservado
+sensor_090,3.42,401.11437534733864,Conservado
+sensor_091,0.41,0.0888216674496504,Conservado
+sensor_092,0.14,0.003252678806910668,Conservado
+sensor_093,0.14,0.003008312838406834,Conservado
+sensor_094,0.41,0.0001760407347884473,Sin variabilidad
+sensor_095,0.41,0.00010384497013026214,Sin variabilidad
+sensor_096,0.41,0.22250116956197238,Conservado
+sensor_097,0.41,0.0,Sin variabilidad
+sensor_098,0.41,0.433743471723873,Conservado
+sensor_099,0.41,0.058141467067329575,Conservado
+sensor_100,0.41,0.00034874367645893286,Sin variabilidad
+sensor_101,0.41,0.00022488026686426626,Sin variabilidad
+sensor_102,0.41,0.06219816943472346,Conservado
+sensor_103,0.14,0.0029946019634699075,Conservado
+sensor_104,0.14,0.000788183514012049,Sin variabilidad
+sensor_105,0.41,0.0032264133233270258,Redundante
+sensor_106,0.41,0.0029866936938130534,Redundante
+sensor_107,0.41,0.08688305253038431,Conservado
+sensor_108,0.41,0.08674267087678325,Conservado
+sensor_109,64.52,0.008929022754381163,Exceso de ausencias
+sensor_110,64.52,1.90562616431673,Exceso de ausencias
+sensor_111,64.52,2.1300711822317036,Exceso de ausencias
+sensor_112,46.62,0.05103463010424921,Conservado
+sensor_113,0.0,0.012188352830521169,Conservado
+sensor_114,0.0,0.0014883626163318862,Conservado
+sensor_115,0.0,49.06200732790415,Conservado
+sensor_116,0.0,0.009534698846682179,Conservado
+sensor_117,0.0,6.703733788619903,Conservado
+sensor_118,1.64,0.008173590701139585,Conservado
+sensor_119,0.0,0.009068913195046413,Conservado
+sensor_120,0.0,0.12403581794302398,Conservado
+sensor_121,0.62,0.0996446761616282,Conservado
+sensor_122,0.62,0.9134472788971219,Conservado
+sensor_123,0.62,0.10834988725478441,Conservado
+sensor_124,0.62,0.11363480051880101,Conservado
+sensor_125,0.62,0.2831529056483139,Conservado
+sensor_126,0.62,0.2519965560553522,Conservado
+sensor_127,0.62,0.13698751261632197,Redundante
+sensor_128,0.62,0.268900349106975,Conservado
+sensor_129,0.62,1.236553696326795,Conservado
+sensor_130,0.62,0.08356695385539331,Conservado
+sensor_131,0.62,0.0022644825006245557,Conservado
+sensor_132,0.55,0.05274891183555385,Conservado
+sensor_133,0.55,6.572376731844892,Conservado
+sensor_134,0.55,3.0141210292949423,Conservado
+sensor_135,0.34,57.39055837197914,Conservado
+sensor_136,0.41,53.942755405054946,Conservado
+sensor_137,0.41,52.56431474178414,Conservado
+sensor_138,0.96,12.266020252781745,Conservado
+sensor_139,0.96,262.5391284595921,Conservado
+sensor_140,0.96,524.7621810113333,Redundante
+sensor_141,0.96,0.0,Sin variabilidad
+sensor_142,0.96,3.636160641434121,Conservado
+sensor_143,0.62,0.0013012537553063021,Conservado
+sensor_144,0.14,0.061358922547362235,Conservado
+sensor_145,0.14,0.027081167888337438,Conservado
+sensor_146,0.14,0.022153407318816754,Conservado
+sensor_147,0.14,0.02796889907658247,Conservado
+sensor_148,0.14,19.37916071504437,Redundante
+sensor_149,0.21,0.0,Sin variabilidad
+sensor_150,0.21,3.2455324368870495,Conservado
+sensor_151,0.21,32.05911086705771,Conservado
+sensor_152,0.21,24.181141359912026,Redundante
+sensor_153,0.21,0.00948295617959797,Conservado
+sensor_154,0.21,5.366932535076697,Conservado
+sensor_155,0.62,1.1604553839135412,Conservado
+sensor_156,0.0,0.08138978644897249,Conservado
+sensor_157,91.11,0.040466581845679854,Exceso de ausencias
+sensor_158,91.11,409.357936021359,Exceso de ausencias
+sensor_159,0.07,940.047001720458,Conservado
+sensor_160,0.07,549.4788542661815,Conservado
+sensor_161,0.07,4293.509194741622,Conservado
+sensor_162,0.07,6611.570065992546,Conservado
+sensor_163,0.07,0.11360563259438432,Conservado
+sensor_164,0.07,0.2228658838038892,Conservado
+sensor_165,0.07,0.37384854535538686,Redundante
+sensor_166,0.07,1.0079491190735947,Conservado
+sensor_167,0.07,0.6172302886080302,Conservado
+sensor_168,0.07,0.04732521621185562,Conservado
+sensor_169,0.07,0.19833454841593737,Conservado
+sensor_170,0.07,0.1564059972292404,Conservado
+sensor_171,0.07,0.06112334357500095,Conservado
+sensor_172,0.07,0.07176647103768899,Conservado
+sensor_173,0.07,0.0962872110034897,Conservado
+sensor_174,0.07,0.07177032461219306,Redundante
+sensor_175,0.07,0.11698342173149189,Conservado
+sensor_176,0.07,0.07497542266732633,Conservado
+sensor_177,0.07,0.2831934945299756,Conservado
+sensor_178,1.64,0.0,Sin variabilidad
+sensor_179,0.07,0.0,Sin variabilidad
+sensor_180,0.07,3.336431492583946,Conservado
+sensor_181,0.07,0.22633335723441492,Conservado
+sensor_182,0.07,4.2300071481171235,Conservado
+sensor_183,0.07,6.871059320473851,Conservado
+sensor_184,0.07,0.11257337714887725,Conservado
+sensor_185,0.07,7.409913392238535,Conservado
+sensor_186,0.07,0.0,Sin variabilidad
+sensor_187,0.07,8.841885782993783,Conservado
+sensor_188,0.07,21.68433947133438,Conservado
+sensor_189,0.07,0.0,Sin variabilidad
+sensor_190,0.21,0.0,Sin variabilidad
+sensor_191,0.21,0.0,Sin variabilidad
+sensor_192,0.21,0.0,Sin variabilidad
+sensor_193,0.21,0.0,Sin variabilidad
+sensor_194,0.21,0.0,Sin variabilidad
+sensor_195,0.21,0.37362727131498413,Conservado
+sensor_196,0.48,14.281051907094515,Conservado
+sensor_197,0.41,9.932298795134892,Conservado
+sensor_198,0.41,0.503009704645845,Conservado
+sensor_199,0.41,15.083724280739998,Conservado
+sensor_200,0.48,8.145175862019329,Conservado
+sensor_201,0.48,5.033113182855204,Conservado
+sensor_202,0.48,14.761839614099394,Conservado
+sensor_203,0.41,16.662633484630792,Conservado
+sensor_204,0.41,523.3044851077744,Conservado
+sensor_205,0.41,11.290640005623933,Conservado
+sensor_206,0.41,0.05239625170622461,Redundante
+sensor_207,0.41,17.0051377658269,Conservado
+sensor_208,0.41,28.11943838431984,Conservado
+sensor_209,0.41,1.209043508121133,Redundante
+sensor_210,1.64,0.0390249144644069,Conservado
+sensor_211,1.64,0.024151843814350107,Conservado
+sensor_212,1.64,0.031867803026798425,Conservado
+sensor_213,1.64,0.052588926249003,Conservado
+sensor_214,1.64,0.057906094838026285,Conservado
+sensor_215,1.64,0.030558270563339433,Conservado
+sensor_216,1.64,0.025620836754713525,Conservado
+sensor_217,1.64,0.046875092221829735,Conservado
+sensor_218,0.07,1.1700535013544076,Conservado
+sensor_219,0.82,0.001657185998632772,Conservado
+sensor_220,85.3,0.0020056285718616416,Exceso de ausencias
+sensor_221,0.0,0.022893562274323348,Conservado
+sensor_222,0.0,0.05183827586150313,Conservado
+sensor_223,0.0,56.20768311494836,Conservado
+sensor_224,3.42,0.06837974199715861,Conservado
+sensor_225,3.42,431.4141121011757,Conservado
+sensor_226,0.41,0.0,Sin variabilidad
+sensor_227,0.14,0.010650342051317268,Conservado
+sensor_228,0.14,0.010871441890079419,Conservado
+sensor_229,0.41,0.0,Sin variabilidad
+sensor_230,0.41,0.0,Sin variabilidad
+sensor_231,0.41,0.0,Sin variabilidad
+sensor_232,0.41,0.0,Sin variabilidad
+sensor_233,0.41,0.0,Sin variabilidad
+sensor_234,0.41,0.0,Sin variabilidad
+sensor_235,0.41,0.0,Sin variabilidad
+sensor_236,0.41,0.0,Sin variabilidad
+sensor_237,0.41,0.0,Sin variabilidad
+sensor_238,0.14,0.0016884661388316886,Conservado
+sensor_239,0.14,0.0014266693345001476,Conservado
+sensor_240,0.41,0.0,Sin variabilidad
+sensor_241,0.41,0.0,Sin variabilidad
+sensor_242,0.41,0.0,Sin variabilidad
+sensor_243,0.41,0.0,Sin variabilidad
+sensor_244,64.52,0.0870287960439642,Exceso de ausencias
+sensor_245,64.52,4.45135128251292,Exceso de ausencias
+sensor_246,64.52,10.328768058926922,Exceso de ausencias
+sensor_247,46.62,0.06685319751631595,Conservado
+sensor_248,0.0,0.05013912866743123,Conservado
+sensor_249,0.0,0.014214499646162428,Redundante
+sensor_250,0.0,55.29218815845916,Conservado
+sensor_251,0.0,0.03874120317104811,Conservado
+sensor_252,0.0,66.60245680750629,Redundante
+sensor_253,1.64,0.02226435643927009,Conservado
+sensor_254,0.0,0.009188721344450146,Conservado
+sensor_255,0.0,0.1212972006474221,Conservado
+sensor_256,0.62,0.0,Sin variabilidad
+sensor_257,0.62,0.0,Sin variabilidad
+sensor_258,0.62,0.0,Sin variabilidad
+sensor_259,0.62,0.0,Sin variabilidad
+sensor_260,0.62,0.0,Sin variabilidad
+sensor_261,0.62,0.0,Sin variabilidad
+sensor_262,0.62,0.0,Sin variabilidad
+sensor_263,0.62,0.0,Sin variabilidad
+sensor_264,0.62,0.0,Sin variabilidad
+sensor_265,0.62,0.0,Sin variabilidad
+sensor_266,0.62,0.0,Sin variabilidad
+sensor_267,0.55,0.029434048060721398,Conservado
+sensor_268,0.55,7.331753595168699,Conservado
+sensor_269,0.55,1.1485560893867326,Conservado
+sensor_270,0.34,8.303769837978884,Conservado
+sensor_271,0.41,17.843946298747877,Redundante
+sensor_272,0.41,17.837950196286062,Redundante
+sensor_273,0.96,3.8257216004221077,Conservado
+sensor_274,0.96,85.4734565951262,Redundante
+sensor_275,0.96,174.89523038599626,Redundante
+sensor_276,0.96,0.0,Sin variabilidad
+sensor_277,0.96,1.2254104716460188,Redundante
+sensor_278,0.62,0.0003448439251748348,Sin variabilidad
+sensor_279,0.14,0.020252892727816194,Redundante
+sensor_280,0.14,0.006612833488338349,Redundante
+sensor_281,0.14,0.005622428210040253,Redundante
+sensor_282,0.14,0.008812519073949142,Redundante
+sensor_283,0.14,6.064804674711069,Redundante
+sensor_284,0.21,0.0,Sin variabilidad
+sensor_285,0.21,0.9651264478921363,Redundante
+sensor_286,0.21,10.098183753188675,Redundante
+sensor_287,0.21,7.6446783076989755,Redundante
+sensor_288,0.21,0.002974224171429573,Redundante
+sensor_289,0.21,1.6579229651570793,Redundante
+sensor_290,0.62,0.28017955579381015,Redundante
+sensor_291,0.0,0.02625838238049208,Redundante
+sensor_292,91.11,0.011720096344246736,Exceso de ausencias
+sensor_293,91.11,138.11044216526153,Exceso de ausencias
+sensor_294,0.07,453.6823142546616,Redundante
+sensor_295,0.07,269.84278853119963,Redundante
+sensor_296,0.07,1998.9205394564258,Redundante
+sensor_297,0.07,3252.8940849977566,Redundante
+sensor_298,0.07,0.05953227053964078,Redundante
+sensor_299,0.07,0.12038401600991652,Redundante
+sensor_300,0.07,0.2013484729306987,Redundante
+sensor_301,0.07,0.30958565380798964,Redundante
+sensor_302,0.07,0.19246758761786756,Redundante
+sensor_303,0.07,0.014430236813057109,Redundante
+sensor_304,0.07,0.0650264615080703,Redundante
+sensor_305,0.07,0.05727058255963266,Redundante
+sensor_306,0.07,0.025576121029514773,Redundante
+sensor_307,0.07,0.027683987027638902,Redundante
+sensor_308,0.07,0.033782808097982606,Redundante
+sensor_309,0.07,0.02768635234087077,Redundante
+sensor_310,0.07,0.04381819237680019,Redundante
+sensor_311,0.07,0.028743360220929028,Redundante
+sensor_312,0.07,0.11738302116122351,Redundante
+sensor_313,1.64,0.0,Sin variabilidad
+sensor_314,1.64,0.0,Sin variabilidad
+sensor_315,0.07,0.0,Sin variabilidad
+sensor_316,0.07,1.0240563823679751,Conservado
+sensor_317,0.07,0.07279827322070194,Redundante
+sensor_318,0.07,1.2322938343995125,Redundante
+sensor_319,0.07,2.188710450968731,Redundante
+sensor_320,0.07,0.032607134509841144,Redundante
+sensor_321,0.07,2.182831759829043,Redundante
+sensor_322,0.07,0.0,Sin variabilidad
+sensor_323,0.07,2.5858511954409362,Redundante
+sensor_324,0.07,6.607386126787005,Redundante
+sensor_325,0.07,0.0,Sin variabilidad
+sensor_326,0.21,0.0,Sin variabilidad
+sensor_327,0.21,0.0,Sin variabilidad
+sensor_328,0.21,0.0,Sin variabilidad
+sensor_329,0.21,0.0,Sin variabilidad
+sensor_330,0.21,0.0,Sin variabilidad
+sensor_331,0.21,0.06157225454812308,Conservado
+sensor_332,0.48,5.4972775862173275,Redundante
+sensor_333,0.41,3.289561685455994,Redundante
+sensor_334,0.41,0.16120953856916279,Redundante
+sensor_335,0.41,5.642178438388444,Redundante
+sensor_336,0.48,7.391088037700828,Conservado
+sensor_337,0.48,1.4562487617587772,Redundante
+sensor_338,0.48,5.74973300587575,Redundante
+sensor_339,0.41,6.040010852012612,Redundante
+sensor_340,0.41,236.66349773020843,Redundante
+sensor_341,0.41,3.5575414756029065,Redundante
+sensor_342,0.41,0.011715801881511823,Redundante
+sensor_343,0.41,5.321772432102316,Redundante
+sensor_344,0.41,8.916354794603574,Redundante
+sensor_345,51.81,18.026486682288436,Exceso de ausencias
+sensor_346,51.81,17.559298299798424,Exceso de ausencias
+sensor_347,0.41,0.36453906180830176,Redundante
+sensor_348,1.64,0.01034567949904075,Redundante
+sensor_349,1.64,0.010230908538418581,Redundante
+sensor_350,1.64,0.014459060614937366,Redundante
+sensor_351,1.64,0.024271297803371505,Redundante
+sensor_352,1.64,0.01344590344175062,Redundante
+sensor_353,1.64,0.015522088075248991,Redundante
+sensor_354,1.64,0.012996859680975206,Redundante
+sensor_355,1.64,0.022516521256975768,Redundante
+sensor_356,0.07,0.3857799077244081,Conservado
+sensor_357,0.82,0.0005052323859152897,Sin variabilidad
+sensor_358,85.3,0.00039095511643224624,Exceso de ausencias
+sensor_359,0.0,0.006909409330402063,Redundante
+sensor_360,0.0,0.01774759384130058,Redundante
+sensor_361,0.0,17.366791204794776,Redundante
+sensor_362,3.42,0.020704397975196916,Redundante
+sensor_363,3.42,137.8260292044547,Redundante
+sensor_364,0.41,0.0,Sin variabilidad
+sensor_365,0.14,0.002580655274736152,Redundante
+sensor_366,0.14,0.0023864872702763487,Redundante
+sensor_367,0.41,0.0026573652654484823,Conservado
+sensor_368,0.41,0.002115584974847624,Conservado
+sensor_369,0.41,0.0,Sin variabilidad
+sensor_370,0.41,0.0,Sin variabilidad
+sensor_371,0.41,0.0,Sin variabilidad
+sensor_372,0.41,0.0,Sin variabilidad
+sensor_373,0.41,0.0,Sin variabilidad
+sensor_374,0.41,0.0,Sin variabilidad
+sensor_375,0.41,0.0,Sin variabilidad
+sensor_376,0.14,0.0005294501039224397,Sin variabilidad
+sensor_377,0.14,0.00046338030943059437,Sin variabilidad
+sensor_378,0.41,0.0,Sin variabilidad
+sensor_379,0.41,0.0,Sin variabilidad
+sensor_380,0.41,0.0,Sin variabilidad
+sensor_381,0.41,0.0,Sin variabilidad
+sensor_382,64.52,0.027501889576243162,Exceso de ausencias
+sensor_383,64.52,1.3773740257650167,Exceso de ausencias
+sensor_384,64.52,3.2579175039920725,Exceso de ausencias
+sensor_385,46.62,0.014656893561559386,Conservado
+sensor_386,0.0,0.015788011333936078,Redundante
+sensor_387,0.0,0.004499277632993934,Redundante
+sensor_388,0.0,17.38109976046992,Redundante
+sensor_389,0.0,0.012217090448647704,Redundante
+sensor_390,0.0,21.036356615434105,Redundante
+sensor_391,1.64,0.006682273492001228,Redundante
+sensor_392,0.0,0.002972649747160835,Redundante
+sensor_393,0.0,0.03876030794650248,Redundante
+sensor_394,0.62,0.0,Sin variabilidad
+sensor_395,0.62,0.0,Sin variabilidad
+sensor_396,0.62,0.0,Sin variabilidad
+sensor_397,0.62,0.0,Sin variabilidad
+sensor_398,0.62,0.0,Sin variabilidad
+sensor_399,0.62,0.0,Sin variabilidad
+sensor_400,0.62,0.0,Sin variabilidad
+sensor_401,0.62,0.0,Sin variabilidad
+sensor_402,0.62,0.0,Sin variabilidad
+sensor_403,0.62,0.0,Sin variabilidad
+sensor_404,0.62,0.0,Sin variabilidad
+sensor_405,0.55,0.010643153770774261,Redundante
+sensor_406,0.55,2.8075385030243245,Redundante
+sensor_407,0.55,0.3652289261128133,Redundante
+sensor_408,0.34,2.5699307558224707,Redundante
+sensor_409,0.41,1.7765697521129744,Redundante
+sensor_410,0.41,2.135016127550421,Redundante
+sensor_411,0.96,0.5492428181792067,Redundante
+sensor_412,0.96,18.389793741452117,Conservado
+sensor_413,0.96,48.651812887937936,Conservado
+sensor_414,0.96,0.0,Sin variabilidad
+sensor_415,0.96,4.06143245343305,Redundante
+sensor_416,0.62,1.0503399909355218,Redundante
+sensor_417,0.14,4.053595661125646,Redundante
+sensor_418,0.14,288.0532930594889,Conservado
+sensor_419,0.14,326.85124541359266,Conservado
+sensor_420,0.14,3.1544606956664856,Redundante
+sensor_421,0.14,7.144110108774576,Redundante
+sensor_422,0.21,0.0,Sin variabilidad
+sensor_423,0.21,32.44731043097948,Conservado
+sensor_424,0.21,6.53899298496,Redundante
+sensor_425,0.21,23.971538727134636,Redundante
+sensor_426,0.21,1.0111168300527789,Redundante
+sensor_427,0.21,3.122146339074129,Redundante
+sensor_428,0.62,10.9947830689046,Redundante
+sensor_429,0.0,6.6257602604831,Redundante
+sensor_430,0.07,31.478628006471713,Conservado
+sensor_431,0.07,31.835783260767776,Conservado
+sensor_432,0.07,127.05667503591245,Conservado
+sensor_433,0.07,223.28710463340846,Conservado
+sensor_434,0.07,29.210510274854126,Conservado
+sensor_435,0.07,29.35049039872497,Redundante
+sensor_436,0.07,29.507059441445797,Redundante
+sensor_437,0.07,1.4187165881878723,Redundante
+sensor_438,0.07,33.256218929766504,Conservado
+sensor_439,0.07,38.99054172944259,Conservado
+sensor_440,0.07,6.194859279469898,Redundante
+sensor_441,0.07,0.1826542030633563,Redundante
+sensor_442,0.07,0.6627175079262563,Redundante
+sensor_443,0.07,0.14450757519411164,Redundante
+sensor_444,0.07,0.1565493341398527,Redundante
+sensor_445,0.07,0.14240332903510053,Redundante
+sensor_446,0.07,0.17714064651240596,Redundante
+sensor_447,0.07,0.08651479187877438,Redundante
+sensor_448,0.07,0.23646729112320178,Redundante
+sensor_449,1.64,0.0,Sin variabilidad
+sensor_450,1.64,0.0,Sin variabilidad
+sensor_451,0.07,0.0,Sin variabilidad
+sensor_452,0.07,0.9256764972133925,Redundante
+sensor_453,0.07,2.268540233037454,Redundante
+sensor_454,0.07,3.111788852019336,Redundante
+sensor_455,0.07,0.9426111130535237,Redundante
+sensor_456,0.07,8.26925005215798,Redundante
+sensor_457,0.07,4.669593899525049,Redundante
+sensor_458,0.07,0.0,Sin variabilidad
+sensor_459,0.07,1.3812346667280302,Redundante
+sensor_460,0.07,13.259681140923247,Conservado
+sensor_461,0.07,0.0,Sin variabilidad
+sensor_462,0.21,0.0,Sin variabilidad
+sensor_463,0.21,0.0,Sin variabilidad
+sensor_464,0.21,0.0,Sin variabilidad
+sensor_465,0.21,0.0,Sin variabilidad
+sensor_466,0.21,0.0,Sin variabilidad
+sensor_467,0.21,8.203549501483096,Redundante
+sensor_468,0.48,230.739958153836,Conservado
+sensor_469,0.41,3.0040011711666352,Redundante
+sensor_470,0.41,4.7246745656242135,Redundante
+sensor_471,0.41,9.234509262620104,Conservado
+sensor_472,0.48,47.52683030398401,Conservado
+sensor_473,0.48,22.335195247290233,Conservado
+sensor_474,0.48,24.634907443032414,Conservado
+sensor_475,0.41,2.5062641017699536,Redundante
+sensor_476,0.41,14.709942825142779,Conservado
+sensor_477,0.41,9.556340462629606,Redundante
+sensor_478,0.41,5.23962517062246,Redundante
+sensor_479,0.41,2.537702456805086,Redundante
+sensor_480,0.41,35.82669799507704,Conservado
+sensor_481,0.41,0.0,Sin variabilidad
+sensor_482,1.64,280.3628755964387,Conservado
+sensor_483,1.64,195.38423775147987,Conservado
+sensor_484,1.64,214.97039265834619,Conservado
+sensor_485,1.64,219.36366676395082,Conservado
+sensor_486,1.64,288.97450438572815,Conservado
+sensor_487,1.64,264.0857403357237,Conservado
+sensor_488,1.64,250.99141529024288,Conservado
+sensor_489,1.64,227.79561904204505,Conservado
+sensor_490,0.07,18.011537212670888,Redundante
+sensor_491,0.82,1.2308193852431866,Redundante
+sensor_492,85.3,1.776237235414009,Exceso de ausencias
+sensor_493,0.0,0.958305222398753,Redundante
+sensor_494,0.0,5.985254922707438,Redundante
+sensor_495,0.0,3.328458452165257,Redundante
+sensor_496,3.42,24.81397557424871,Conservado
+sensor_497,3.42,4.935544867130321,Redundante
+sensor_498,0.41,0.0,Sin variabilidad
+sensor_499,0.14,324.70931396373413,Conservado
+sensor_500,0.14,321.3929321920944,Conservado
+sensor_501,0.41,0.0,Sin variabilidad
+sensor_502,0.41,0.0,Sin variabilidad
+sensor_503,0.41,0.0,Sin variabilidad
+sensor_504,0.41,0.0,Sin variabilidad
+sensor_505,0.41,0.0,Sin variabilidad
+sensor_506,0.41,0.0,Sin variabilidad
+sensor_507,0.41,0.0,Sin variabilidad
+sensor_508,0.41,0.0,Sin variabilidad
+sensor_509,0.41,0.0,Sin variabilidad
+sensor_510,0.14,35.76981071031226,Conservado
+sensor_511,0.14,327.49671276046126,Conservado
+sensor_512,0.41,0.0,Sin variabilidad
+sensor_513,0.41,0.0,Sin variabilidad
+sensor_514,0.41,0.0,Sin variabilidad
+sensor_515,0.41,0.0,Sin variabilidad
+sensor_516,64.52,11.091175190223707,Exceso de ausencias
+sensor_517,64.52,5.0229193200581905,Exceso de ausencias
+sensor_518,64.52,4.849290617024525,Exceso de ausencias
+sensor_519,46.62,15.92308616333783,Redundante
+sensor_520,0.0,5.815564368078612,Redundante
+sensor_521,0.0,98.80752468090064,Conservado
+sensor_522,0.0,7.1750026055078475,Redundante
+sensor_523,0.0,4.288529722384668,Redundante
+sensor_524,0.0,21.38090188643338,Redundante
+sensor_525,1.64,3.8997675231759166,Redundante
+sensor_526,0.0,0.964818012374558,Redundante
+sensor_527,0.0,1.9038068657731428,Redundante
+sensor_528,0.62,0.0,Sin variabilidad
+sensor_529,0.62,0.0,Sin variabilidad
+sensor_530,0.62,0.0,Sin variabilidad
+sensor_531,0.62,0.0,Sin variabilidad
+sensor_532,0.62,0.0,Sin variabilidad
+sensor_533,0.62,0.0,Sin variabilidad
+sensor_534,0.62,0.0,Sin variabilidad
+sensor_535,0.62,0.0,Sin variabilidad
+sensor_536,0.62,0.0,Sin variabilidad
+sensor_537,0.62,0.0,Sin variabilidad
+sensor_538,0.62,0.0,Sin variabilidad
+sensor_539,0.55,1.2443509753149162,Redundante
+sensor_540,0.55,0.7308061990863693,Redundante
+sensor_541,0.55,2.888886470096194,Redundante
+sensor_542,0.14,0.0027614549595578,Conservado
+sensor_543,0.14,0.0015625350567546746,Conservado
+sensor_544,0.14,0.00029865988236379916,Sin variabilidad
+sensor_545,0.14,1.3415405289872426,Redundante
+sensor_546,16.54,0.3906055425071275,Conservado
+sensor_547,16.54,5.117270722284464,Conservado
+sensor_548,16.54,3.377019192674653,Conservado
+sensor_549,16.54,0.668234990052842,Conservado
+sensor_550,16.54,4.5859494997226316,Conservado
+sensor_551,16.54,1.1836325804254502,Conservado
+sensor_552,16.54,0.27452613426185474,Redundante
+sensor_553,16.54,2.045564862350128,Redundante
+sensor_554,16.54,0.523448845598067,Redundante
+sensor_555,16.54,35.00640626334528,Conservado
+sensor_556,16.54,1.1868611830964417,Redundante
+sensor_557,16.54,1.6171393672182814,Redundante
+sensor_558,0.07,0.08198597344155713,Conservado
+sensor_559,0.07,0.20078464541098057,Conservado
+sensor_560,0.07,0.05175148812090516,Conservado
+sensor_561,0.07,18.90243384440009,Redundante
+sensor_562,17.02,7.564182840533778,Conservado
+sensor_563,17.02,0.12356572148639577,Conservado
+sensor_564,17.02,2.6263698931009034,Conservado
+sensor_565,17.02,0.0792025901804422,Conservado
+sensor_566,17.02,1.0324437084226545,Redundante
+sensor_567,17.02,0.03199286064865571,Redundante
+sensor_568,17.02,0.9934491397474758,Redundante
+sensor_569,17.02,10.009840800490755,Conservado
+sensor_570,0.0,17.197225150750455,Conservado
+sensor_571,0.0,0.2680523971206375,Conservado
+sensor_572,0.0,88.04781654121425,Conservado
+sensor_573,0.0,0.2547105467723282,Conservado
+sensor_574,0.0,27.533947664137628,Redundante
+sensor_575,0.0,0.069413822722555,Redundante
+sensor_576,0.0,17.181705277869487,Redundante
+sensor_577,0.0,12.791874076230986,Redundante
+sensor_578,60.83,0.011819937732806386,Exceso de ausencias
+sensor_579,60.83,0.009625553175557683,Exceso de ausencias
+sensor_580,60.83,0.003132151461425509,Exceso de ausencias
+sensor_581,60.83,89.25233583646539,Exceso de ausencias
+sensor_582,0.07,0.003367830784834475,Conservado
+sensor_583,0.07,0.0176818637388897,Conservado
+sensor_584,0.07,0.0038325402723787413,Redundante
+sensor_585,0.07,3.6842060718848413,Redundante
+sensor_586,0.07,0.0124256070862549,Conservado
+sensor_587,0.07,0.008821596357201035,Conservado
+sensor_588,0.07,0.0028769877924638104,Redundante
+sensor_589,0.07,94.83058859921094,Conservado

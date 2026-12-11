@@ -1,0 +1,204 @@
+{
+  "_fuente": "SIDPA.ipynb",
+  "_sha256_notebook": "1c863f678f12636acc5ebdb9ff34b2bc855fba986b279ad00b5a9c20faf9c6bc",
+  "_nota": "Valores leídos de las salidas guardadas del notebook original (solo lectura).",
+  "entorno_original": {
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.6.1"
+  },
+  "unidades": 1567,
+  "sensores_iniciales": 590,
+  "anomalias": 104,
+  "prevalencia_pct": 6.64,
+  "ausencia_global_pct": 4.54,
+  "periodo": "19/07/2008 — 17/10/2008",
+  "sensores_con_huecos": 538,
+  "sensores_mas_50pct": 28,
+  "sensores_constantes": 116,
+  "sensores_casi_constantes": 11,
+  "pares_redundantes": 329,
+  "sensores_redundantes_implicados": 309,
+  "embudo": {
+    "iniciales": 590,
+    "fiables": 562,
+    "con_variabilidad": 436,
+    "finales": 265
+  },
+  "pca_varianza_pct": {
+    "cp1": 4.8,
+    "cp2": 3.7
+  },
+  "iforest_mediana_normal": 0.4032,
+  "iforest_mediana_anomala": 0.407,
+  "evaluacion_detectores": {
+    "Isolation Forest": {
+      "roc_mean": 0.578,
+      "roc_std": 0.0654,
+      "pr_mean": 0.1388,
+      "pr_std": 0.0608
+    },
+    "Mahalanobis": {
+      "roc_mean": 0.5837,
+      "roc_std": 0.0593,
+      "pr_mean": 0.1108,
+      "pr_std": 0.0384
+    },
+    "Autoencoder": {
+      "roc_mean": 0.5843,
+      "roc_std": 0.0584,
+      "pr_mean": 0.1101,
+      "pr_std": 0.0416
+    },
+    "Error PCA": {
+      "roc_mean": 0.5536,
+      "roc_std": 0.0622,
+      "pr_mean": 0.1042,
+      "pr_std": 0.0393
+    }
+  },
+  "linea_base_pr_auc": 0.0664,
+  "roc_auc_oof_comprobacion": 0.5821,
+  "sensores_motor": 265,
+  "shap_top12": [
+    {
+      "sensor": "sensor_116",
+      "importancia": 0.0334
+    },
+    {
+      "sensor": "sensor_418",
+      "importancia": 0.0286
+    },
+    {
+      "sensor": "sensor_171",
+      "importancia": 0.0274
+    },
+    {
+      "sensor": "sensor_542",
+      "importancia": 0.0271
+    },
+    {
+      "sensor": "sensor_548",
+      "importancia": 0.0271
+    },
+    {
+      "sensor": "sensor_432",
+      "importancia": 0.0247
+    },
+    {
+      "sensor": "sensor_199",
+      "importancia": 0.0246
+    },
+    {
+      "sensor": "sensor_144",
+      "importancia": 0.0241
+    },
+    {
+      "sensor": "sensor_081",
+      "importancia": 0.0237
+    },
+    {
+      "sensor": "sensor_006",
+      "importancia": 0.0236
+    },
+    {
+      "sensor": "sensor_500",
+      "importancia": 0.0235
+    },
+    {
+      "sensor": "sensor_048",
+      "importancia": 0.022
+    }
+  ],
+  "caso_unidad": 634,
+  "caso_score": 0.5273,
+  "niveles": {
+    "1 - Crítico": {
+      "unidades": 32,
+      "anomalias": 7,
+      "pct_total": 2.042,
+      "tasa_anomalia": 0.219,
+      "pct_capturadas": 6.731
+    },
+    "2 - Alto": {
+      "unidades": 125,
+      "anomalias": 12,
+      "pct_total": 7.977,
+      "tasa_anomalia": 0.096,
+      "pct_capturadas": 11.538
+    },
+    "3 - Vigilancia": {
+      "unidades": 235,
+      "anomalias": 16,
+      "pct_total": 14.997,
+      "tasa_anomalia": 0.068,
+      "pct_capturadas": 15.385
+    },
+    "4 - Normal": {
+      "unidades": 1175,
+      "anomalias": 69,
+      "pct_total": 74.984,
+      "tasa_anomalia": 0.059,
+      "pct_capturadas": 66.346
+    }
+  },
+  "coste": {
+    "k_opt": 1239,
+    "detectadas": 90,
+    "coste_opt": 1519,
+    "coste_sin_sistema": 2080,
+    "ahorro": 48
+  },
+  "sensibilidad": [
+    {
+      "ratio": 2,
+      "pct_inspeccionado": 0.1,
+      "detectadas": 2
+    },
+    {
+      "ratio": 5,
+      "pct_inspeccionado": 0.8,
+      "detectadas": 6
+    },
+    {
+      "ratio": 10,
+      "pct_inspeccionado": 12.7,
+      "detectadas": 26
+    },
+    {
+      "ratio": 20,
+      "pct_inspeccionado": 79.1,
+      "detectadas": 90
+    },
+    {
+      "ratio": 50,
+      "pct_inspeccionado": 97.3,
+      "detectadas": 104
+    }
+  ],
+  "informe_caso": [
+    {
+      "sensor": "sensor_199",
+      "desviaciones": 16.9,
+      "contribucion": 0.228
+    },
+    {
+      "sensor": "sensor_204",
+      "desviaciones": 19.1,
+      "contribucion": 0.22
+    },
+    {
+      "sensor": "sensor_196",
+      "desviaciones": 17.9,
+      "contribucion": 0.203
+    }
+  ],
+  "sintesis": {
+    "motor": "Isolation Forest",
+    "pr_auc": 0.139,
+    "roc_auc": 0.578,
+    "detectadas_20pct": 32.0,
+    "sensores": "590 → 265"
+  }
+}

@@ -1,0 +1,124 @@
+# SIDPA: demo interactiva
+
+**Sistema Inteligente de Detección y Priorización de Anomalías en procesos industriales.**
+Aplicación Streamlit que reproduce y permite explorar el sistema desarrollado en el Trabajo Fin de
+Máster (Máster en Data Analytics, Universidad Internacional de Valencia) a partir del notebook
+`SIDPA.ipynb`.
+
+> Demo académica. Todos los resultados proceden del conjunto público **SECOM** (UCI Machine Learning
+> Repository, 2008). La aplicación no está conectada a ninguna planta, no recibe datos en tiempo real
+> y no genera predicciones sobre producción nueva.
+
+## Qué contiene
+
+| Página | Contenido |
+|---|---|
+| Visión general | Unidades, sensores 590 → 265, prevalencia, PR-AUC y ROC-AUC, cola de inspección, curva de ganancia, distribución de prioridades |
+| Calidad de datos | Valores ausentes, sensores constantes, redundancia, embudo de reducción, estado de cada sensor con filtros |
+| Detección | Comparativa de los 4 detectores, puntuaciones, ranking filtrable, consulta individual |
+| Explicabilidad | SHAP global, SHAP local de cualquier unidad, caso de la unidad 634, informe de inspección |
+| Priorización | Niveles Crítico, Alto, Vigilancia y Normal; anomalías por nivel; descarga de listas |
+| Simulador | % de unidades a inspeccionar, anomalías recuperadas, comparación con 1.000 selecciones aleatorias, análisis de coste |
+| Método y trazabilidad | Procedencia de cada cifra y contraste automático de 56 indicadores con el notebook |
+
+Cada bloque lleva un sello de procedencia:
+
+* **Recalculado sobre SECOM**: lo calcula la demo con el mismo código y la semilla 42 del notebook.
+* **Histórico TFM**: valor leído de las salidas guardadas del notebook. Solo para el autoencoder (requiere TensorFlow).
+* **Simulación sobre SECOM**: escenario interactivo sobre los datos históricos.
+
+## Ejecución local
+
+Requisitos: Python 3.13 (las versiones de `requirements.txt` están fijadas para que los modelos `.joblib` carguen igual en cualquier equipo).
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+La aplicación se abre en <http://localhost:8501>. Los artefactos del modelo ya vienen en `models/`,
+así que arranca en segundos sin entrenar nada.
+
+## Compartir la demo sin instalar nada (Streamlit Community Cloud)
+
+1. Sube esta carpeta a un repositorio de GitHub (incluidas `data/` y `models/`).
+2. Entra en <https://share.streamlit.io> con tu cuenta de GitHub y pulsa **Create app**.
+3. Elige el repositorio, la rama `main` y el fichero principal `app.py`.
+4. En **Advanced settings**, selecciona Python 3.13.
+5. Pulsa **Deploy**. Obtendrás una URL pública `https://<nombre>.streamlit.app` que cualquiera puede
+   abrir desde el navegador.
+
+## Reproducir los artefactos
+
+```bash
+# 1) Cifras de referencia leídas del notebook original (solo lectura)
+python scripts/extract_notebook_reference.py "ruta/a/SIDPA.ipynb"
+
+# 2) Auditoría, validación cruzada 5x3, puntuación out-of-fold, modelo final y SHAP
+python scripts/build_artifacts.py
+# opcional: recalcular también el autoencoder (requiere: pip install tensorflow)
+python scripts/build_artifacts.py --autoencoder
+```
+
+Si `data/` está vacía, el script descarga SECOM de UCI igual que el notebook.
+
+## Pruebas
+
+```bash
+pytest -q
+```
+
+* `tests/test_engine.py`: datos, auditoría, pipeline, priorización y SHAP frente a las cifras del notebook.
+* `tests/test_fidelity.py`: cifras clave del TFM (1.567 unidades, 590 → 265 sensores, 104 anomalías,
+  6,64 %, Isolation Forest, PR-AUC 0,139, ROC-AUC 0,578, 32 % al 20 %, unidad 634) y tabla de fidelidad completa.
+* `tests/test_app.py`: cada página se ejecuta sin excepciones y los controles (sliders, filtros,
+  consulta individual) cambian los resultados.
+
+## Estructura
+
+```
+app.py                     navegación y estilo
+views/                     una página por módulo (solo presentación)
+src/
+  config.py                parámetros del notebook
+  data_processing.py       carga de SECOM, auditoría y pipeline de depuración
+  anomaly_detection.py     detectores, validación cruzada, puntuación out-of-fold
+  explainability.py        SHAP global y local, informe de inspección
+  prioritization.py        niveles, curva de ganancia, simulación aleatoria, costes
+  fidelity.py              contraste con el notebook
+  artifacts.py             carga de models/
+  visualizations.py        figuras Plotly y matriz de unidades (SVG)
+  theme.py                 tokens de color, CSS y plantilla Plotly
+  ui.py                    componentes (tarjetas, cabeceras, medidor, sellos)
+scripts/                   generación de artefactos y capturas
+static/                    imágenes de fondo servidas por Streamlit (sensor, anomalías, planta)
+assets/                    logotipo e icono
+.streamlit/config.toml     tema y servido de static/
+models/                    artefactos generados (CSV, NPZ, joblib, JSON)
+data/                      SECOM (UCI)
+tests/                     pruebas
+docs/                      auditoría y sistema de diseño
+screenshots/               capturas de la aplicación
+```
+
+## Capturas
+
+| | |
+|---|---|
+| ![Visión general](screenshots/01_vision_general.png) | ![Calidad de datos](screenshots/02_calidad_datos.png) |
+| ![Detección](screenshots/03_deteccion.png) | ![Explicabilidad](screenshots/04_explicabilidad.png) |
+| ![Priorización](screenshots/05_priorizacion.png) | ![Simulador](screenshots/06_simulador.png) |
+| ![Método](screenshots/07_metodo.png) | |
+
+Para regenerarlas con la app en marcha: `bash scripts/capturas.sh`.
+
+## Datos y licencia
+
+SECOM: McCann, M. y Johnston, A. (2008). *SECOM* [Dataset]. UCI Machine Learning Repository.
+<https://doi.org/10.24432/C54305>. Licencia CC BY 4.0.

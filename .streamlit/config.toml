@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#1F4068"
+backgroundColor = "#F1F3F6"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0E2238"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap, sans-serif"
+baseRadius = "medium"
+borderColor = "#E1E6EC"
+showWidgetBorder = true
+
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
