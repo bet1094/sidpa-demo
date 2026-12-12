@@ -60,11 +60,12 @@ export const ETAPAS: Etapa[] = [
     async cifras() {
       const x = await d("exploracion");
       const v = x.pca2.varianza as number[];
-      const anomRuido = x.dbscan.tabla?.ruido?.["1"] ?? x.dbscan.anomalias_ruido;
+      const t = x.dbscan.tabla;
+      const totalAnom = t.ruido.anomala + t.grupo.anomala;
       return [
         { valor: pct(v[0] + v[1], 1), etiqueta: "de varianza en dos componentes" },
         { valor: entero(x.dbscan.grupos), etiqueta: "grupo encontrado por DBSCAN" },
-        { valor: `${entero(anomRuido ?? 13)} de 104`, etiqueta: "anomalías aisladas como ruido" },
+        { valor: `${entero(t.ruido.anomala)} de ${entero(totalAnom)}`, etiqueta: "anomalías aisladas como ruido" },
       ];
     },
     render: contenido(() => import("./etapas/e3-exploracion")),

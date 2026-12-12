@@ -57,3 +57,8 @@
 @media (max-width: 900px) {
   .rejilla > .tarjeta.mitad, .rejilla > .tarjeta.tercio, .rejilla > .tarjeta.dos-tercios { grid-column: 1 / -1; }
 }
+.sellos-fila { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+.lienzo-3d { display: block; width: 100%; border-radius: 12px; cursor: grab; touch-action: none;
+  background: radial-gradient(ellipse at center, rgba(31,64,104,.35), transparent 70%); }
+.lienzo-3d:active { cursor: grabbing; }
+.panel-intro .nota { font-size: 1rem; }

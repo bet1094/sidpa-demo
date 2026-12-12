@@ -9,6 +9,7 @@ import "./estilos/seccion.css";
 import "./estilos/componentes.css";
 import { etapaDeRuta } from "./etapas";
 import { montarNavegacion } from "./plantilla/navegacion";
+import { limpiarSeccion } from "./plantilla/limpieza";
 import { montarSeccion } from "./plantilla/seccion";
 import { entrar, salir } from "./plantilla/transiciones";
 import { montarPortada } from "./portada-provisional";
@@ -37,6 +38,7 @@ async function mostrar() {
   if (mio !== turno) return;
   limpiar?.();
   limpiar = null;
+  limpiarSeccion();
   actual = r;
   nav.actualizar(r);
   window.scrollTo(0, 0);
