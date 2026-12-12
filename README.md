@@ -9,7 +9,37 @@ Máster (Máster en Data Analytics, Universidad Internacional de Valencia) a par
 > Repository, 2008). La aplicación no está conectada a ninguna planta, no recibe datos en tiempo real
 > y no genera predicciones sobre producción nueva.
 
-## Qué contiene
+## Web de portafolio (3D)
+
+**<https://bet1094.github.io/sidpa-demo/>** · versión estática de la demo, sin servidor: portada con
+un menú 3D (Three.js) y nueve secciones (las 8 etapas de SIDPA y Método) con las mismas cifras que la
+aplicación Streamlit. Funciona en el móvil (lista de etapas en lugar de la escena 3D) y sin WebGL.
+
+| Carpeta | Qué hay |
+|---|---|
+| `web/` | La web: Vite + TypeScript, Three.js, GSAP y Observable Plot. Sin framework. |
+| `web/public/data/` | Las cifras, en JSON, exportadas de `models/` por `scripts/export_web.py`. Ninguna se escribe a mano. |
+| `web/public/media/` | Portada, fondos y vista previa, generados por `web/scripts/optimizar-imagenes.mjs`. |
+| `.github/workflows/pages.yml` | Pruebas, compilación y despliegue en GitHub Pages al subir a `main`. |
+
+```bash
+# Regenerar los datos de la web tras cambiar los artefactos de models/
+python scripts/export_web.py
+
+# Regenerar las imágenes (lee docs/media_fuente/)
+cd web && node scripts/optimizar-imagenes.mjs
+
+# Desarrollo local: http://localhost:5173/sidpa-demo/
+cd web && npm ci && npm run dev
+
+# Pruebas y compilación
+cd web && npx vitest run && npm run build
+```
+
+**Desplegar.** Cada `git push` a `main` que toque `web/` ejecuta el flujo de GitHub Actions. La
+primera vez hay que activar Pages en el repositorio: *Settings → Pages → Source: GitHub Actions*.
+
+## Aplicación Streamlit: qué contiene
 
 | Página | Contenido |
 |---|---|
@@ -19,7 +49,7 @@ Máster (Máster en Data Analytics, Universidad Internacional de Valencia) a par
 | Explicabilidad | SHAP global, SHAP local de cualquier unidad, caso de la unidad 634, informe de inspección |
 | Priorización | Niveles Crítico, Alto, Vigilancia y Normal; anomalías por nivel; descarga de listas |
 | Simulador | % de unidades a inspeccionar, anomalías recuperadas, comparación con 1.000 selecciones aleatorias, análisis de coste |
-| Método y trazabilidad | Procedencia de cada cifra y contraste automático de 56 indicadores con el notebook |
+| Método y trazabilidad | Procedencia de cada cifra y contraste automático de 63 indicadores con el notebook |
 
 Cada bloque lleva un sello de procedencia:
 

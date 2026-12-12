@@ -28,7 +28,7 @@ export async function montarProyecto(raiz: HTMLElement): Promise<void> {
     bloque("Autoría",
       h("dl", { class: "pares" },
         h("dt", {}, "Autora"), h("dd", {}, pendiente("nombre con el que firmas")),
-        h("dt", {}, "Máster"), h("dd", {}, pendiente("universidad y máster")),
+        h("dt", {}, "Máster"), h("dd", {}, "Máster en Data Analytics, Universidad Internacional de Valencia"),
         h("dt", {}, "Papel"), h("dd", {}, pendiente("tu papel en el proyecto")))),
     bloque("Tecnologías",
       h("p", {}, "Análisis en Python (pandas, scikit-learn, SHAP), con validación cruzada estratificada 5 × 3 y semilla fija. Esta web es estática: TypeScript, Three.js para la escena 3D y Observable Plot para los gráficos, con cifras exportadas de los artefactos del análisis.")),
