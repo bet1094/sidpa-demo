@@ -62,7 +62,8 @@ export function entrar(vista: HTMLElement, de: Ruta, a: Ruta) {
     titulo.replaceChildren(...letras);
     gsap.from(letras, { opacity: 0, y: 18, filter: "blur(6px)", duration: 0.6, stagger: 0.025, ease: "power3.out" });
   }
-  gsap.from(vista.querySelectorAll(".num-etapa, .conclusion, .sellos"), { opacity: 0, y: 12, duration: 0.6, stagger: 0.08, delay: 0.25 });
+  const apoyos = vista.querySelectorAll(".num-etapa, .conclusion, .sellos, .portada-sub, .portada-pista");
+  if (apoyos.length) gsap.from(apoyos, { opacity: 0, y: 12, duration: 0.6, stagger: 0.08, delay: 0.25 });
   vista.querySelectorAll<HTMLElement>(".cifra-valor").forEach((v) => contar(v));
 }
 

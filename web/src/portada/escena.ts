@@ -215,7 +215,7 @@ export function montarEscena(capa: HTMLElement, o: { alFallar: () => void }): ()
   if (!reducido) conLimite(gsap.to({ v: 0 }, { v: 1, duration: 2.4, ease: "power3.out", onUpdate() { intro = this.targets()[0].v; } }), 3000);
 
   // Bucle
-  const reloj = new THREE.Clock();
+  const reloj = new THREE.Timer();
   const proy = new THREE.Vector3();
   let frames = 0, acumulado = 0, degradado = false, cerrado = false;
   const degradar = () => {
@@ -226,8 +226,9 @@ export function montarEscena(capa: HTMLElement, o: { alFallar: () => void }): ()
   };
   renderer.setAnimationLoop(() => {
     if (document.hidden) return;
+    reloj.update();
     const dt = Math.min(0.05, reloj.getDelta());
-    const t = reloj.elapsedTime;
+    const t = reloj.getElapsed();
     if (!degradado && frames < 150) { frames++; if (frames > 30) acumulado += dt; if (frames === 150 && acumulado / 120 > 1 / 40) degradar(); }
     if (!saliendo) {
       const px = reducido ? 0 : parallax.x * 0.7, py = reducido ? 0 : -parallax.y * 0.35;
@@ -277,6 +278,7 @@ export function montarEscena(capa: HTMLElement, o: { alFallar: () => void }): ()
     });
     entorno.dispose(); pmrem.dispose(); bloom.dispose(); composer.dispose();
     renderer.dispose();
+    renderer.forceContextLoss(); // libera el contexto: el navegador admite pocos a la vez
     renderer.domElement.remove();
     etiquetasCapa.remove();
   };

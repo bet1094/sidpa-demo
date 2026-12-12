@@ -1,7 +1,7 @@
 /* Portada (#/) */
 .portada { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
 .portada-fondo { position: absolute; inset: -4%; z-index: -2; background: radial-gradient(ellipse at 60% 40%, #16304d 0%, #070F1A 70%);
-  background-image: url("/media/portada.webp"), radial-gradient(ellipse at 60% 40%, #16304d 0%, #070F1A 70%);
+  background-image: var(--portada-img, none), radial-gradient(ellipse at 60% 40%, #16304d 0%, #070F1A 70%);
   background-size: cover; background-position: center; animation: deriva 40s ease-in-out infinite alternate; }
 @keyframes deriva { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
 .portada-velo { position: absolute; inset: 0; z-index: -1;

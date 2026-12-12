@@ -86,6 +86,7 @@ export function montarNubePCA(el: HTMLElement, pca3: number[][], y: number[], _v
       }
     });
     renderer.dispose();
+    renderer.forceContextLoss(); // libera el contexto: el navegador admite pocos a la vez
     lienzo.remove();
   };
 }

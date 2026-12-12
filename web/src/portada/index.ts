@@ -7,7 +7,7 @@ import { pintarRespaldo } from "./respaldo";
 export function montarPortada(raiz: HTMLElement): () => void {
   const capa3d = h("div", { class: "portada-3d" });
   raiz.replaceChildren(h("section", { class: "portada" },
-    h("div", { class: "portada-fondo", "aria-hidden": "true" }),
+    h("div", { class: "portada-fondo", "aria-hidden": "true", style: `--portada-img:url("${import.meta.env.BASE_URL}media/portada.webp")` }),
     h("div", { class: "portada-velo", "aria-hidden": "true" }),
     capa3d,
     h("header", { class: "portada-titular" },
