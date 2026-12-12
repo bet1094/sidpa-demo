@@ -52,14 +52,14 @@ def test_simulador_ratio_coste():
 
 
 def test_deteccion_consulta_individual():
-    at = _app(ROOT / "views" / "3_deteccion.py").run()
+    at = _app(ROOT / "views" / "3b_puntuacion.py").run()
     at.number_input(key="unidad_deteccion").set_value(10).run()
     assert not at.exception
     assert any("Unidad 10<" in m.value for m in at.markdown)
 
 
 def test_deteccion_filtro_solo_anomalas():
-    at = _app(ROOT / "views" / "3_deteccion.py").run()
+    at = _app(ROOT / "views" / "3b_puntuacion.py").run()
     at.selectbox[0].set_value("Solo anómalas (Fail)").run()
     assert not at.exception
     assert any("104 unidades cumplen el filtro" in c.value for c in at.caption)
@@ -77,3 +77,12 @@ def test_calidad_filtro_estados():
     at.multiselect[0].set_value(["Redundante"]).run()
     assert not at.exception
     assert any("mostrando 171" in c.value for c in at.caption)
+
+
+def test_calidad_pestana_exploracion():
+    at = _app(ROOT / "views" / "2_calidad_datos.py").run()
+    assert not at.exception
+    md = " ".join(m.value for m in at.markdown)
+    assert "13 de 104" in md            # DBSCAN recalculado: anomalías aisladas como ruido
+    assert "Histórico TFM" in md        # Fuzzy C-Means con las cifras del notebook
+    assert "Añadida en la demo" in md   # PCA 3D marcada como añadida

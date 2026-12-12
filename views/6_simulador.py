@@ -8,6 +8,7 @@ from src import ui
 from src import visualizations as viz
 
 A = ui.datos()
+ui.estacion(8)
 U = A.unidades
 
 ui.banner(

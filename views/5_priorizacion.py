@@ -7,6 +7,7 @@ from src import ui
 from src import visualizations as viz
 
 A = ui.datos()
+ui.estacion(7)
 U = A.unidades
 tn = A.tabla_niveles
 

@@ -15,9 +15,11 @@ ui.aplicar_estilo()
 st.logo("assets/logo.png", size="large")
 
 paginas = [
-    st.Page("views/1_dashboard.py", title="Visión general", default=True),
+    st.Page("views/0_inicio.py", title="Inicio", default=True),
+    st.Page("views/1_dashboard.py", title="Visión general"),
     st.Page("views/2_calidad_datos.py", title="Calidad de datos"),
     st.Page("views/3_deteccion.py", title="Detección"),
+    st.Page("views/3b_puntuacion.py", title="Puntuación", url_path="puntuacion"),
     st.Page("views/4_explicabilidad.py", title="Explicabilidad"),
     st.Page("views/5_priorizacion.py", title="Priorización"),
     st.Page("views/6_simulador.py", title="Simulador"),

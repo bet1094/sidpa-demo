@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 streamlit.log
+.superpowers/
+web/node_modules/
+web/dist/

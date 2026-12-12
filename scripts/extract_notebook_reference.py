@@ -80,6 +80,22 @@ def extraer(ruta_nb: Path) -> dict:
         "cp1": buscar(r"Varianza explicada CP1:\s+([\d.]+)%", T),
         "cp2": buscar(r"Varianza explicada CP2:\s+([\d.]+)%", T),
     }
+    ref["dbscan"] = {
+        "eps": buscar(r"eps \(automático\)\s+:\s+([\d.]+)", T),
+        "grupos": int(buscar(r"Grupos encontrados\s+:\s+(\d+)", T)),
+        "ruido": int(buscar(r"Puntos aislados \(ruido\):\s+(\d+)", T)),
+        "recall_ruido_pct": buscar(r"Anomalías capturadas como ruido:\s+([\d.]+)%", T),
+    }
+    m = re.search(r"\nDBSCAN\s*\ngrupo\s+(\d+)\s+(\d+)\s*\nruido\s+(\d+)\s+(\d+)", T)
+    ref["dbscan"]["tabla"] = {"grupo": {"anomala": int(m.group(1)), "normal": int(m.group(2))},
+                              "ruido": {"anomala": int(m.group(3)), "normal": int(m.group(4))}}
+    ref["fcm"] = {
+        "fpc": [{"c": int(c), "fpc": float(v)} for c, v in re.findall(r"c = (\d):\s+FPC = ([\d.]+)", T)],
+        "c_opt": int(buscar(r"Distribución de anomalías por grupo \(c = (\d)\)", T)),
+        "grupos": [{"grupo": int(g), "anomala": int(a), "normal": int(n)}
+                   for g, a, n in re.findall(r"\n(\d)\s+(\d+)\s+(\d+)(?=\s*\n|\s*$)",
+                                             T.split("Distribución de anomalías por grupo")[1][:200])],
+    }
     ref["iforest_mediana_normal"] = buscar(r"Mediana en unidades normales\s+:\s+([\d.]+)", T)
     ref["iforest_mediana_anomala"] = buscar(r"Mediana en unidades anómalas\s+:\s+([\d.]+)", T)
 

@@ -7,6 +7,7 @@ from src import ui
 from src import visualizations as viz
 
 A = ui.datos()
+ui.estacion(1)
 au = A.auditoria
 rt, emb = au["retrato"], au["embudo"]
 r = A.resumen_eval

@@ -7,6 +7,7 @@ from src import ui
 from src import visualizations as viz
 
 A = ui.datos()
+ui.estacion(6)
 U = A.unidades
 cols = A.columnas
 idx_m = A.idx_muestra

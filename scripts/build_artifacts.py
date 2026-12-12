@@ -29,6 +29,8 @@ from src import anomaly_detection as ad  # noqa: E402
 from src import data_processing as dp  # noqa: E402
 from src import explainability as xai  # noqa: E402
 from src import prioritization as pr  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_exploracion  # noqa: E402
 
 M = config.MODELS_DIR
 
@@ -106,6 +108,9 @@ def main(con_autoencoder: bool):
         "ausencias_%": (100 * X.isna().mean(axis=1)).round(2).values,
     })
     unidades.to_csv(M / "unidades.csv", index=False)
+
+    log("Exploración estructural (PCA 2D/3D y DBSCAN)")
+    build_exploracion.construir(X, y, pipe, cols)
 
     joblib.dump({"pipeline": pipe, "columnas": list(cols)}, M / "pipeline.joblib", compress=3)
     joblib.dump(iso_final, M / "isolation_forest.joblib", compress=3)

@@ -30,6 +30,59 @@
     "cp1": 4.8,
     "cp2": 3.7
   },
+  "dbscan": {
+    "eps": 4.69,
+    "grupos": 1,
+    "ruido": 109,
+    "recall_ruido_pct": 12.5,
+    "tabla": {
+      "grupo": {
+        "anomala": 91,
+        "normal": 1367
+      },
+      "ruido": {
+        "anomala": 13,
+        "normal": 96
+      }
+    }
+  },
+  "fcm": {
+    "fpc": [
+      {
+        "c": 2,
+        "fpc": 0.5
+      },
+      {
+        "c": 3,
+        "fpc": 0.3333
+      },
+      {
+        "c": 4,
+        "fpc": 0.25
+      },
+      {
+        "c": 5,
+        "fpc": 0.2
+      },
+      {
+        "c": 6,
+        "fpc": 0.1667
+      }
+    ],
+    "c_opt": 2,
+    "grupos": [
+      {
+        "grupo": 0,
+        "anomala": 41,
+        "normal": 768
+      },
+      {
+        "grupo": 1,
+        "anomala": 63,
+        "normal": 695
+      }
+    ]
+  },
   "iforest_mediana_normal": 0.4032,
   "iforest_mediana_anomala": 0.407,
   "evaluacion_detectores": {

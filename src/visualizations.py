@@ -377,3 +377,78 @@ def fig_coste(curva: pd.DataFrame, k_opt: int, alto: int = 330) -> go.Figure:
     fig.update_xaxes(ticksuffix=" %", title_text="Producción inspeccionada", range=[0, 100])
     fig.update_yaxes(title_text="Coste total (unidades relativas)")
     return fig
+
+
+# ------------------------------------------------------------------
+# Exploración estructural (Capítulo 5)
+# ------------------------------------------------------------------
+def _ejes_pca(fig, var):
+    fig.update_xaxes(title_text=f"CP1 ({100 * var[0]:.1f} %)".replace(".", ","), zeroline=False)
+    fig.update_yaxes(title_text=f"CP2 ({100 * var[1]:.1f} %)".replace(".", ","), zeroline=False)
+
+
+def fig_pca2(proj: np.ndarray, y, var, alto: int = 420) -> go.Figure:
+    """Réplica de la figura 3 del TFM: normales en gris azulado, anómalas en tinta."""
+    y = np.asarray(y).astype(bool)
+    fig = go.Figure()
+    fig.add_scattergl(x=proj[~y, 0], y=proj[~y, 1], mode="markers", name="Unidad normal",
+                      marker=dict(size=5, color=T.NAVY_SOFT, opacity=0.45),
+                      hovertemplate="CP1 %{x:.2f}<br>CP2 %{y:.2f}<extra>Normal</extra>")
+    fig.add_scattergl(x=proj[y, 0], y=proj[y, 1], mode="markers", name="Unidad anómala (Fail)",
+                      marker=dict(size=8, color=T.INK, line=dict(color="#FFFFFF", width=0.8)),
+                      hovertemplate="CP1 %{x:.2f}<br>CP2 %{y:.2f}<extra>Anómala</extra>")
+    _ejes_pca(fig, var)
+    fig.update_layout(height=alto, legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, xanchor="left"))
+    return fig
+
+
+def fig_pca3(proj: np.ndarray, y, var, alto: int = 460) -> go.Figure:
+    """Proyección 3D (añadida en la demo; el TFM solo muestra la 2D)."""
+    y = np.asarray(y).astype(bool)
+    pct = [f"{100 * v:.1f} %".replace(".", ",") for v in var]
+    fig = go.Figure()
+    fig.add_scatter3d(x=proj[~y, 0], y=proj[~y, 1], z=proj[~y, 2], mode="markers", name="Unidad normal",
+                      marker=dict(size=2.4, color=T.NAVY_SOFT, opacity=0.5), hoverinfo="skip")
+    fig.add_scatter3d(x=proj[y, 0], y=proj[y, 1], z=proj[y, 2], mode="markers",
+                      name="Unidad anómala (Fail)", marker=dict(size=4, color=T.INK,
+                                                                line=dict(color="#FFFFFF", width=0.8)),
+                      hovertemplate="CP1 %{x:.2f}<br>CP2 %{y:.2f}<br>CP3 %{z:.2f}<extra>Anómala</extra>")
+    eje = dict(backgroundcolor="rgba(0,0,0,0)", gridcolor=T.RULE, zeroline=False, showspikes=False)
+    fig.update_layout(height=alto, margin=dict(l=0, r=0, t=10, b=0),
+                      legend=dict(orientation="h", y=-0.02, x=0.5, xanchor="center"),
+                      scene=dict(xaxis=dict(title=f"CP1 ({pct[0]})", **eje),
+                                 yaxis=dict(title=f"CP2 ({pct[1]})", **eje),
+                                 zaxis=dict(title=f"CP3 ({pct[2]})", **eje),
+                                 camera=dict(eye=dict(x=1.5, y=1.4, z=0.9))))
+    return fig
+
+
+def fig_dbscan(proj: np.ndarray, etiquetas: np.ndarray, y, var, alto: int = 420) -> go.Figure:
+    """Ruido de DBSCAN sobre el mapa PCA 2D, con las anomalías reales marcadas."""
+    y = np.asarray(y).astype(bool)
+    ruido = np.asarray(etiquetas) == -1
+    fig = go.Figure()
+    fig.add_scattergl(x=proj[~ruido, 0], y=proj[~ruido, 1], mode="markers", name="Grupo denso",
+                      marker=dict(size=5, color=T.NAVY_SOFT, opacity=0.4), hoverinfo="skip")
+    fig.add_scattergl(x=proj[ruido, 0], y=proj[ruido, 1], mode="markers", name="Ruido (aislado)",
+                      marker=dict(size=8, color="rgba(0,0,0,0)", line=dict(color=T.NAVY, width=1.4)),
+                      hoverinfo="skip")
+    fig.add_scattergl(x=proj[y, 0], y=proj[y, 1], mode="markers", name="Anómala real (Fail)",
+                      marker=dict(size=4, color=T.INK), hoverinfo="skip")
+    _ejes_pca(fig, var)
+    fig.update_layout(height=alto, legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, xanchor="left"))
+    return fig
+
+
+def fig_fpc(fpc: list[dict], alto: int = 280) -> go.Figure:
+    """FPC del notebook frente a su mínimo teórico 1/c."""
+    c = [d["c"] for d in fpc]
+    fig = go.Figure()
+    fig.add_bar(x=c, y=[d["fpc"] for d in fpc], name="FPC (notebook)", marker_color=T.NAVY,
+                hovertemplate="c = %{x}<br>FPC = %{y:.4f}<extra></extra>")
+    fig.add_scatter(x=c, y=[1 / k for k in c], mode="lines+markers", name="Mínimo teórico 1/c",
+                    line=dict(color=T.BASELINE, dash="dash"), marker=dict(size=7))
+    fig.update_xaxes(title_text="Número de grupos (c)", dtick=1)
+    fig.update_yaxes(title_text="FPC", range=[0, 0.6])
+    fig.update_layout(height=alto, legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, xanchor="left"))
+    return fig

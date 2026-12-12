@@ -82,6 +82,14 @@ header[data-testid="stHeader"] {{ background: rgba(241,243,246,.92); backdrop-fi
 
 /* Ruta y cabecera de página */
 .sd-crumb {{ font-size: .82rem; color: var(--muted); margin-bottom: .25rem; }}
+.sd-station {{ font-size: .84rem; color: var(--muted); display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }}
+.sd-station b {{ color: var(--ink); font-weight: 600; }}
+.sd-station-dots {{ display: inline-flex; gap: 4px; }}
+.sd-station-dots i {{ width: 18px; height: 5px; border-radius: 3px; background: var(--rule); display: inline-block; }}
+.sd-station-dots i.on {{ background: var(--ink); }}
+.st-key-sd_estacion {{ margin-bottom: .4rem; }}
+.st-key-sd_estacion [data-testid="stPageLink"] a {{ padding: .2rem .7rem; border-radius: 999px;
+  border: 1px solid var(--rule); background: var(--panel); }}
 .sd-crumb b {{ color: var(--ink); font-weight: 500; }}
 .sd-head {{ display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap: wrap;
   margin-bottom: 1.1rem; }}

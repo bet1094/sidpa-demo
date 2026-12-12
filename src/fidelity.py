@@ -48,6 +48,19 @@ def tabla_fidelidad(A) -> pd.DataFrame:
               au["embudo"]["con_variabilidad"], 0, entero),
         _fila("Sensores finales del motor", ref["embudo"]["finales"], au["embudo"]["finales"], 0, entero),
     ]
+    ex = A.exploracion
+    db, rdb = ex["dbscan"], ref["dbscan"]
+    filas += [
+        _fila("PCA: varianza CP1 (%)", ref["pca_varianza_pct"]["cp1"], 100 * ex["pca2_varianza"][0], 0.05, "{:.1f}"),
+        _fila("PCA: varianza CP2 (%)", ref["pca_varianza_pct"]["cp2"], 100 * ex["pca2_varianza"][1], 0.05, "{:.1f}"),
+        _fila("DBSCAN: eps automático", rdb["eps"], db["eps"], 0.005, "{:.2f}"),
+        _fila("DBSCAN: grupos encontrados", rdb["grupos"], db["grupos"], 0, entero),
+        _fila("DBSCAN: puntos de ruido", rdb["ruido"], db["ruido"], 0, entero),
+        _fila("DBSCAN: anomalías en el ruido", rdb["tabla"]["ruido"]["anomala"],
+              db["tabla"]["ruido"]["anomala"], 0, entero),
+        _fila("DBSCAN: anomalías capturadas como ruido (%)", rdb["recall_ruido_pct"],
+              100 * db["recall_ruido"], 0.05, "{:.1f}"),
+    ]
     for modelo, h in ref["evaluacion_detectores"].items():
         if modelo not in r.index:
             continue

@@ -148,3 +148,42 @@ def pie():
 def plot(fig):
     st.plotly_chart(fig, width="stretch", theme=None, config={
         "displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"]})
+
+
+# ------------------------------------------------------------------
+# Estaciones de la cinta (rediseño 3D)
+# ------------------------------------------------------------------
+ESTACIONES = [
+    # (número(s), nombre, página)
+    ((1,), "Visión general", "views/1_dashboard.py"),
+    ((2, 3), "Calidad y Exploración", "views/2_calidad_datos.py"),
+    ((4,), "Detección · comparación", "views/3_deteccion.py"),
+    ((5,), "Detección · puntuación", "views/3b_puntuacion.py"),
+    ((6,), "Explicabilidad", "views/4_explicabilidad.py"),
+    ((7,), "Priorización", "views/5_priorizacion.py"),
+    ((8,), "Simulador", "views/6_simulador.py"),
+]
+
+
+def _enlace(pagina: str, etiqueta: str):
+    try:
+        st.page_link(pagina, label=etiqueta)
+    except Exception:  # fuera de st.navigation (p. ej. en las pruebas) no hay páginas registradas
+        html_block(f'<span class="sd-crumb">{html.escape(etiqueta)}</span>')
+
+
+def estacion(numero: int):
+    """Franja superior: posición en la cinta y enlaces a la línea, la anterior y la siguiente."""
+    i = next(k for k, (nums, _, _) in enumerate(ESTACIONES) if numero in nums)
+    nums, nombre, _ = ESTACIONES[i]
+    rango = " y ".join(str(n) for n in nums)
+    with st.container(horizontal=True, vertical_alignment="center", gap="medium", key="sd_estacion"):
+        _enlace("views/0_inicio.py", "← Línea de análisis")
+        html_block(f'<div class="sd-station"><b>Estación {rango}</b> de 8 · {html.escape(nombre)}'
+                   f'<span class="sd-station-dots">' +
+                   "".join(f'<i class="{"on" if n in nums else ""}"></i>' for n in range(1, 9)) +
+                   '</span></div>')
+        if i > 0:
+            _enlace(ESTACIONES[i - 1][2], f"‹ {ESTACIONES[i - 1][1]}")
+        if i < len(ESTACIONES) - 1:
+            _enlace(ESTACIONES[i + 1][2], f"{ESTACIONES[i + 1][1]} ›")

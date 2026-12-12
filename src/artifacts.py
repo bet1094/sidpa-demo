@@ -21,7 +21,7 @@ M = config.MODELS_DIR
 ARCHIVOS_REQUERIDOS = [
     "unidades.csv", "evaluacion_detectores.csv", "auditoria.json", "sensores.csv",
     "ausencias_por_sensor.csv", "importancia_shap.csv", "shap.npz", "X_preparado.npz",
-    "referencia_notebook.json", "build_metadata.json",
+    "referencia_notebook.json", "build_metadata.json", "exploracion.json", "exploracion.npz",
 ]
 
 
@@ -45,6 +45,8 @@ class Artefactos:
     columnas: list
     referencia: dict
     meta: dict
+    exploracion: dict
+    proyecciones: dict
     _cache: dict = field(default_factory=dict, repr=False)
 
     # ---- derivados -------------------------------------------------
@@ -115,4 +117,6 @@ def cargar() -> Artefactos:
         columnas=[str(c) for c in xp["columnas"]],
         referencia=json.loads((M / "referencia_notebook.json").read_text(encoding="utf-8")),
         meta=json.loads((M / "build_metadata.json").read_text(encoding="utf-8")),
+        exploracion=json.loads((M / "exploracion.json").read_text(encoding="utf-8")),
+        proyecciones=dict(np.load(M / "exploracion.npz", allow_pickle=False)),
     )
