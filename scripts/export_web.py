@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src import config  # noqa: E402
+from src import explainability as xai  # noqa: E402
 from src import prioritization as pr  # noqa: E402
 from src.artifacts import cargar  # noqa: E402
 from src.fidelity import tabla_fidelidad  # noqa: E402
@@ -50,6 +51,16 @@ def _filas(df: pd.DataFrame) -> list[dict]:
 
 def _nivel_num(nivel: str) -> int:
     return int(str(nivel).split(" - ")[0])
+
+
+def _beeswarm(A, cols: list, top: int) -> dict:
+    """Valores SHAP y z de la muestra del TFM para los `top` sensores más importantes."""
+    sensores = A.importancia["sensor"].head(top).tolist()
+    j = [cols.index(s) for s in sensores]
+    idx = A.idx_muestra
+    return {"sensores": sensores,
+            "shap": _r(A.shap_valores[np.ix_(idx, j)].T, 4),
+            "z": _r(A.X_prep[np.ix_(idx, j)].T, 3)}
 
 
 def _bloques(A) -> dict[str, dict]:
@@ -116,6 +127,7 @@ def _bloques(A) -> dict[str, dict]:
         "orden": _r(np.argsort(score)[::-1]),
     }
 
+    cols = list(A.columnas)
     explicabilidad = {
         "procedencia": "recalculado",
         "datos": {
@@ -123,10 +135,11 @@ def _bloques(A) -> dict[str, dict]:
             "caso": int(A.caso),
             "informe_caso": ref.get("informe_caso"),
             "idx_muestra": _r(A.idx_muestra),
+            "beeswarm": _beeswarm(A, cols, 20),
+            "caso_score_notebook": ref.get("caso_score"),
         },
     }
 
-    cols = list(A.columnas)
     locales = {}
     for u in range(len(U)):
         sv = A.shap_valores[u]
@@ -136,8 +149,14 @@ def _bloques(A) -> dict[str, dict]:
                 "contribucion": round(float(sv[i]), 6)} for i in idx]
         suma_top = sum(t["contribucion"] for t in top)
         salida = float(A.shap_base + sv.sum())
+        inf = xai.informe_inspeccion(u, 0.0, 0.0, sv, A.X_prep[u], cols)
         locales[str(u)] = {"contrib": top, "resto": round(salida - A.shap_base - suma_top, 6),
-                           "salida": round(salida, 6)}
+                           "salida": round(salida, 6),
+                           "puntuacion_final": round(float(xai.salida_a_puntuacion(salida)), 6),
+                           "indicios": [{"sensor": d["sensor"], "sentido": d["sentido"],
+                                         "desviaciones": round(d["desviaciones"], 4),
+                                         "contribucion": round(d["contribucion"], 6)}
+                                        for d in inf["indicios"]]}
     shap_local = {"procedencia": "recalculado", "base": round(float(A.shap_base), 6),
                   "unidades": locales}
 
@@ -146,6 +165,7 @@ def _bloques(A) -> dict[str, dict]:
         "datos": {
             "niveles": _filas(A.tabla_niveles.reset_index()),
             "umbrales": {"critico": 0.98, "alto": 0.90, "vigilancia": 0.75},
+            "acciones": {c.split(" - ")[0]: a for c, _, _, a in config.NIVELES},
             "curva": _filas(A.curva),
         },
     }

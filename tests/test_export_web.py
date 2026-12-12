@@ -46,9 +46,15 @@ def test_metodo_todo_coincide(rutas):
 
 
 def test_sin_tipos_de_sensor(rutas):
-    texto = " ".join(p.read_text("utf-8") for p in rutas.values()).lower()
-    for palabra in ("presión", "presion", "temperatura", "flujo"):
-        assert palabra not in texto
+    import re
+    texto = " ".join(p.read_text("utf-8") for p in rutas.values())
+    # todo nombre de sensor es anónimo: sensor_NNN
+    nombres = set(re.findall(r'"sensor":"([^"]+)"', texto))
+    assert nombres and all(re.fullmatch(r"sensor_\d{3}", n) for n in nombres)
+    # ningún tipo físico de sensor (la acción «Flujo estándar de producción» del TFM no es un sensor)
+    limpio = texto.lower().replace("flujo estándar de producción", "")
+    for palabra in ("presión", "presion", "temperatura", "flujo", "caudal", "voltaje"):
+        assert palabra not in limpio
 
 
 def test_cada_bloque_tiene_procedencia(rutas):
@@ -64,3 +70,22 @@ def test_shap_local_caso_634(rutas):
     c = s["unidades"]["634"]
     assert len(c["contrib"]) == 12
     assert abs(s["base"] + sum(x["contribucion"] for x in c["contrib"]) + c["resto"] - c["salida"]) < 1e-4
+
+
+def test_informe_caso_634_coincide_con_notebook(rutas):
+    s = _leer(rutas, "shap_local")["unidades"]["634"]
+    assert [d["sensor"] for d in s["indicios"]] == ["sensor_199", "sensor_204", "sensor_196"]
+    assert 0 < s["puntuacion_final"] < 1
+
+
+def test_acciones_por_nivel(rutas):
+    p = _leer(rutas, "priorizacion")["datos"]
+    assert p["acciones"]["1"] == "Inspección inmediata prioritaria"
+    assert len(p["acciones"]) == 4
+
+
+def test_beeswarm_muestra_tfm(rutas):
+    b = _leer(rutas, "explicabilidad")["datos"]["beeswarm"]
+    assert len(b["sensores"]) == 20
+    assert len(b["shap"]) == 20 and len(b["shap"][0]) == 504
+    assert len(b["z"][0]) == 504

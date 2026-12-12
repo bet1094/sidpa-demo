@@ -17,9 +17,11 @@ export interface Simulador {
   ratios_slider: number[]; ratios_sensibilidad: number[];
 }
 export interface ContribucionShap { sensor: string; valor_z: number; contribucion: number }
+export interface Indicio { sensor: string; sentido: "elevado" | "reducido"; desviaciones: number; contribucion: number }
+
 export interface ShapLocal {
   procedencia: Procedencia; base: number;
-  unidades: Record<string, { contrib: ContribucionShap[]; resto: number; salida: number }>;
+  unidades: Record<string, { contrib: ContribucionShap[]; resto: number; salida: number; puntuacion_final: number; indicios: Indicio[] }>;
 }
 export interface FilaMetodo {
   indicador: string; notebook: string; demo: string; tolerancia: string; coincide: boolean; nota: string;
