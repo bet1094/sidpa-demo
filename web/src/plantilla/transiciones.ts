@@ -10,6 +10,11 @@ export function conLimite(tween: gsap.core.Tween, ms: number): Promise<void> {
   });
 }
 
+// Rectángulo en pantalla del nodo pulsado en la portada: origen del destello de la transición.
+let nodoPulsado: DOMRect | undefined;
+export function recordarNodo(r: DOMRect) { nodoPulsado = r; }
+export function tomarNodo(): DOMRect | undefined { const r = nodoPulsado; nodoPulsado = undefined; return r; }
+
 export const movimientoReducido = () =>
   typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 

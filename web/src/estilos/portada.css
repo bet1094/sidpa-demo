@@ -1,0 +1,42 @@
+/* Portada (#/) */
+.portada { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
+.portada-fondo { position: absolute; inset: -4%; z-index: -2; background: radial-gradient(ellipse at 60% 40%, #16304d 0%, #070F1A 70%);
+  background-image: url("/media/portada.webp"), radial-gradient(ellipse at 60% 40%, #16304d 0%, #070F1A 70%);
+  background-size: cover; background-position: center; animation: deriva 40s ease-in-out infinite alternate; }
+@keyframes deriva { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
+.portada-velo { position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(7,15,26,.55) 0%, rgba(7,15,26,.35) 40%, rgba(7,15,26,.9) 100%); }
+.portada-3d { position: absolute; inset: 0; }
+.lienzo-portada { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.etiquetas-nodos { position: absolute; inset: 0; pointer-events: none; }
+.etiqueta-nodo { position: absolute; left: 0; top: 0; pointer-events: auto; text-decoration: none; display: grid; gap: .1rem; justify-items: center;
+  text-align: center; padding: .35rem .6rem; border-radius: 10px; opacity: 0; transition: background .25s, box-shadow .25s; will-change: transform; max-width: 9.5rem; }
+.etiqueta-nodo .etq-num { font-size: .66rem; color: var(--luz); text-transform: uppercase; letter-spacing: .12em; }
+.etiqueta-nodo .etq-titulo { font-family: var(--f-titulo); font-size: .98rem; line-height: 1.15; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+.etiqueta-nodo .etq-cifra { font-size: .8rem; color: var(--texto-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.etiqueta-nodo .etq-detalle { display: block; color: var(--luz); margin-bottom: .25rem; }
+.etiqueta-nodo .etq-ficha { display: none; font-size: .78rem; color: var(--texto); line-height: 1.35; margin-top: .3rem; width: 13.4rem; }
+.etiqueta-nodo.activo, .etiqueta-nodo:focus-visible { background: rgba(7,15,26,.82); box-shadow: 0 0 0 1px rgba(127,216,255,.35), 0 10px 40px rgba(0,0,0,.5); z-index: 2; }
+.etiqueta-nodo.activo .etq-ficha, .etiqueta-nodo:focus-visible .etq-ficha { display: block; }
+.etiqueta-nodo.metodo .etq-num { color: #F2A14C; }
+.portada-titular { position: absolute; left: clamp(1.2rem, 5vw, 4rem); bottom: clamp(1.5rem, 7vh, 4.5rem); max-width: 36rem; pointer-events: none; }
+.portada-titular .titulo { font-size: clamp(3.4rem, 9vw, 7.5rem); font-weight: 300; letter-spacing: .08em; line-height: 1; outline: none; }
+.portada-sub { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--texto-suave); margin: .8rem 0 1rem; }
+.portada-pista { font-size: .72rem; color: var(--luz); text-transform: uppercase; letter-spacing: .14em; margin: 0; }
+/* Respaldo: imagen fija + lista vertical */
+.portada-3d.sin-3d { position: relative; inset: auto; height: 100%; display: grid; align-items: center; justify-items: end; padding: 5.5rem clamp(1rem, 5vw, 4rem) 2rem; overflow-y: auto; }
+.portada-respaldo ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; width: min(30rem, 100%); }
+.portada-respaldo a { display: grid; grid-template-columns: 2.4rem 1fr; gap: .1rem .8rem; padding: .7rem 1rem; border-radius: 12px; text-decoration: none;
+  background: var(--cristal); border: 1px solid var(--borde-cristal); backdrop-filter: blur(6px); transition: border-color .2s, background .2s; }
+.portada-respaldo a:hover, .portada-respaldo a:focus-visible { border-color: var(--luz); background: rgba(14,34,56,.85); }
+.respaldo-num { grid-row: 1 / span 2; color: var(--luz); font-size: .8rem; align-self: center; }
+.respaldo-titulo { font-family: var(--f-titulo); font-size: 1.05rem; }
+.respaldo-conclusion { font-size: .8rem; color: var(--texto-suave); line-height: 1.35; }
+@media (max-width: 768px) {
+  .portada { height: auto; min-height: 100svh; }
+  .portada-3d.sin-3d { justify-items: stretch; padding-top: 15rem; padding-bottom: 6rem; }
+  .portada-titular { top: 5.5rem; bottom: auto; }
+  .portada-pista { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .portada-fondo { animation: none; } }
+.etiqueta-nodo.activo, .etiqueta-nodo:focus-visible { max-width: 15rem; padding: .6rem .8rem; background: rgba(7,15,26,.94); }

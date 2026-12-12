@@ -18,4 +18,7 @@ export const textos = {
   metodologia: "Metodología y notas",
   errorDatos: "No se pudieron cargar los datos de esta sección. Recarga la página para intentarlo de nuevo.",
   cargando: "Cargando…",
+  pistaPortada: "Elige una etapa · o recorre la línea con las flechas",
+  listaEtapas: "Etapas del recorrido",
+  metodo: "Método",
 };
