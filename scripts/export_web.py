@@ -182,7 +182,11 @@ def _bloques(A) -> dict[str, dict]:
     }
 
     metodo = {"procedencia": "recalculado", "datos": _filas(tabla_fidelidad(A)),
-              "meta": _r(A.meta)}
+              "meta": _r(A.meta),
+              # Solo el nombre del archivo: nunca rutas locales de la máquina de la autora.
+              "referencia": {"fuente": Path(str(ref.get("_fuente", "SIDPA.ipynb"))).name,
+                             "sha256_notebook": ref.get("_sha256_notebook"),
+                             "entorno_original": ref.get("entorno_original")}}
 
     fixtures = {
         "inspeccion": {str(f): _r(pr.resultado_inspeccion(score, y, f), 10) for f in FRACCIONES_FIXTURE},

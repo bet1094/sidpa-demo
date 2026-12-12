@@ -89,3 +89,12 @@ def test_beeswarm_muestra_tfm(rutas):
     assert len(b["sensores"]) == 20
     assert len(b["shap"]) == 20 and len(b["shap"][0]) == 504
     assert len(b["z"][0]) == 504
+
+
+def test_metodo_referencia_sin_rutas_locales(rutas):
+    m = _leer(rutas, "metodo")
+    ref = m["referencia"]
+    assert ref["fuente"] == "SIDPA.ipynb"
+    assert ref["entorno_original"]["scikit-learn"] == "1.6.1"
+    texto = rutas["metodo"].read_text("utf-8")
+    assert "Usuario" not in texto and ":\\\\" not in texto and "Desktop" not in texto

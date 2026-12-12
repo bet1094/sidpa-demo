@@ -1,4 +1,42 @@
-// Contenido completo en la tarea 7.
-export function montarProyecto(raiz: HTMLElement): void {
-  raiz.innerHTML = `<article class="seccion"><header class="cabecera"><div class="cabecera-texto"><h1 class="titulo">Sobre el proyecto</h1></div></header></article>`;
+// «Sobre el proyecto». Los huecos [[pendiente: …]] los completa la autora (spec §9).
+import { cargar } from "./datos";
+import { entero } from "./formato";
+import { h } from "./graficos/comunes";
+import { ETAPAS } from "./etapas";
+import { hashDe, type NumEtapa } from "./rutas";
+
+const pendiente = (que: string) => h("span", { class: "pendiente" }, `[[pendiente: ${que}]]`);
+
+export async function montarProyecto(raiz: HTMLElement): Promise<void> {
+  raiz.replaceChildren();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rt = (await cargar<any>("resumen")).datos.retrato;
+  const ultimo = `sensor_${String(rt.sensores - 1).padStart(3, "0")}`;
+  const cab = h("header", { class: "cabecera", style: "--fondo-img:url(media/fondo-proyecto.webp)" },
+    h("div", { class: "cabecera-capa" },
+      h("p", { class: "num-etapa mono" }, "Trabajo Fin de Máster"),
+      h("h1", { class: "titulo" }, "Sobre el proyecto"),
+      h("p", { class: "conclusion" }, "SIDPA es un sistema que detecta unidades anómalas en la fabricación de semiconductores, explica qué sensores las delatan y ordena el trabajo de inspección.")));
+  const bloque = (titulo: string, ...hijos: (Node | string)[]) => h("section", { class: "tarjeta proyecto-bloque" }, h("h2", {}, titulo), ...hijos);
+  const cuerpo = h("div", { class: "cuerpo proyecto" },
+    bloque("El problema",
+      h("p", {}, "En una fábrica de obleas, cada unidad pasa por cientos de sensores y solo una pequeña parte resulta defectuosa. Inspeccionarlo todo es caro; inspeccionar al azar deja escapar defectos. SIDPA propone otra cosa: puntuar cada unidad por lo que se aparta del comportamiento normal y revisar primero las más sospechosas.")),
+    bloque("Los datos",
+      h("p", {}, `SECOM (McCann y Johnston, 2008), del UCI Machine Learning Repository: ${entero(rt.unidades)} unidades con ${entero(rt.sensores)} sensores anonimizados (sensor_000 a ${ultimo}) y la etiqueta de control de calidad. Al estar anonimizados, el sistema no atribuye significado físico a ningún sensor.`)),
+    bloque("Qué hace SIDPA",
+      h("ol", { class: "cadena" }, ...ETAPAS.filter((e) => e.n <= 8).map((e) => h("li", {}, h("a", { href: hashDe({ tipo: "etapa", n: e.n as NumEtapa }) }, e.titulo), ". ", e.conclusion)))),
+    bloque("Autoría",
+      h("dl", { class: "pares" },
+        h("dt", {}, "Autora"), h("dd", {}, pendiente("nombre con el que firmas")),
+        h("dt", {}, "Máster"), h("dd", {}, pendiente("universidad y máster")),
+        h("dt", {}, "Papel"), h("dd", {}, pendiente("tu papel en el proyecto")))),
+    bloque("Tecnologías",
+      h("p", {}, "Análisis en Python (pandas, scikit-learn, SHAP), con validación cruzada estratificada 5 × 3 y semilla fija. Esta web es estática: TypeScript, Three.js para la escena 3D y Observable Plot para los gráficos, con cifras exportadas de los artefactos del análisis.")),
+    bloque("Enlaces",
+      h("ul", { class: "enlaces" },
+        h("li", {}, h("a", { href: "https://github.com/bet1094/sidpa-demo", rel: "noopener" }, "Código en GitHub")),
+        h("li", {}, pendiente("PDF del TFM")),
+        h("li", {}, pendiente("LinkedIn o portafolio")),
+        h("li", {}, pendiente("correo de contacto (opcional)")))));
+  raiz.append(h("article", { class: "seccion" }, cab, cuerpo));
 }

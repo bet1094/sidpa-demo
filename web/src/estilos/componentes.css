@@ -91,3 +91,43 @@
 .filtros select { font: inherit; color: var(--texto); background: rgba(7,15,26,.7); border: 1px solid var(--borde-cristal); border-radius: 10px; padding: .55rem .8rem; }
 .leyenda-rampa { display: flex; align-items: center; gap: .6rem; font-size: .78rem; color: var(--texto-suave); margin-top: .4rem; }
 .leyenda-rampa i { width: 9rem; height: .5rem; border-radius: 999px; }
+/* Etapa 7 · pirámide */
+.piramide { display: grid; gap: .55rem; justify-items: center; margin: .5rem 0 1rem; }
+.escalon { width: var(--ancho); min-width: min(100%, 22rem); display: grid; grid-template-columns: auto auto 1fr; gap: .2rem 1rem; align-items: baseline;
+  padding: .9rem 1.3rem; border-radius: 14px; background: var(--cristal); border: 1px solid var(--borde-cristal); border-left: 4px solid; }
+.escalon.n1 { border-left-color: #F2551A; } .escalon.n2 { border-left-color: #F2A14C; } .escalon.n3 { border-left-color: #9C8A7A; } .escalon.n4 { border-left-color: #44709E; }
+.escalon-nombre { font-family: var(--f-titulo); font-size: 1.1rem; }
+.escalon-cifra { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.escalon-cifra small { font-size: .8rem; color: var(--texto-suave); font-weight: 400; }
+.escalon-rango { justify-self: end; color: var(--luz); font-size: .8rem; }
+.escalon-accion, .escalon-anom { grid-column: 1 / -1; font-size: .86rem; color: var(--texto-suave); }
+@media (max-width: 768px) { .escalon { width: 100%; } }
+.boton { font: inherit; color: var(--texto); background: transparent; border: 1px solid var(--luz); border-radius: 10px; padding: .55rem 1rem; cursor: pointer; }
+.boton:hover, .boton:focus-visible { background: rgba(127,216,255,.12); }
+/* Etapa 8 · controles */
+.control { display: grid; gap: .5rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: var(--cristal); border: 1px solid var(--borde-cristal); margin: .5rem 0 1rem; }
+.control label { font-size: .86rem; color: var(--texto-suave); }
+.control-fila { display: flex; align-items: center; gap: 1rem; }
+.control input[type=range] { flex: 1; accent-color: var(--luz); height: 1.6rem; }
+.control-valor { font-family: var(--f-titulo); font-size: 1.6rem; min-width: 5.5ch; text-align: right; font-variant-numeric: tabular-nums; }
+.coste-cuerpo { display: grid; grid-template-columns: minmax(16rem, 1fr) 2.2fr; gap: 1.5rem; align-items: start; margin-bottom: 1rem; }
+@media (max-width: 900px) { .coste-cuerpo { grid-template-columns: 1fr; } }
+.politica { padding: 1rem 1.2rem; border-left: 3px solid #F2A14C; }
+.politica-titulo { margin: 0; color: var(--texto-suave); font-size: .86rem; }
+.politica-cifra { font-family: var(--f-titulo); font-size: 2rem; margin: .2rem 0; }
+/* Método */
+.tipos { display: grid; grid-template-columns: auto 1fr; gap: .8rem 1.2rem; align-items: baseline; margin: 0; }
+.tipos dd { margin: 0; color: var(--texto-suave); }
+.conmutador { display: inline-flex; gap: .5rem; align-items: center; margin: .5rem 0 .8rem; font-size: .9rem; cursor: pointer; }
+.conmutador input { accent-color: var(--luz); width: 1.1rem; height: 1.1rem; }
+.cadena, .limites { margin: 0; padding-left: 1.3rem; display: grid; gap: .55rem; color: var(--texto-suave); }
+.cadena b { color: var(--texto); }
+/* Sobre el proyecto */
+.proyecto { display: grid; gap: 1rem; }
+.proyecto-bloque h2 { font-family: var(--f-titulo); font-weight: 500; font-size: 1.3rem; margin: 0 0 .6rem; }
+.proyecto-bloque p { color: var(--texto-suave); line-height: 1.6; margin: 0; }
+.pendiente { font-family: var(--f-mono); font-size: .82rem; color: #F2A14C; background: rgba(242,161,76,.1); padding: .1rem .4rem; border-radius: 6px; }
+.enlaces { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+.enlaces a, .cadena a { color: var(--luz); }
+.lectura:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 768px) { .lectura:has(> :nth-child(6)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

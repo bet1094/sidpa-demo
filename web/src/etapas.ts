@@ -27,7 +27,7 @@ const contenido = (cargarModulo: () => Promise<{ render: (el: HTMLElement) => Pr
 export const ETAPAS: Etapa[] = [
   {
     n: 1, slug: "vision", titulo: "Visión general", fondo: "fondo-1", procedencias: ["recalculado"],
-    conclusion: "Una línea de producción, 1.567 obleas y pocas anomalías: el reto es encontrarlas sin inspeccionarlo todo.",
+    conclusion: "Una línea de producción, cientos de sensores y pocas anomalías: el reto es encontrarlas sin inspeccionarlo todo.",
     async cifras() {
       const r = await d("resumen");
       const rt = r.datos.retrato;
@@ -41,7 +41,7 @@ export const ETAPAS: Etapa[] = [
   },
   {
     n: 2, slug: "calidad", titulo: "Calidad", fondo: "fondo-2", procedencias: ["recalculado"],
-    conclusion: "Antes de modelar hay que depurar: de 590 sensores quedan 265 fiables, variables y no redundantes.",
+    conclusion: "Antes de modelar hay que depurar: solo se quedan los sensores fiables, variables y no redundantes.",
     async cifras() {
       const c = await d("calidad");
       const e = c.datos.auditoria.embudo;
