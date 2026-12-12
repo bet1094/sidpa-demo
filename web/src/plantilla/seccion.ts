@@ -3,6 +3,7 @@ import { ETAPAS, type Etapa } from "../etapas";
 import { SELLOS, textos } from "../textos";
 import { enTitulo } from "../formato";
 import { icono } from "../iconos";
+import { pintarKpi } from "../kpi";
 
 const media = (nombre: string) => `${import.meta.env.BASE_URL}media/${nombre}.webp`;
 const num = (n: number) => (n === 9 ? "M" : String(n).padStart(2, "0"));
@@ -38,6 +39,18 @@ function enlacePie(e: Etapa, dir: "anterior" | "siguiente") {
   return a;
 }
 
+/** Línea de circuito bajo el título: las 8 estaciones de la línea, con la actual encendida. Decorativa. */
+function traza(n: number): HTMLElement {
+  const d = el("div", "titulo-traza");
+  d.setAttribute("aria-hidden", "true");
+  for (let i = 1; i <= 8; i++) {
+    const s = el("span", `traza-estacion${i < n ? " hecha" : ""}${i === n ? " actual" : ""}`);
+    s.style.setProperty("--i", String(i));
+    d.append(s);
+  }
+  return d;
+}
+
 export async function montarSeccion(raiz: HTMLElement, e: Etapa): Promise<void> {
   raiz.replaceChildren();
   const sec = el("article", "seccion");
@@ -54,8 +67,9 @@ export async function montarSeccion(raiz: HTMLElement, e: Etapa): Promise<void> 
   });
   const numero = el("p", "num-etapa mono", e.n === 9 ? "Método" : `Etapa ${num(e.n)} / 08`);
   numero.prepend(icono(e.icono));
-  capa.append(numero, titulo1(e.titulo),
-    el("p", "conclusion", e.conclusion), sellos);
+  capa.append(numero, titulo1(e.titulo));
+  if (e.n <= 8) { capa.dataset.num = num(e.n); capa.append(traza(e.n)); }
+  capa.append(el("p", "conclusion", e.conclusion), sellos);
   cab.append(capa);
 
   const cifras = el("section", "cifras");
@@ -73,9 +87,7 @@ export async function montarSeccion(raiz: HTMLElement, e: Etapa): Promise<void> 
 
   try {
     for (const c of await e.cifras()) {
-      const b = el("div", "cifra");
-      b.append(el("strong", "cifra-valor", c.valor), el("span", "cifra-etiqueta", c.etiqueta));
-      cifras.append(b);
+      cifras.append(pintarKpi(c, "cifra"));
     }
     await e.render(cuerpo);
   } catch (err) {

@@ -4,7 +4,8 @@ import { cargar, type FilaMetodo, type Procedencia } from "./datos";
 import { dec, entero, pct } from "./formato";
 import type { Ruta } from "./rutas";
 
-export interface Cifra { valor: string; etiqueta: string }
+/** Cifra clave de la cabecera. `icono` fija el icono a mano; si falta, se elige por lo que dice la etiqueta. */
+export interface Cifra { valor: string; etiqueta: string; icono?: NombreIcono }
 export interface Etapa {
   n: number;                    // 1–8; 9 = Método
   slug: string;

@@ -15,6 +15,11 @@ export const ICONOS = {
   enlace: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   diana: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
   aviso: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/>',
+  // Cifras clave (KPI): las piezas con clase se animan en CSS
+  radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" opacity=".6"/><g class="ani-barrido"><path d="M12 12 18.4 5.6"/><path d="M12 3a9 9 0 0 1 6.4 2.6L12 12z" fill="currentColor" stroke="none" opacity=".22"/></g><circle class="ani-blip" cx="15.5" cy="14.5" r="1.1" fill="currentColor"/>',
+  dado: '<g class="ani-dado"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></g>',
+  moneda: '<g class="ani-moneda"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6" opacity=".55"/><path d="M14.3 9.4a3 3 0 1 0 0 5.2M8.2 11.2h4.8M8.2 13h4.8"/></g>',
+  check: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path class="ani-trazo" d="m8.5 12.2 2.4 2.4 4.8-4.8"/>',
   // Etapas (las mismas ideas que los iconos de los cubos 3D)
   vision: '<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/>',
   calidad: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',

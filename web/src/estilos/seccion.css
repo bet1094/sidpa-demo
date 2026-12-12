@@ -31,18 +31,42 @@ body[data-vista="inicio"] .riel { opacity: 0; pointer-events: none; }
 .cabecera::after { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(7,15,26,.92) 0%, rgba(7,15,26,.62) 45%, rgba(7,15,26,.25) 100%),
     linear-gradient(0deg, var(--fondo) 0%, transparent 35%); }
-.cabecera-texto { max-width: 46rem; }
-.num-etapa { color: var(--luz); font-size: .8rem; text-transform: uppercase; margin: 0 0 1rem; }
+.cabecera-texto { max-width: 46rem; position: relative; isolation: isolate; }
+/* Número de la etapa en filigrana detrás del título */
+.cabecera-texto[data-num]::before { content: attr(data-num); position: absolute; z-index: -1; left: -.06em; top: -.62em; pointer-events: none;
+  font-family: var(--f-titulo); font-weight: 600; font-size: clamp(9rem, 22vw, 17rem); line-height: 1; letter-spacing: -.02em;
+  color: transparent; -webkit-text-stroke: 1px rgba(127,216,255,.22); background: linear-gradient(180deg, rgba(127,216,255,.10), rgba(127,216,255,0) 75%);
+  -webkit-background-clip: text; background-clip: text; }
+.num-etapa { display: inline-flex; align-items: center; gap: .55rem; color: var(--luz); font-size: .76rem; text-transform: uppercase; letter-spacing: .14em;
+  margin: 0 0 1.1rem; padding: .38rem .85rem .38rem .45rem; border-radius: 999px;
+  background: rgba(7,15,26,.6); border: 1px solid rgba(127,216,255,.3); box-shadow: 0 0 18px rgba(127,216,255,.12); backdrop-filter: blur(6px); }
+.num-etapa .icono { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; font-size: 1rem;
+  background: radial-gradient(circle at 35% 30%, rgba(127,216,255,.35), rgba(127,216,255,.08) 70%); box-shadow: 0 0 0 1px rgba(127,216,255,.4); }
+/* Línea de circuito con las 8 estaciones bajo el título */
+.titulo-traza { display: flex; align-items: center; gap: 0; margin: 1.3rem 0 .2rem; width: min(30rem, 100%); }
+.traza-estacion { position: relative; flex: 1; height: 2px; background: rgba(159,176,198,.22); }
+.traza-estacion::after { content: ""; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--fondo); border: 1.5px solid rgba(159,176,198,.45); }
+.traza-estacion.hecha, .traza-estacion.actual { background: linear-gradient(90deg, rgba(127,216,255,.55), var(--luz));
+  transform-origin: left; animation: traza-entra .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 90ms + .3s); }
+.traza-estacion.hecha::after { border-color: var(--luz); background: rgba(127,216,255,.5); }
+.traza-estacion.actual::after { width: 12px; height: 12px; right: -6px; top: -5px; border: 2px solid var(--luz); background: var(--luz);
+  box-shadow: 0 0 0 4px rgba(127,216,255,.18), 0 0 16px var(--luz); animation: traza-latido 2.2s ease-in-out infinite 1.2s; }
+@keyframes traza-entra { from { transform: scaleX(0); } }
+@keyframes traza-latido { 50% { box-shadow: 0 0 0 7px rgba(127,216,255,.08), 0 0 26px var(--luz); } }
+@media (prefers-reduced-motion: reduce) { .traza-estacion, .traza-estacion::after { animation: none !important; } }
 .titulo { font-size: clamp(2.4rem, 6vw, 5rem); line-height: .98; font-weight: 600; outline: none; }
 .titulo .palabra { display: inline-block; white-space: nowrap; }
 .titulo .letra { display: inline-block; white-space: pre; }
 .conclusion { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--texto-suave); max-width: 38rem; margin: 1.4rem 0 1.4rem; }
 .sellos { display: flex; flex-wrap: wrap; gap: .5rem; }
-.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1px; margin: 0 clamp(1.2rem, 6vw, 6rem);
-  background: var(--borde-cristal); border: 1px solid var(--borde-cristal); border-radius: var(--r); overflow: hidden; }
-.cifra { background: var(--fondo); padding: 1.6rem 1.6rem 1.4rem; display: grid; gap: .3rem; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 0 clamp(1.2rem, 6vw, 6rem); }
+.cifra { padding: 1.4rem 1.5rem 1.3rem; display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; row-gap: .25rem; align-items: center; }
+.cifra .kpi-icono { grid-row: 1 / span 2; }
+.cifra .kpi-barra { grid-column: 1 / -1; margin-top: .7rem; }
 .cifra-valor { font-family: var(--f-mono); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: 0; white-space: nowrap; }
 .cifra-etiqueta { color: var(--texto-suave); font-size: .9rem; }
+.kpi-largo .cifra-valor { font-family: var(--f-titulo); font-weight: 600; font-size: clamp(1.3rem, 2.1vw, 1.65rem); white-space: normal; line-height: 1.1; }
 .cuerpo { margin: 3rem clamp(1.2rem, 6vw, 6rem) 0; display: grid; gap: 2rem; }
 .pie { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 4rem clamp(1.2rem, 6vw, 6rem) 0; }
 .pie-enlace { position: relative; overflow: hidden; display: grid; gap: .3rem; padding: 2rem 1.6rem; border-radius: var(--r);

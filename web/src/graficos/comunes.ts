@@ -1,4 +1,5 @@
 import { icono, type NombreIcono } from "../iconos";
+import { pintarKpi } from "../kpi";
 import { enTitulo } from "../formato";
 // Piezas comunes de las secciones: tarjetas, lectura de cifras, tablas y gráficos.
 import * as Plot from "@observablehq/plot";
@@ -33,8 +34,7 @@ export function rejilla(...hijos: Node[]) { return h("div", { class: "rejilla" }
 
 /** Fila de lectura rápida: cifra grande + explicación. `alerta` marca la cifra en naranja. */
 export function lectura(items: { valor: string; texto: string; alerta?: boolean; icono?: NombreIcono }[]) {
-  return h("div", { class: "lectura" }, ...items.map((i) =>
-    h("div", { class: `lectura-item${i.alerta ? " alerta" : ""}` }, i.icono ? icono(i.icono, "icono-lectura") : null, h("strong", {}, i.valor), h("span", {}, i.texto))));
+  return h("div", { class: "lectura" }, ...items.map((i) => pintarKpi({ valor: i.valor, etiqueta: i.texto, icono: i.icono, alerta: i.alerta }, "lectura")));
 }
 
 export function nota(html: string) {

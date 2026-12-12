@@ -11,7 +11,8 @@
 .mini { font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-suave);
   font-weight: 400; margin: 1.4rem 0 .6rem; }
 .lectura { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.2rem 2rem; padding: 0 0 .4rem; }
-.lectura-item { display: grid; gap: .2rem; border-left: 1px solid var(--borde-cristal); padding-left: 1rem; }
+.lectura { gap: 1rem; }
+.lectura-item { display: grid; gap: .25rem; align-content: start; padding: 1.1rem 1.1rem 1rem; }
 .lectura-item strong { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; }
 .lectura-item span { color: var(--texto-suave); font-size: .86rem; }
 .lectura-item.alerta strong { color: var(--orange-mid); }
@@ -137,7 +138,7 @@
 .icono svg { display: block; }
 .num-etapa .icono { margin-right: .55em; font-size: 1.15em; vertical-align: -0.22em; }
 .tarjeta-cab h3 .icono { margin-right: .5em; font-size: .95em; opacity: .9; }
-.lectura-item .icono-lectura { font-size: 1.4rem; margin-bottom: .35rem; opacity: .85; }
+
 .respaldo-titulo .icono { margin-right: .45em; }
 .proyecto-bloque h2 .icono { margin-right: .5em; }
 
@@ -155,3 +156,50 @@
 .partes { margin: .4rem 0 0; padding-left: 1.3rem; display: grid; gap: .25rem; font-size: .92rem; }
 .partes li::marker { font-family: var(--f-mono); color: var(--luz); }
 @media (max-width: 760px) { .ilustracion-fila, .ilustracion-fila.invertida { grid-template-columns: 1fr; } .ilustracion-fila.invertida .ilustracion { order: 0; } }
+
+/* ── Tarjetas de KPI: icono animado en una insignia luminosa, canto iluminado, fondo con profundidad y barra si es porcentaje ── */
+.kpi { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; border: 1px solid rgba(127,216,255,.16);
+  background: radial-gradient(120% 90% at 0% 0%, rgba(127,216,255,.10) 0%, rgba(127,216,255,0) 55%),
+              linear-gradient(160deg, rgba(18,40,64,.92) 0%, rgba(9,20,34,.94) 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 12px 30px -18px rgba(0,0,0,.8);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.kpi::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; z-index: -1;
+  background: linear-gradient(90deg, transparent 0%, var(--luz) 30%, rgba(127,216,255,.2) 100%); opacity: .8; }
+.kpi::after { content: ""; position: absolute; right: -1.6rem; bottom: -1.6rem; width: 6.5rem; height: 6.5rem; z-index: -1; opacity: .07;
+  background: repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 9px), repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 9px);
+  color: var(--luz); border-radius: 50%; }
+.kpi:hover { transform: translateY(-3px); border-color: rgba(127,216,255,.42); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 18px 36px -18px rgba(127,216,255,.35); }
+.kpi.alerta::before { background: linear-gradient(90deg, transparent 0%, #F2A14C 30%, rgba(242,161,76,.2) 100%); }
+.kpi-icono { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; font-size: 1.45rem; color: var(--luz);
+  background: radial-gradient(circle at 35% 30%, rgba(127,216,255,.28), rgba(127,216,255,.06) 70%);
+  box-shadow: 0 0 0 1px rgba(127,216,255,.35), 0 0 18px rgba(127,216,255,.22); }
+.lectura-item .kpi-icono { width: 2.4rem; height: 2.4rem; font-size: 1.2rem; margin-bottom: .45rem; color: var(--luz); }
+.kpi.alerta .kpi-icono, .kpi .kpi-icono[data-icono="alerta"] { color: #F2A14C; background: radial-gradient(circle at 35% 30%, rgba(242,161,76,.3), rgba(242,161,76,.06) 70%);
+  box-shadow: 0 0 0 1px rgba(242,161,76,.4), 0 0 18px rgba(242,161,76,.22); }
+.kpi-barra { display: block; height: 4px; border-radius: 4px; background: rgba(159,176,198,.16); overflow: hidden; margin-top: .55rem; }
+.kpi-barra i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #3f9fcc, var(--luz)); box-shadow: 0 0 10px rgba(127,216,255,.6);
+  transform-origin: left; animation: barra-entra 1.2s cubic-bezier(.2,.8,.2,1) both .2s; }
+@keyframes barra-entra { from { transform: scaleX(0); } }
+/* Animaciones de los iconos: sutiles y lentas */
+.kpi-icono svg * { transform-box: view-box; transform-origin: 12px 12px; }
+.kpi-icono[data-anim="radar"] .ani-barrido { animation: ani-giro 3.2s linear infinite; }
+.kpi-icono[data-anim="radar"] .ani-blip { animation: ani-blip 3.2s ease-in-out infinite; }
+.kpi-icono[data-anim="rebote"] .ani-dado { animation: ani-dado 3.6s ease-in-out infinite; }
+.kpi-icono[data-anim="moneda"] .ani-moneda { animation: ani-moneda 4s ease-in-out infinite; }
+.kpi-icono[data-anim="trazo"] .ani-trazo { stroke-dasharray: 12; animation: ani-trazo 3s ease-in-out infinite; }
+.kpi-icono[data-anim="latido"] { animation: ani-latido 2.4s ease-in-out infinite; }
+.kpi-icono[data-anim="pulso"] { animation: ani-pulso 3.4s ease-in-out infinite; }
+.kpi-icono[data-anim="giro"] svg { animation: ani-giro 14s linear infinite; }
+.kpi-icono[data-anim="flujo"] svg { animation: ani-flujo 3s ease-in-out infinite; }
+@keyframes ani-giro { to { transform: rotate(360deg); } }
+@keyframes ani-blip { 0%, 60%, 100% { opacity: .15; } 70% { opacity: 1; } }
+@keyframes ani-dado { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-14deg) scale(.92); } 86% { transform: rotate(10deg) scale(1.04); } 93% { transform: rotate(-4deg); } }
+@keyframes ani-moneda { 0%, 55%, 100% { transform: scaleX(1); } 70% { transform: scaleX(.1); } 85% { transform: scaleX(1); } }
+@keyframes ani-trazo { 0% { stroke-dashoffset: 12; } 40%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -12; } }
+@keyframes ani-latido { 0%, 100% { box-shadow: 0 0 0 1px rgba(242,161,76,.4), 0 0 12px rgba(242,161,76,.18); } 50% { box-shadow: 0 0 0 1px rgba(242,161,76,.7), 0 0 24px rgba(242,161,76,.45); } }
+@keyframes ani-pulso { 0%, 100% { box-shadow: 0 0 0 1px rgba(127,216,255,.35), 0 0 12px rgba(127,216,255,.18); } 50% { box-shadow: 0 0 0 1px rgba(127,216,255,.6), 0 0 24px rgba(127,216,255,.42); } }
+@keyframes ani-flujo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .kpi-icono, .kpi-icono svg, .kpi-icono svg *, .kpi-barra i { animation: none !important; }
+  .kpi:hover { transform: none; }
+}
