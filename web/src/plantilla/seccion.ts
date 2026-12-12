@@ -43,7 +43,7 @@ export async function montarSeccion(raiz: HTMLElement, e: Etapa): Promise<void> 
     s.dataset.p = p;
     sellos.append(s);
   });
-  capa.append(el("p", "num mono", e.n === 9 ? "Método" : `Etapa ${num(e.n)} / 08`), el("h1", "titulo", e.titulo),
+  capa.append(el("p", "num-etapa mono", e.n === 9 ? "Método" : `Etapa ${num(e.n)} / 08`), el("h1", "titulo", e.titulo),
     el("p", "conclusion", e.conclusion), sellos);
   cab.append(capa);
 

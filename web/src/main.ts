@@ -6,6 +6,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "./estilos/tokens.css";
 import "./estilos/base.css";
 import "./estilos/seccion.css";
+import "./estilos/componentes.css";
 import { etapaDeRuta } from "./etapas";
 import { montarNavegacion } from "./plantilla/navegacion";
 import { montarSeccion } from "./plantilla/seccion";

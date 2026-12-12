@@ -3,7 +3,8 @@
 .progreso::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--avance, 0));
   background: linear-gradient(90deg, var(--luz), #fff); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .barra-sup { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; justify-content: space-between; align-items: center;
-  padding: 1.1rem clamp(1rem, 4vw, 3rem); pointer-events: none; }
+  padding: 1.1rem clamp(1rem, 4vw, 3rem); pointer-events: none;
+  background: linear-gradient(180deg, rgba(7,15,26,.92) 0%, rgba(7,15,26,.6) 60%, transparent 100%); }
 .barra-sup a { pointer-events: auto; text-decoration: none; }
 .marca { font-family: var(--f-titulo); font-weight: 500; letter-spacing: .28em; font-size: .95rem; }
 .barra-enlaces { display: flex; gap: 1.6rem; font-size: .88rem; color: var(--texto-suave); }
@@ -31,7 +32,7 @@ body[data-vista="inicio"] .riel { opacity: 0; pointer-events: none; }
   background: linear-gradient(90deg, rgba(7,15,26,.92) 0%, rgba(7,15,26,.62) 45%, rgba(7,15,26,.25) 100%),
     linear-gradient(0deg, var(--fondo) 0%, transparent 35%); }
 .cabecera-texto { max-width: 46rem; }
-.num { color: var(--luz); font-size: .8rem; text-transform: uppercase; margin: 0 0 1rem; }
+.num-etapa { color: var(--luz); font-size: .8rem; text-transform: uppercase; margin: 0 0 1rem; }
 .titulo { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: .98; font-weight: 300; outline: none; }
 .titulo .letra { display: inline-block; white-space: pre; }
 .conclusion { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--texto-suave); max-width: 38rem; margin: 1.4rem 0 1.4rem; }

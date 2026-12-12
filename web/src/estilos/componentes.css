@@ -1,0 +1,59 @@
+.rejilla { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; }
+.tarjeta { grid-column: 1 / -1; background: var(--cristal); border: 1px solid var(--borde-cristal); border-radius: var(--r);
+  padding: 1.4rem 1.5rem; backdrop-filter: blur(14px); min-width: 0; }
+.rejilla > .tarjeta.mitad { grid-column: span 3; }
+.rejilla > .tarjeta.tercio { grid-column: span 2; }
+.rejilla > .tarjeta.dos-tercios { grid-column: span 4; }
+.tarjeta-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .4rem; }
+.tarjeta-cab h3 { font-size: 1.15rem; }
+.tarjeta-sub { color: var(--texto-suave); font-size: .92rem; margin: 0 0 1rem; max-width: 60ch; }
+.tarjeta svg { display: block; max-width: 100%; height: auto; }
+.mini { font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-suave);
+  font-weight: 400; margin: 1.4rem 0 .6rem; }
+.lectura { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.2rem 2rem; padding: 0 0 .4rem; }
+.lectura-item { display: grid; gap: .2rem; border-left: 1px solid var(--borde-cristal); padding-left: 1rem; }
+.lectura-item strong { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; }
+.lectura-item span { color: var(--texto-suave); font-size: .86rem; }
+.lectura-item.alerta strong { color: var(--orange-mid); }
+.nota { color: var(--texto-suave); font-size: .9rem; border-left: 2px solid var(--luz); padding: .2rem 0 .2rem 1rem; margin: 0; max-width: 75ch; }
+.medidor { --v: 0; display: grid; gap: .3rem; padding: 1.2rem 0 1rem; }
+.medidor strong { font-size: 3.4rem; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.medidor span { color: var(--texto-suave); font-size: .9rem; }
+.medidor::after { content: ""; height: 6px; border-radius: 3px; margin-top: .6rem;
+  background: linear-gradient(90deg, var(--luz) calc(var(--v) * 100%), rgba(127,216,255,.12) 0); }
+.pares { display: grid; grid-template-columns: 1fr auto; margin: .6rem 0 0; font-size: .88rem; }
+.pares dt, .pares dd { margin: 0; padding: .5rem 0; border-top: 1px solid var(--borde-cristal); }
+.pares dt { color: var(--texto-suave); }
+.pares dd { font-weight: 600; text-align: right; }
+.leyenda { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .8rem; color: var(--texto-suave); margin-top: .9rem; }
+.leyenda span { display: inline-flex; align-items: center; gap: .4rem; }
+.leyenda i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.leyenda i.anillo { border: 1.6px solid #F4F8FC; }
+.matriz rect { transition: opacity .3s; }
+.matriz rect:hover { stroke: var(--luz); stroke-width: 2; }
+.alertas { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.alerta-unidad { display: grid; grid-template-columns: 1fr auto; gap: .1rem .8rem; padding: .6rem .8rem; border-radius: 10px;
+  background: rgba(255,255,255,.03); border-left: 3px solid #44709E; }
+.alerta-unidad.n1 { border-left-color: #F2551A; } .alerta-unidad.n2 { border-left-color: #F2A14C; }
+.alerta-unidad small { color: var(--texto-suave); grid-column: 1; }
+.alerta-unidad b { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-variant-numeric: tabular-nums; }
+.cifra-grande { font-size: 2.2rem; font-weight: 600; margin: 0 0 .6rem; letter-spacing: -.02em; }
+.pasos { margin: 0 0 1rem 1.1rem; padding: 0; display: grid; gap: .45rem; }
+.filtros { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: .8rem; }
+.filtros select, .filtros input { font: inherit; color: var(--texto); background: rgba(7,15,26,.7); border: 1px solid var(--borde-cristal);
+  border-radius: 10px; padding: .55rem .8rem; min-width: 14rem; }
+.tabla-recuento { font-family: var(--f-mono); font-size: .78rem; color: var(--texto-suave); margin: 0 0 .5rem; }
+.tabla-envoltura { max-height: 26rem; overflow: auto; border-radius: 10px; border: 1px solid var(--borde-cristal); }
+.tabla { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.tabla th { position: sticky; top: 0; background: #0B1828; text-align: left; font-weight: 600; color: var(--texto-suave);
+  padding: .6rem .8rem; font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; }
+.tabla td { padding: .5rem .8rem; border-top: 1px solid rgba(127,216,255,.07); }
+.tabla .col-num { text-align: right; font-variant-numeric: tabular-nums; }
+.estado { font-size: .78rem; padding: .15rem .55rem; border-radius: 999px; background: rgba(255,255,255,.05); }
+.estado.e-0 { color: var(--luz); } .estado.e-1 { color: #F2A14C; } .estado.e-2, .estado.e-3 { color: var(--texto-suave); }
+/* Tooltips de Observable Plot en tema oscuro */
+[aria-label="tip"] path { fill: #0B1828; stroke: rgba(127,216,255,.35); }
+[aria-label="tip"] text { fill: var(--texto); }
+@media (max-width: 900px) {
+  .rejilla > .tarjeta.mitad, .rejilla > .tarjeta.tercio, .rejilla > .tarjeta.dos-tercios { grid-column: 1 / -1; }
+}
