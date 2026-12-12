@@ -3,7 +3,7 @@ import { cargar, type Simulador, type Unidades } from "../datos";
 import { dec, entero, pct } from "../formato";
 import { grafGanancia, h, lectura, matrizUnidades, nota, rejilla, tablaSobria, tarjeta } from "../graficos/comunes";
 import { basePlot, C } from "../graficos/tema";
-import { curvaCoste, politicaOptima, puntoOptimo, resultadoInspeccion, sensibilidad } from "../simulador";
+import { curvaCoste, politicaOptima, puntoOptimo, etiquetaOptimo, resultadoInspeccion, sensibilidad } from "../simulador";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export async function render(el: HTMLElement): Promise<void> {
@@ -79,14 +79,16 @@ export async function render(el: HTMLElement): Promise<void> {
     const curva = curvaCoste(orden, y, s.coste_inspeccion, rt);
     const optimo = puntoOptimo(curva, kOpt);
     zonaCoste.replaceChildren(Plot.plot({
-      ...basePlot, width: Math.max(300, zonaCoste.clientWidth - 8 || 600), height: 300,
+      ...basePlot, width: Math.max(300, zonaCoste.clientWidth - 8 || 600), height: 310, marginTop: 40,
       x: { ...basePlot.x, label: "Unidades inspeccionadas", tickFormat: (v: number) => pct(v, 0), domain: [0, 1] },
       y: { ...basePlot.y, label: "Coste total (unidades de coste)" },
       marks: [
         Plot.line(curva, { x: "frac", y: "coste", stroke: C.serie, strokeWidth: 2 }),
-        Plot.ruleX([optimo.frac], { stroke: C.suave, strokeOpacity: 0.5 }),
+        Plot.ruleX([optimo.frac], { stroke: "#F2A14C", strokeOpacity: 0.55, strokeDasharray: "4 3" }),
         Plot.dot([optimo], { x: "frac", y: "coste", r: 6, fill: "#F2A14C", stroke: C.superficie, strokeWidth: 2 }),
-        Plot.text([optimo], { x: "frac", y: "coste", text: () => `Óptimo: ${pct(optimo.frac, 1)}`, dy: -14, fill: C.texto, fontWeight: 600 }),
+        // Arriba del todo, junto a la línea vertical: nunca encima de la curva.
+        Plot.text([optimo], { x: "frac", frameAnchor: "top", text: () => `Óptimo: ${pct(optimo.frac, 1)}`, ...etiquetaOptimo(optimo.frac),
+          dy: 6, fill: "#F2A14C", stroke: C.superficie, strokeWidth: 5, paintOrder: "stroke", fontSize: 14, fontWeight: 600 }),
         Plot.tip(curva, Plot.pointerX({ x: "frac", y: "coste", title: (d: any) => `Inspeccionado ${pct(d.frac, 1)}\nCoste ${entero(d.coste)}\nDetectadas ${entero(d.detectadas)}` })),
       ],
     }));

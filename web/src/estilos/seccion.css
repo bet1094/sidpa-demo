@@ -33,7 +33,8 @@ body[data-vista="inicio"] .riel { opacity: 0; pointer-events: none; }
     linear-gradient(0deg, var(--fondo) 0%, transparent 35%); }
 .cabecera-texto { max-width: 46rem; }
 .num-etapa { color: var(--luz); font-size: .8rem; text-transform: uppercase; margin: 0 0 1rem; }
-.titulo { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: .98; font-weight: 600; outline: none; }
+.titulo { font-size: clamp(2.4rem, 6vw, 5rem); line-height: .98; font-weight: 600; outline: none; }
+.titulo .palabra { display: inline-block; white-space: nowrap; }
 .titulo .letra { display: inline-block; white-space: pre; }
 .conclusion { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--texto-suave); max-width: 38rem; margin: 1.4rem 0 1.4rem; }
 .sellos { display: flex; flex-wrap: wrap; gap: .5rem; }

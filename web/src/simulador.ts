@@ -98,3 +98,8 @@ export function sensibilidad(orden: number[], y: number[], ratios: number[]): Fi
     };
   });
 }
+
+/** Lado de la etiqueta del óptimo: a la derecha del punto, salvo cerca del borde derecho del gráfico. */
+export function etiquetaOptimo(frac: number): { textAnchor: "start" | "end"; dx: number } {
+  return frac > 0.6 ? { textAnchor: "end", dx: -12 } : { textAnchor: "start", dx: 12 };
+}

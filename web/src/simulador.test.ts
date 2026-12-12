@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fixtures from "../public/data/fixtures.json";
 import unidades from "../public/data/unidades.json";
 import {
-  curvaCoste, detectadasNotebook, politicaOptima, puntoOptimo, redondeoPar, resultadoInspeccion, sensibilidad,
+  curvaCoste, detectadasNotebook, politicaOptima, puntoOptimo, etiquetaOptimo, redondeoPar, resultadoInspeccion, sensibilidad,
 } from "./simulador";
 
 const orden = unidades.orden as number[];
@@ -60,5 +60,16 @@ describe("punto óptimo de la curva de coste", () => {
   it("no se sale de la curva si el óptimo es inspeccionarlo todo", () => {
     const c = curvaCoste([0, 1, 2], [0, 0, 1], 1, 100);
     expect(puntoOptimo(c, 3).k).toBe(3);
+  });
+});
+
+describe("etiquetaOptimo", () => {
+  it("pone el texto a la derecha del punto cuando está en la mitad izquierda", () => {
+    expect(etiquetaOptimo(0.001)).toEqual({ textAnchor: "start", dx: 12 });
+    expect(etiquetaOptimo(0.4)).toEqual({ textAnchor: "start", dx: 12 });
+  });
+  it("lo pasa a la izquierda cuando el punto se acerca al borde derecho", () => {
+    expect(etiquetaOptimo(0.75)).toEqual({ textAnchor: "end", dx: -12 });
+    expect(etiquetaOptimo(1)).toEqual({ textAnchor: "end", dx: -12 });
   });
 });

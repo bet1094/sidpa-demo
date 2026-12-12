@@ -52,14 +52,23 @@ export function entrar(vista: HTMLElement, de: Ruta, a: Ruta) {
   }
   const titulo = vista.querySelector<HTMLElement>(".titulo");
   if (titulo && titulo.textContent) {
-    const letras = [...titulo.textContent].map((c) => {
-      const s = document.createElement("span");
-      s.className = "letra";
-      s.textContent = c;
-      return s;
+    // Letras agrupadas por palabra: cada palabra no se corta; el salto de línea solo cae entre palabras.
+    const letras: HTMLSpanElement[] = [];
+    const trozos = titulo.textContent.split(/(\s+)/).filter(Boolean).map((t) => {
+      if (/^\s+$/.test(t)) return document.createTextNode(" ");
+      const palabra = document.createElement("span");
+      palabra.className = "palabra";
+      for (const c of t) {
+        const s = document.createElement("span");
+        s.className = "letra";
+        s.textContent = c;
+        letras.push(s);
+        palabra.append(s);
+      }
+      return palabra;
     });
     titulo.setAttribute("aria-label", titulo.textContent);
-    titulo.replaceChildren(...letras);
+    titulo.replaceChildren(...trozos);
     gsap.from(letras, { opacity: 0, y: 18, filter: "blur(6px)", duration: 0.6, stagger: 0.025, ease: "power3.out" });
   }
   const apoyos = vista.querySelectorAll(".num-etapa, .conclusion, .sellos, .portada-sub, .portada-pista");
