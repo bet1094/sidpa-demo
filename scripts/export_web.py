@@ -167,7 +167,7 @@ def _bloques(A) -> dict[str, dict]:
     fixtures = {
         "inspeccion": {str(f): _r(pr.resultado_inspeccion(score, y, f), 10) for f in FRACCIONES_FIXTURE},
         "politica": {str(r): _r(pr.politica_optima(score, y, 1, r), 10) for r in RATIOS_FIXTURE},
-        "sensibilidad": _filas(pr.sensibilidad_costes(score, y)),
+        "sensibilidad": _r(pr.sensibilidad_costes(score, y).to_dict(orient="records"), 10),
         "detectadas_20": pr.detectadas_notebook(score, y, 0.2),
     }
 

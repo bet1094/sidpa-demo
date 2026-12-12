@@ -1,0 +1,13 @@
+:root {
+  --ink: #0E2238; --navy: #1F4068; --navy-deep: #16263A; --navy-soft: #8DA2BE;
+  --steel-bg: #F1F3F6; --rule: #E1E6EC; --muted: #5F6B7A; --baseline: #A3ADB9;
+  --orange: #E8590C; --orange-mid: #F59F4A; --orange-pale: #FBD5A8; --green: #2B8A5E;
+  --luz: #7FD8FF;
+  --fondo: #070F1A;
+  --texto: #E8EEF6; --texto-suave: #9FB0C6;
+  --cristal: rgba(14, 34, 56, 0.55); --borde-cristal: rgba(127, 216, 255, 0.16);
+  --f-titulo: "Space Grotesk", system-ui, sans-serif;
+  --f-texto: "Manrope", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --r: 16px;
+}
