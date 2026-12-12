@@ -1,6 +1,6 @@
 import * as Plot from "@observablehq/plot";
 import { cargar, type ShapLocal, type Unidades } from "../datos";
-import { dec, entero } from "../formato";
+import { dec, entero, enTitulo } from "../formato";
 import { h, nota, rejilla, tarjeta } from "../graficos/comunes";
 import { basePlot, C, NIVELES } from "../graficos/tema";
 import { consultaUnidad } from "./e5-puntuacion";
@@ -104,13 +104,13 @@ export async function render(el: HTMLElement): Promise<void> {
     const id = actual;
     const f = await consultaUnidad(id);
     const d = sl.unidades[String(id)];
-    cCascada.querySelector("h3")!.textContent = `Descomposición de la unidad ${id}`;
+    cCascada.querySelector("h3")!.textContent = enTitulo(`Descomposición de la unidad ${id}`);
     const n = Number(selN.value);
     [...cCascada.children].slice(1).forEach((c) => c.remove());
     cCascada.append(cascada(sl, id, n, cCascada),
       h("p", { class: "tarjeta-sub" }, `SHAP descompone la profundidad media a la que los árboles aíslan la unidad (con signo cambiado: cuanto menos profunda, más anómala). Valor base + contribuciones = ${dec(d.salida, 2)}, que equivale a una puntuación del modelo final de ${dec(d.puntuacion_final, 4)}. z = desviaciones típicas respecto al comportamiento normal.`));
     cInforme.replaceChildren(
-      h("header", { class: "tarjeta-cab" }, h("h3", {}, "Informe de inspección")),
+      h("header", { class: "tarjeta-cab" }, h("h3", {}, "Informe de Inspección")),
       h("p", { class: "informe-cab" }, h("strong", {}, `Unidad ${id}`), " ", h("span", { class: `etiqueta-nivel n${f.nivel}` }, f.nombreNivel)),
       h("p", { class: "tarjeta-sub" }, `Puntuación ${dec(f.score, 3)}. Clase real en SECOM: ${f.anomalia ? "Anómala (Fail)" : "Normal (Pass)"}.`),
       h("ol", { class: "indicios" }, ...d.indicios.map((x: any) => h("li", {},
@@ -128,7 +128,7 @@ export async function render(el: HTMLElement): Promise<void> {
   selN.addEventListener("change", pintarLocal);
 
   const local = h("section", { class: "bloque" },
-    h("h2", { class: "subtitulo" }, "SHAP local: por qué una unidad concreta es sospechosa"),
+    h("h2", { class: "subtitulo" }, "SHAP Local: Por Qué una Unidad Concreta Es Sospechosa"),
     h("div", { class: "filtros" }, selUnidad, entrada, selN),
     rejilla(cCascada, cInforme), avisos);
 

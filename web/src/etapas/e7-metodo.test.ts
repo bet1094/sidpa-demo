@@ -67,6 +67,6 @@ describe("Sobre el proyecto", () => {
     const raiz = document.createElement("div");
     await montarProyecto(raiz);
     expect(raiz.textContent).toContain("[[pendiente:");
-    expect(raiz.querySelector("h1")?.textContent).toBe("Sobre el proyecto");
+    expect(raiz.querySelector("h1")?.textContent).toBe("Sobre el Proyecto");
   });
 });

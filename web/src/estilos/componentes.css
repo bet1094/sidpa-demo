@@ -64,7 +64,7 @@
 .panel-intro .nota { font-size: 1rem; }
 .tarjeta-col { grid-column: span 3; min-width: 0; }
 @media (max-width: 900px) { .tarjeta-col { grid-column: 1 / -1; } }
-.subtitulo { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 300; margin: 1rem 0 1rem; }
+.subtitulo { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; margin: 1rem 0 1rem; }
 .bloque { display: grid; gap: 1rem; }
 .etiqueta-nivel { font-size: .78rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; border: 1px solid; }
 .etiqueta-nivel.n1 { color: #F2551A; border-color: rgba(242,85,26,.5); }

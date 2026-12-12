@@ -47,7 +47,7 @@ export async function render(el: HTMLElement): Promise<void> {
     nota("El autoencoder necesita TensorFlow y su entrenamiento no es reproducible bit a bit entre plataformas; su fila muestra la media y desviación impresas en el notebook original. Los otros tres detectores se recalculan aquí pliegue a pliegue. Las barras son intervalos de confianza del 95 % y se solapan: ningún detector es estadísticamente superior (conclusión del TFM)."));
 
   el.append(rejilla(cpr, croc), tabla,
-    nota("La puntuación que el motor asigna a cada unidad, el ranking y la consulta individual están en la etapa siguiente, <b>Detección · puntuación</b>."));
+    nota("La puntuación que el motor asigna a cada unidad, el ranking y la consulta individual están en la etapa siguiente, <b>Detección · Puntuación</b>."));
   cpr.append(comparativa(r, "pr", base, "azar", cpr, motor.modelo), leyenda);
   croc.append(comparativa(r, "roc", 0.5, "azar", croc, motor.modelo), leyenda.cloneNode(true));
 }

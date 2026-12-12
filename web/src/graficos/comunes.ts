@@ -1,3 +1,4 @@
+import { enTitulo } from "../formato";
 // Piezas comunes de las secciones: tarjetas, lectura de cifras, tablas y gráficos.
 import * as Plot from "@observablehq/plot";
 import type { Procedencia } from "../datos";
@@ -20,7 +21,7 @@ export function sello(p: Procedencia) {
 
 /** Tarjeta de cristal con título, subtítulo opcional y sello. */
 export function tarjeta(titulo: string, opciones: { sub?: string; sello?: Procedencia; ancho?: "completo" | "mitad" | "tercio" | "dos-tercios" } = {}, ...hijos: Node[]) {
-  const cab = h("header", { class: "tarjeta-cab" }, h("h3", {}, titulo), opciones.sello ? sello(opciones.sello) : null);
+  const cab = h("header", { class: "tarjeta-cab" }, h("h3", {}, enTitulo(titulo)), opciones.sello ? sello(opciones.sello) : null);
   return h("section", { class: `tarjeta ${opciones.ancho ?? "completo"}` }, cab,
     opciones.sub ? h("p", { class: "tarjeta-sub" }, opciones.sub) : null, ...hijos);
 }

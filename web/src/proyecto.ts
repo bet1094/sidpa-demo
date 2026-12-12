@@ -1,6 +1,6 @@
 // «Sobre el proyecto». Los huecos [[pendiente: …]] los completa la autora (spec §9).
 import { cargar } from "./datos";
-import { entero } from "./formato";
+import { entero, enTitulo } from "./formato";
 import { h } from "./graficos/comunes";
 import { ETAPAS } from "./etapas";
 import { hashDe, type NumEtapa } from "./rutas";
@@ -24,9 +24,9 @@ export async function montarProyecto(raiz: HTMLElement, vigente: () => boolean =
   const cab = h("header", { class: "cabecera", style: `--fondo-img:url("${import.meta.env.BASE_URL}media/fondo-proyecto.webp")` },
     h("div", { class: "cabecera-texto" },
       h("p", { class: "num-etapa mono" }, "Trabajo Fin de Máster"),
-      titulo1("Sobre el proyecto"),
+      titulo1("Sobre el Proyecto"),
       h("p", { class: "conclusion" }, "SIDPA es un sistema que detecta unidades anómalas en la fabricación de semiconductores, explica qué sensores las delatan y ordena el trabajo de inspección.")));
-  const bloque = (titulo: string, ...hijos: (Node | string)[]) => h("section", { class: "tarjeta proyecto-bloque" }, h("h2", {}, titulo), ...hijos);
+  const bloque = (titulo: string, ...hijos: (Node | string)[]) => h("section", { class: "tarjeta proyecto-bloque" }, h("h2", {}, enTitulo(titulo)), ...hijos);
   const cuerpo = h("div", { class: "cuerpo proyecto" },
     bloque("El problema",
       h("p", {}, "En una fábrica de obleas, cada unidad pasa por cientos de sensores y solo una pequeña parte resulta defectuosa. Inspeccionarlo todo es caro; inspeccionar al azar deja escapar defectos. SIDPA propone otra cosa: puntuar cada unidad por lo que se aparta del comportamiento normal y revisar primero las más sospechosas.")),

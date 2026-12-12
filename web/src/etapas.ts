@@ -26,7 +26,7 @@ const contenido = (cargarModulo: () => Promise<{ render: (el: HTMLElement) => Pr
 
 export const ETAPAS: Etapa[] = [
   {
-    n: 1, slug: "vision", titulo: "Visión general", fondo: "fondo-1", procedencias: ["recalculado"],
+    n: 1, slug: "vision", titulo: "Visión General", fondo: "fondo-1", procedencias: ["recalculado"],
     conclusion: "Una línea de producción, cientos de sensores y pocas anomalías: el reto es encontrarlas sin inspeccionarlo todo.",
     async cifras() {
       const r = await d("resumen");
@@ -71,7 +71,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e3-exploracion")),
   },
   {
-    n: 4, slug: "comparacion", titulo: "Detección · comparación", fondo: "fondo-4",
+    n: 4, slug: "comparacion", titulo: "Detección · Comparación", fondo: "fondo-4",
     procedencias: ["recalculado", "historico"],
     conclusion: "Cuatro detectores no supervisados compiten en validación cruzada a la prevalencia real.",
     async cifras() {
@@ -86,7 +86,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e4-comparacion")),
   },
   {
-    n: 5, slug: "puntuacion", titulo: "Detección · puntuación", fondo: "fondo-5", procedencias: ["recalculado"],
+    n: 5, slug: "puntuacion", titulo: "Detección · Puntuación", fondo: "fondo-5", procedencias: ["recalculado"],
     conclusion: "El motor asigna a cada unidad una puntuación de anomalía y las ordena de más a menos sospechosa.",
     async cifras() {
       const det = await d("deteccion");

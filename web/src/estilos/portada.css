@@ -19,9 +19,12 @@
 .etiqueta-nodo.activo, .etiqueta-nodo:focus-visible { background: rgba(7,15,26,.82); box-shadow: 0 0 0 1px rgba(127,216,255,.35), 0 10px 40px rgba(0,0,0,.5); z-index: 2; }
 .etiqueta-nodo.activo .etq-ficha, .etiqueta-nodo:focus-visible .etq-ficha { display: block; }
 .etiqueta-nodo.metodo .etq-num { color: #F2A14C; }
-.portada-titular { position: absolute; left: clamp(1.2rem, 5vw, 4rem); bottom: clamp(1.5rem, 7vh, 4.5rem); max-width: 36rem; pointer-events: none; }
-.portada-titular .titulo { font-size: clamp(3.4rem, 9vw, 7.5rem); font-weight: 300; letter-spacing: .08em; line-height: 1; outline: none; }
-.portada-sub { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--texto-suave); margin: .8rem 0 1rem; }
+.portada-titular { position: absolute; left: clamp(1.2rem, 5vw, 4rem); bottom: clamp(1.5rem, 7vh, 4.5rem); max-width: 36rem; pointer-events: none; isolation: isolate; }
+/* Sombra difusa tras el titular: la fábrica de fondo es clara en el suelo y restaba contraste al texto. */
+.portada-titular::before { content: ""; position: absolute; inset: -5rem -9rem -4rem -6rem; z-index: -1;
+  background: radial-gradient(ellipse at 35% 60%, rgba(7,15,26,.88) 0%, rgba(7,15,26,.6) 45%, rgba(7,15,26,0) 75%); }
+.portada-titular .titulo { font-size: clamp(3.4rem, 9vw, 7.5rem); font-weight: 600; letter-spacing: .06em; line-height: 1; outline: none; }
+.portada-sub { font-size: clamp(1rem, 1.5vw, 1.2rem); color: #C9D6E6; margin: .8rem 0 1rem; }
 .portada-pista { font-size: .72rem; color: var(--luz); text-transform: uppercase; letter-spacing: .14em; margin: 0; }
 /* Respaldo: imagen fija + lista vertical */
 .portada-3d.sin-3d { position: relative; inset: auto; height: 100%; display: grid; align-items: center; justify-items: end; padding: 5.5rem clamp(1rem, 5vw, 4rem) 2rem; overflow-y: auto; }

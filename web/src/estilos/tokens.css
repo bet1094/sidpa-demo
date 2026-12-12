@@ -6,8 +6,8 @@
   --fondo: #070F1A;
   --texto: #E8EEF6; --texto-suave: #9FB0C6;
   --cristal: rgba(14, 34, 56, 0.55); --borde-cristal: rgba(127, 216, 255, 0.16);
-  --f-titulo: "Space Grotesk", system-ui, sans-serif;
-  --f-texto: "Manrope", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --f-titulo: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-texto: "Inter", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
   --r: 16px;
 }

@@ -68,7 +68,7 @@ export function montarEscena(capa: HTMLElement, o: { alFallar: () => void }): ()
   escena.add(fondo);
   new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}media/portada.webp`, (tx) => {
     tx.colorSpace = THREE.SRGBColorSpace;
-    matFondo.map = tx; matFondo.color.set(0x4a5b6e); matFondo.needsUpdate = true;
+    matFondo.map = tx; matFondo.color.set(0x8a9bb0); matFondo.needsUpdate = true;
     ajustar();
   }, undefined, () => {});
 
@@ -202,7 +202,7 @@ export function montarEscena(capa: HTMLElement, o: { alFallar: () => void }): ()
     const altoVisible = 2 * medio * (distancia + 40);
     const img = matFondo.map?.image as { width?: number; height?: number } | undefined;
     const ra = img?.width && img.height ? img.width / img.height : 16 / 9;
-    const alto = Math.max(altoVisible, (altoVisible * camara.aspect) / ra) * 1.4; // margen para la inclinación y la deriva
+    const alto = Math.max(altoVisible, (altoVisible * camara.aspect) / ra) * 1.3; // margen para la inclinación y la deriva
     fondo.scale.set(alto * ra, alto, 1);
   };
   const ro = new ResizeObserver(ajustar);

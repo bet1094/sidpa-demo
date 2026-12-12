@@ -11,7 +11,7 @@ export const textos = {
   marca: "SIDPA",
   subtitulo: "Detección y priorización de anomalías en la fabricación de semiconductores",
   explorar: "Explorar",
-  sobre: "Sobre el proyecto",
+  sobre: "Sobre el Proyecto",
   volver: "Volver a la línea",
   anterior: "Anterior",
   siguiente: "Siguiente",

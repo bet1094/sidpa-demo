@@ -1,6 +1,7 @@
 import { ErrorDatos } from "../datos";
 import { ETAPAS, type Etapa } from "../etapas";
 import { SELLOS, textos } from "../textos";
+import { enTitulo } from "../formato";
 
 const media = (nombre: string) => `${import.meta.env.BASE_URL}media/${nombre}.webp`;
 const num = (n: number) => (n === 9 ? "M" : String(n).padStart(2, "0"));
@@ -15,7 +16,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, clase?: string, texto
 
 /** h1 de cada vista: enfocable por programa para anunciar la sección al navegar. */
 export function titulo1(texto: string) {
-  const t = el("h1", "titulo", texto);
+  const t = el("h1", "titulo", enTitulo(texto));
   t.tabIndex = -1;
   return t;
 }

@@ -15,7 +15,7 @@ export const NIVELES = [
 export const colorNivel = (n: number) => NIVELES[n - 1]?.color ?? C.azar;
 
 export const basePlot = {
-  style: { background: "transparent", color: C.suave, fontFamily: "Manrope, system-ui, sans-serif", fontSize: "12px" },
+  style: { background: "transparent", color: C.suave, fontFamily: "Inter, system-ui, sans-serif", fontSize: "12px" },
   marginLeft: 48, marginBottom: 40, marginTop: 16, marginRight: 16,
   x: { grid: false, tickSize: 0, labelArrow: "none" as const },
   y: { grid: true, tickSize: 0, labelArrow: "none" as const },

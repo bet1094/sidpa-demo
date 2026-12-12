@@ -7,3 +7,25 @@ export function entero(x: number): string {
 export const dec = (x: number, d = 1) => nf(d).format(x);
 export const pct = (x: number, d = 1) => `${dec(100 * x, d)} %`;
 export const pctDirecto = (x: number, d = 1) => `${dec(x, d)} %`;
+
+// Palabras que van en minúscula dentro de un título (salvo al inicio o tras «:» o «·»).
+const MENORES = new Set(["a", "al", "con", "de", "del", "e", "el", "en", "frente", "la", "las", "lo", "los", "o", "para", "por", "sin", "su", "sus", "u", "un", "una", "y"]);
+
+/** Formato título: mayúscula inicial en cada palabra, salvo artículos, preposiciones y conjunciones.
+ *  No toca siglas, identificadores ni cifras (SHAP, sensor_116, 3D). */
+export function enTitulo(s: string): string {
+  let inicio = true;
+  return s.split(/(\s+)/).map((p) => {
+    if (/^\s+$/.test(p) || p === "") return p;
+    if (p === "·" || p === "—" || p === "–") { inicio = true; return p; }
+    const tras = /[:·]$/.test(p);
+    let r = p;
+    const intacta = /[A-ZÁÉÍÓÚÑ0-9_]/.test(p.slice(1)) || /^[^a-záéíóúñü]/i.test(p) || /_/.test(p) || /^\p{Ll}/u.test(p) === false;
+    if (!intacta) {
+      const base = p.toLowerCase().replace(/[:,.;]$/, "");
+      if (inicio || !MENORES.has(base)) r = p.charAt(0).toLocaleUpperCase("es") + p.slice(1);
+    }
+    inicio = tras;
+    return r;
+  }).join("");
+}

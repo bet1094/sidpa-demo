@@ -1,8 +1,9 @@
-import "@fontsource/space-grotesk/300.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/manrope/400.css";
-import "@fontsource/manrope/600.css";
-import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/barlow-semi-condensed/500.css";
+import "@fontsource/barlow-semi-condensed/600.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./estilos/tokens.css";
 import "./estilos/base.css";
 import "./estilos/seccion.css";
@@ -46,7 +47,7 @@ async function mostrar() {
   else if (r.tipo === "proyecto") await montarProyecto(vista, () => mio === turno);
   else limpiar = montarPortada(vista);
   if (mio !== turno) return;
-  document.title = e ? `${e.titulo} · SIDPA` : r.tipo === "proyecto" ? "Sobre el proyecto · SIDPA" : "SIDPA · Detección y priorización de anomalías";
+  document.title = e ? `${e.titulo} · SIDPA` : r.tipo === "proyecto" ? "Sobre el Proyecto · SIDPA" : "SIDPA · Detección y priorización de anomalías";
   entrar(vista, de, r);
   (vista.querySelector("h1") as HTMLElement | null)?.focus?.({ preventScroll: true });
 }

@@ -1,5 +1,6 @@
 // Genera public/media/*.webp y og.jpg a partir de docs/media_fuente/.
-// - portada.webp: la imagen de portada (Canva).
+// - portada.webp: la fábrica 3D (docs/media_fuente/portada-fabrica.webp), desenfocada y oscurecida:
+//   trae rótulos incrustados en inglés que no deben leerse ni competir con las etiquetas de la escena 3D.
 // - fondo-2/4/7: los fondos de Canva si están descargados en docs/media_fuente/
 //   (fondo-2-calidad.jpg|png, fondo-4-deteccion.jpg|png, fondo-7-priorizacion.jpg|png);
 //   si faltan, una variante provisional de la portada (otro encuadre y otro tono). fondo-5 reutiliza fondo-4.
@@ -18,7 +19,8 @@ const DESTINO = resolve(aqui, "../public/media");
 const LIMITE = 300 * 1024;
 const ANCHO = 1920; // la fuente mide 1920 px: no se amplía
 const ALTO = 1080;
-const portada = resolve(FUENTE, "portada-canva-v1.jpg");
+const portada = resolve(FUENTE, "portada-canva-v1.jpg"); // base de los fondos derivados y de og.jpg
+const fabrica = resolve(FUENTE, "portada-fabrica.webp");
 
 const buscar = (base) => ["jpg", "jpeg", "png", "webp"].map((x) => resolve(FUENTE, `${base}.${x}`)).find(existsSync);
 
@@ -95,7 +97,8 @@ async function og() {
 }
 
 const informe = [];
-informe.push(await guardarWebp(sharp(portada).resize(ANCHO, ALTO, { fit: "cover" }), "portada.webp"));
+informe.push(await guardarWebp(sharp(existsSync(fabrica) ? fabrica : portada).resize(ANCHO, ALTO, { fit: "cover" })
+  .blur(existsSync(fabrica) ? 7 : 0.3).modulate({ brightness: 0.78, saturation: 0.9 }), "portada.webp"));
 informe.push(await guardarWebp(variante({ zoom: 1.15, cx: 0.42, brillo: 0.9 }), "fondo-1.webp"));
 informe.push(await guardarWebp(variante({ zoom: 1.6, cx: 0.62, cy: 0.42, brillo: 0.85, sat: 0.8, tono: 18 }), "fondo-metodo.webp"));
 informe.push(await guardarWebp(variante({ zoom: 1.3, cx: 0.3, cy: 0.55, brillo: 0.8, sat: 0.7, voltear: true }), "fondo-proyecto.webp"));
