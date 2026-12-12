@@ -6,6 +6,7 @@ import { ETAPAS } from "./etapas";
 import { hashDe, type NumEtapa } from "./rutas";
 import { aviso, titulo1 } from "./plantilla/seccion";
 import { icono, type NombreIcono } from "./iconos";
+import { tfm } from "./textos";
 
 const pendiente = (que: string) => h("span", { class: "pendiente" }, `[[pendiente: ${que}]]`);
 
@@ -37,9 +38,10 @@ export async function montarProyecto(raiz: HTMLElement, vigente: () => boolean =
       h("ol", { class: "cadena" }, ...ETAPAS.filter((e) => e.n <= 8).map((e) => h("li", {}, h("a", { href: hashDe({ tipo: "etapa", n: e.n as NumEtapa }) }, e.titulo), ". ", e.conclusion)))),
     bloque("persona", "Autoría",
       h("dl", { class: "pares" },
-        h("dt", {}, "Autora"), h("dd", {}, pendiente("nombre con el que firmas")),
-        h("dt", {}, "Máster"), h("dd", {}, "Máster en Data Analytics, Universidad Internacional de Valencia"),
-        h("dt", {}, "Papel"), h("dd", {}, pendiente("tu papel en el proyecto")))),
+        h("dt", {}, "Autora"), h("dd", {}, tfm.autora),
+        h("dt", {}, "Tutor"), h("dd", {}, tfm.tutor),
+        h("dt", {}, "Trabajo"), h("dd", {}, `${tfm.tipo} · ${tfm.convocatoria}`),
+        h("dt", {}, "Máster"), h("dd", {}, `${tfm.master}, ${tfm.universidad}`))),
     bloque("codigo", "Tecnologías",
       h("p", {}, "Análisis en Python (pandas, scikit-learn, SHAP), con validación cruzada estratificada 5 × 3 y semilla fija. Esta web es estática: TypeScript, Three.js para la escena 3D y Observable Plot para los gráficos, con cifras exportadas de los artefactos del análisis.")),
     bloque("enlace", "Enlaces",

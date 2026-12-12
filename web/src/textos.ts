@@ -22,3 +22,13 @@ export const textos = {
   listaEtapas: "Etapas del recorrido",
   metodo: "Método",
 };
+
+/** Datos del Trabajo Fin de Máster: una sola fuente para la portada y «Sobre el Proyecto». */
+export const tfm = {
+  tipo: "Trabajo Fin de Máster",
+  master: "Máster en Data Analytics",
+  universidad: "Universidad Internacional de Valencia",
+  convocatoria: "Convocatoria 2025-2026",
+  autora: "Betzabeth Querales",
+  tutor: "Gabriel Marin",
+};
