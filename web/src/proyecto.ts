@@ -5,6 +5,7 @@ import { h } from "./graficos/comunes";
 import { ETAPAS } from "./etapas";
 import { hashDe, type NumEtapa } from "./rutas";
 import { aviso, titulo1 } from "./plantilla/seccion";
+import { icono, type NombreIcono } from "./iconos";
 
 const pendiente = (que: string) => h("span", { class: "pendiente" }, `[[pendiente: ${que}]]`);
 
@@ -26,22 +27,22 @@ export async function montarProyecto(raiz: HTMLElement, vigente: () => boolean =
       h("p", { class: "num-etapa mono" }, "Trabajo Fin de Máster"),
       titulo1("Sobre el Proyecto"),
       h("p", { class: "conclusion" }, "SIDPA es un sistema que detecta unidades anómalas en la fabricación de semiconductores, explica qué sensores las delatan y ordena el trabajo de inspección.")));
-  const bloque = (titulo: string, ...hijos: (Node | string)[]) => h("section", { class: "tarjeta proyecto-bloque" }, h("h2", {}, enTitulo(titulo)), ...hijos);
+  const bloque = (ic: NombreIcono, titulo: string, ...hijos: (Node | string)[]) => h("section", { class: "tarjeta proyecto-bloque" }, h("h2", {}, icono(ic), enTitulo(titulo)), ...hijos);
   const cuerpo = h("div", { class: "cuerpo proyecto" },
-    bloque("El problema",
+    bloque("fabrica", "El problema",
       h("p", {}, "En una fábrica de obleas, cada unidad pasa por cientos de sensores y solo una pequeña parte resulta defectuosa. Inspeccionarlo todo es caro; inspeccionar al azar deja escapar defectos. SIDPA propone otra cosa: puntuar cada unidad por lo que se aparta del comportamiento normal y revisar primero las más sospechosas.")),
-    bloque("Los datos",
+    bloque("sensor", "Los datos",
       h("p", {}, `SECOM (McCann y Johnston, 2008), del UCI Machine Learning Repository: ${entero(rt.unidades)} unidades con ${entero(rt.sensores)} sensores anonimizados (sensor_000 a ${ultimo}) y la etiqueta de control de calidad. Al estar anonimizados, el sistema no atribuye significado físico a ningún sensor.`)),
-    bloque("Qué hace SIDPA",
+    bloque("ia", "Qué hace SIDPA",
       h("ol", { class: "cadena" }, ...ETAPAS.filter((e) => e.n <= 8).map((e) => h("li", {}, h("a", { href: hashDe({ tipo: "etapa", n: e.n as NumEtapa }) }, e.titulo), ". ", e.conclusion)))),
-    bloque("Autoría",
+    bloque("persona", "Autoría",
       h("dl", { class: "pares" },
         h("dt", {}, "Autora"), h("dd", {}, pendiente("nombre con el que firmas")),
         h("dt", {}, "Máster"), h("dd", {}, "Máster en Data Analytics, Universidad Internacional de Valencia"),
         h("dt", {}, "Papel"), h("dd", {}, pendiente("tu papel en el proyecto")))),
-    bloque("Tecnologías",
+    bloque("codigo", "Tecnologías",
       h("p", {}, "Análisis en Python (pandas, scikit-learn, SHAP), con validación cruzada estratificada 5 × 3 y semilla fija. Esta web es estática: TypeScript, Three.js para la escena 3D y Observable Plot para los gráficos, con cifras exportadas de los artefactos del análisis.")),
-    bloque("Enlaces",
+    bloque("enlace", "Enlaces",
       h("ul", { class: "enlaces" },
         h("li", {}, h("a", { href: "https://github.com/bet1094/sidpa-demo", rel: "noopener" }, "Código en GitHub")),
         h("li", {}, pendiente("PDF del TFM")),

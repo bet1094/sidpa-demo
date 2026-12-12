@@ -1,6 +1,6 @@
 # SIDPA: demo interactiva
 
-**Sistema Inteligente de Detección y Priorización de Anomalías en procesos industriales.**
+🏭 🔬 🤖 **Sistema Inteligente de Detección y Priorización de Anomalías en procesos industriales.**
 Aplicación Streamlit que reproduce y permite explorar el sistema desarrollado en el Trabajo Fin de
 Máster (Máster en Data Analytics, Universidad Internacional de Valencia) a partir del notebook
 `SIDPA.ipynb`.
@@ -9,7 +9,7 @@ Máster (Máster en Data Analytics, Universidad Internacional de Valencia) a par
 > Repository, 2008). La aplicación no está conectada a ninguna planta, no recibe datos en tiempo real
 > y no genera predicciones sobre producción nueva.
 
-## Web de portafolio (3D)
+## 🌐 Web de portafolio (3D)
 
 **<https://bet1094.github.io/sidpa-demo/>** · versión estática de la demo, sin servidor: portada con
 un menú 3D (Three.js) y nueve secciones (las 8 etapas de SIDPA y Método) con las mismas cifras que la
@@ -39,7 +39,7 @@ cd web && npx vitest run && npm run build
 **Desplegar.** Cada `git push` a `main` que toque `web/` ejecuta el flujo de GitHub Actions. La
 primera vez hay que activar Pages en el repositorio: *Settings → Pages → Source: GitHub Actions*.
 
-## Aplicación Streamlit: qué contiene
+## 📊 Aplicación Streamlit: qué contiene
 
 | Página | Contenido |
 |---|---|
@@ -57,7 +57,7 @@ Cada bloque lleva un sello de procedencia:
 * **Histórico TFM**: valor leído de las salidas guardadas del notebook. Solo para el autoencoder (requiere TensorFlow).
 * **Simulación sobre SECOM**: escenario interactivo sobre los datos históricos.
 
-## Ejecución local
+## 💻 Ejecución local
 
 Requisitos: Python 3.13 (las versiones de `requirements.txt` están fijadas para que los modelos `.joblib` carguen igual en cualquier equipo).
 
@@ -75,7 +75,7 @@ streamlit run app.py
 La aplicación se abre en <http://localhost:8501>. Los artefactos del modelo ya vienen en `models/`,
 así que arranca en segundos sin entrenar nada.
 
-## Compartir la demo sin instalar nada (Streamlit Community Cloud)
+## 🔗 Compartir la demo sin instalar nada (Streamlit Community Cloud)
 
 1. Sube esta carpeta a un repositorio de GitHub (incluidas `data/` y `models/`).
 2. Entra en <https://share.streamlit.io> con tu cuenta de GitHub y pulsa **Create app**.
@@ -84,7 +84,7 @@ así que arranca en segundos sin entrenar nada.
 5. Pulsa **Deploy**. Obtendrás una URL pública `https://<nombre>.streamlit.app` que cualquiera puede
    abrir desde el navegador.
 
-## Reproducir los artefactos
+## 🧠 Reproducir los artefactos
 
 ```bash
 # 1) Cifras de referencia leídas del notebook original (solo lectura)
@@ -98,7 +98,7 @@ python scripts/build_artifacts.py --autoencoder
 
 Si `data/` está vacía, el script descarga SECOM de UCI igual que el notebook.
 
-## Pruebas
+## ✅ Pruebas
 
 ```bash
 pytest -q
@@ -110,7 +110,7 @@ pytest -q
 * `tests/test_app.py`: cada página se ejecuta sin excepciones y los controles (sliders, filtros,
   consulta individual) cambian los resultados.
 
-## Estructura
+## 🗂️ Estructura
 
 ```
 app.py                     navegación y estilo
@@ -137,7 +137,7 @@ docs/                      auditoría y sistema de diseño
 screenshots/               capturas de la aplicación
 ```
 
-## Capturas
+## 🖼️ Capturas
 
 | | |
 |---|---|
@@ -148,7 +148,7 @@ screenshots/               capturas de la aplicación
 
 Para regenerarlas con la app en marcha: `bash scripts/capturas.sh`.
 
-## Datos y licencia
+## 🏭 Datos y licencia
 
 SECOM: McCann, M. y Johnston, A. (2008). *SECOM* [Dataset]. UCI Machine Learning Repository.
 <https://doi.org/10.24432/C54305>. Licencia CC BY 4.0.

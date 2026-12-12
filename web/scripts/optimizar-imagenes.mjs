@@ -6,6 +6,8 @@
 //   si faltan, una variante provisional de la portada (otro encuadre y otro tono). fondo-5 reutiliza fondo-4.
 // - fondo-1, fondo-metodo, fondo-proyecto: encuadres y tonos de la portada.
 // - fondo-3, fondo-6, fondo-8: fondos generativos en código (sin texto, sin IA).
+// - ilustracion-camara.webp, ilustracion-cabezal.webp: dibujos de despiece (línea negra sobre blanco) pasados a
+//   línea cian clara sobre transparente, para el fondo oscuro de la web.
 // - og.jpg: vista previa 1200×630 compuesta aquí con el título (texto puesto en código, no por IA).
 // Uso: node scripts/optimizar-imagenes.mjs   (desde web/)
 import { existsSync, statSync } from "node:fs";
@@ -96,7 +98,25 @@ async function og() {
   return { nombre: "og.jpg", kb: Math.round(statSync(resolve(DESTINO, "og.jpg")).size / 1024) };
 }
 
+/** Dibujo de línea negra sobre blanco → línea cian clara con fondo transparente (estilo plano técnico). */
+async function lineasClaras(origen, nombre) {
+  const alfa = await sharp(origen).greyscale().normalise().negate().linear(1.25, -20).toColourspace("b-w").raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = alfa.info;
+  const color = await sharp({ create: { width, height, channels: 3, background: "#CDEBFF" } }).raw().toBuffer();
+  const buf = await sharp(color, { raw: { width, height, channels: 3 } }).joinChannel(alfa.data, { raw: { width, height, channels: 1 } })
+    .png().toBuffer();
+  const img = sharp(buf).trim({ threshold: 1 });
+  for (const q of [86, 80, 72, 64]) {
+    const out = await img.clone().webp({ quality: q, alphaQuality: 90, effort: 6 }).toBuffer();
+    if (out.length <= LIMITE) { await sharp(out).toFile(resolve(DESTINO, nombre)); return { nombre, kb: Math.round(out.length / 1024), q }; }
+  }
+  throw new Error(`${nombre} no baja de 300 KB`);
+}
+
 const informe = [];
+for (const [fuente, destino] of [["sensor-camara-vision.png", "ilustracion-camara.webp"], ["sensor-cabezal-optico.webp", "ilustracion-cabezal.webp"]]) {
+  if (existsSync(resolve(FUENTE, fuente))) informe.push(await lineasClaras(resolve(FUENTE, fuente), destino));
+}
 informe.push(await guardarWebp(sharp(existsSync(fabrica) ? fabrica : portada).resize(ANCHO, ALTO, { fit: "cover" })
   .blur(existsSync(fabrica) ? 7 : 0.3).modulate({ brightness: 0.78, saturation: 0.9 }), "portada.webp"));
 informe.push(await guardarWebp(variante({ zoom: 1.15, cx: 0.42, brillo: 0.9 }), "fondo-1.webp"));

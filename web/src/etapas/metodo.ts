@@ -10,11 +10,11 @@ export async function render(el: HTMLElement): Promise<void> {
   const meta = m.meta, ref = m.referencia;
   const ok = filas.filter((f) => f.coincide).length;
 
-  const queEs = tarjeta("Qué es esta web", {},
+  const queEs = tarjeta("Qué es esta web", { icono: "ia" },
     h("p", {}, "Una presentación navegable del sistema SIDPA desarrollado en el Trabajo Fin de Máster. Reproduce el notebook ", h("code", {}, ref.fuente), ` sobre el conjunto público SECOM (McCann y Johnston, 2008, UCI Machine Learning Repository): ${entero(rt.unidades)} obleas fabricadas entre el ${rt.fecha_inicio} y el ${rt.fecha_fin}, con ${entero(rt.sensores)} sensores anonimizados y la etiqueta de control de calidad.`),
     h("p", {}, h("b", {}, "Qué no es. "), "No está conectada a una planta, no recibe datos en tiempo real y no genera predicciones sobre producción nueva. Las etiquetas «anómala» son las del propio conjunto SECOM."));
 
-  const tipos = tarjeta("Tipos de resultado", {},
+  const tipos = tarjeta("Tipos de resultado", { icono: "datos" },
     h("dl", { class: "tipos" },
       h("dt", {}, sello("recalculado")), h("dd", {}, "Se calcula a partir de SECOM con el mismo código, los mismos parámetros y la semilla 42 del notebook. Es el caso de casi todas las cifras."),
       h("dt", {}, sello("historico")), h("dd", {}, "Valor leído de las salidas guardadas del notebook original, sin recalcular: el autoencoder (requiere TensorFlow y no es reproducible bit a bit entre plataformas), Fuzzy C-Means (requiere scikit-fuzzy) y la columna de referencia de la tabla de abajo."),
@@ -32,7 +32,7 @@ export async function render(el: HTMLElement): Promise<void> {
   };
   conmutador.addEventListener("change", pintar);
   pintar();
-  const contraste = tarjeta("Contraste con el notebook", { sello: "recalculado" },
+  const contraste = tarjeta("Contraste con el notebook", { sello: "recalculado", icono: "diana" },
     lectura([
       { valor: `${entero(ok)} de ${entero(filas.length)}`, texto: "indicadores que coinciden con el notebook", alerta: ok !== filas.length },
       { valor: ref.entorno_original["scikit-learn"], texto: "scikit-learn del notebook" },
@@ -43,7 +43,7 @@ export async function render(el: HTMLElement): Promise<void> {
     zona,
     h("p", { class: "tabla-recuento" }, `Notebook de referencia: ${ref.fuente} (SHA-256 ${String(ref.sha256_notebook).slice(0, 16)}…). Artefactos generados el ${String(meta.generado).slice(0, 10)} con Python ${meta.python}.`));
 
-  const cadena = tarjeta("Cadena de procesamiento", {}, h("ol", { class: "cadena" },
+  const cadena = tarjeta("Cadena de procesamiento", { icono: "fabrica" }, h("ol", { class: "cadena" },
     ...[
       ["Adquisición.", "secom.data y secom_labels.data (UCI). Etiqueta 1 = Fail."],
       ["Pipeline.", "Ajustado solo con unidades normales: descarte por ausencias (> 50 %), por variabilidad (σ ≤ 0,001) y por redundancia (|r| > 0,95); imputación por mediana; estandarización."],
@@ -54,7 +54,7 @@ export async function render(el: HTMLElement): Promise<void> {
       ["Priorización.", "Niveles por percentil de la puntuación: ≥ 98 Crítico, ≥ 90 Alto, ≥ 75 Vigilancia."],
     ].map(([a, b]) => h("li", {}, h("b", {}, a), " ", b))));
 
-  const limites = tarjeta("Limitaciones (capítulo 10.1 del TFM)", {}, h("ul", { class: "limites" },
+  const limites = tarjeta("Limitaciones (capítulo 10.1 del TFM)", { icono: "aviso" }, h("ul", { class: "limites" },
     ...["Rendimiento moderado del motor: las anomalías de SECOM son patrones sutiles, no valores atípicos.",
       `Solo ${entero(rt.anomalias)} unidades anómalas, lo que limita la potencia estadística.`,
       "Sensores anonimizados: no permiten un diagnóstico físico de la causa raíz.",

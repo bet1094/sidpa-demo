@@ -1,3 +1,4 @@
+import type { NombreIcono } from "./iconos";
 // Registro de las 8 etapas y de Método: metadatos, cifras clave de cabecera y contenido.
 import { cargar, type FilaMetodo, type Procedencia } from "./datos";
 import { dec, entero, pct } from "./formato";
@@ -10,6 +11,7 @@ export interface Etapa {
   titulo: string;
   conclusion: string;
   fondo: string;                // nombre base en public/media (sin extensión)
+  icono: NombreIcono;           // icono de línea de la etapa (iconos.ts)
   procedencias: Procedencia[];
   cifras(): Promise<Cifra[]>;
   render(cuerpo: HTMLElement): Promise<void>;
@@ -26,7 +28,7 @@ const contenido = (cargarModulo: () => Promise<{ render: (el: HTMLElement) => Pr
 
 export const ETAPAS: Etapa[] = [
   {
-    n: 1, slug: "vision", titulo: "Visión General", fondo: "fondo-1", procedencias: ["recalculado"],
+    n: 1, slug: "vision", icono: "vision", titulo: "Visión General", fondo: "fondo-1", procedencias: ["recalculado"],
     conclusion: "Una línea de producción, cientos de sensores y pocas anomalías: el reto es encontrarlas sin inspeccionarlo todo.",
     async cifras() {
       const r = await d("resumen");
@@ -40,7 +42,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e1-vision")),
   },
   {
-    n: 2, slug: "calidad", titulo: "Calidad", fondo: "fondo-2", procedencias: ["recalculado"],
+    n: 2, slug: "calidad", icono: "calidad", titulo: "Calidad", fondo: "fondo-2", procedencias: ["recalculado"],
     conclusion: "Antes de modelar hay que depurar: solo se quedan los sensores fiables, variables y no redundantes.",
     async cifras() {
       const c = await d("calidad");
@@ -54,7 +56,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e2-calidad")),
   },
   {
-    n: 3, slug: "exploracion", titulo: "Exploración", fondo: "fondo-3",
+    n: 3, slug: "exploracion", icono: "exploracion", titulo: "Exploración", fondo: "fondo-3",
     procedencias: ["recalculado", "historico", "anadida"],
     conclusion: "Las anomalías no forman grupos propios: se mezclan con las unidades normales.",
     async cifras() {
@@ -71,7 +73,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e3-exploracion")),
   },
   {
-    n: 4, slug: "comparacion", titulo: "Detección · Comparación", fondo: "fondo-4",
+    n: 4, slug: "comparacion", icono: "comparacion", titulo: "Detección · Comparación", fondo: "fondo-4",
     procedencias: ["recalculado", "historico"],
     conclusion: "Cuatro detectores no supervisados compiten en validación cruzada a la prevalencia real.",
     async cifras() {
@@ -86,7 +88,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e4-comparacion")),
   },
   {
-    n: 5, slug: "puntuacion", titulo: "Detección · Puntuación", fondo: "fondo-5", procedencias: ["recalculado"],
+    n: 5, slug: "puntuacion", icono: "puntuacion", titulo: "Detección · Puntuación", fondo: "fondo-5", procedencias: ["recalculado"],
     conclusion: "El motor asigna a cada unidad una puntuación de anomalía y las ordena de más a menos sospechosa.",
     async cifras() {
       const det = await d("deteccion");
@@ -101,7 +103,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e5-puntuacion")),
   },
   {
-    n: 6, slug: "explicabilidad", titulo: "Explicabilidad", fondo: "fondo-6", procedencias: ["recalculado"],
+    n: 6, slug: "explicabilidad", icono: "explicabilidad", titulo: "Explicabilidad", fondo: "fondo-6", procedencias: ["recalculado"],
     conclusion: "SHAP explica cada alerta: qué sensores la empujan y cuánto se desvían de lo normal.",
     async cifras() {
       const e = await d("explicabilidad");
@@ -115,7 +117,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e6-explicabilidad")),
   },
   {
-    n: 7, slug: "priorizacion", titulo: "Priorización", fondo: "fondo-7", procedencias: ["recalculado"],
+    n: 7, slug: "priorizacion", icono: "priorizacion", titulo: "Priorización", fondo: "fondo-7", procedencias: ["recalculado"],
     conclusion: "Cuatro niveles de prioridad convierten la puntuación en una cola de inspección.",
     async cifras() {
       const p = await d("priorizacion");
@@ -129,7 +131,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e7-priorizacion")),
   },
   {
-    n: 8, slug: "simulador", titulo: "Simulador", fondo: "fondo-8", procedencias: ["simulacion"],
+    n: 8, slug: "simulador", icono: "simulador", titulo: "Simulador", fondo: "fondo-8", procedencias: ["simulacion"],
     conclusion: "Elige cuánto inspeccionar y cuánto cuesta un escape: SIDPA calcula la política óptima.",
     async cifras() {
       const [r, s] = await Promise.all([d("resumen"), d("simulador")]);
@@ -142,7 +144,7 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e8-simulador")),
   },
   {
-    n: 9, slug: "metodo", titulo: "Método", fondo: "fondo-metodo", procedencias: ["recalculado"],
+    n: 9, slug: "metodo", icono: "metodo", titulo: "Método", fondo: "fondo-metodo", procedencias: ["recalculado"],
     conclusion: "Cada cifra de esta demo se contrasta, una a una, con el notebook original del TFM.",
     async cifras() {
       const m = await d<{ datos: FilaMetodo[] }>("metodo");

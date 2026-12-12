@@ -21,6 +21,15 @@ describe("etapa 1 · Visión general", () => {
     expect(el.textContent).toContain("32 %");
     expect(el.querySelectorAll(".matriz rect").length).toBe(1567);
   });
+  it("ilustra un sensor industrial sin atribuir tipos a los de SECOM", async () => {
+    const el = await montar(await import("./e1-vision"));
+    const fig = el.querySelector("figure.ilustracion");
+    expect(fig?.querySelector("img")?.getAttribute("src")).toContain("media/ilustracion-camara.webp");
+    expect(fig?.querySelector("img")?.getAttribute("alt")).toBeTruthy();
+    expect(el.textContent).toContain("590 sensores");
+    expect(el.textContent).toContain("anonimizado");
+    expect(el.textContent).toContain("Ilustración genérica");
+  });
 });
 
 describe("etapa 2 · Calidad", () => {

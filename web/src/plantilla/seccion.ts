@@ -2,6 +2,7 @@ import { ErrorDatos } from "../datos";
 import { ETAPAS, type Etapa } from "../etapas";
 import { SELLOS, textos } from "../textos";
 import { enTitulo } from "../formato";
+import { icono } from "../iconos";
 
 const media = (nombre: string) => `${import.meta.env.BASE_URL}media/${nombre}.webp`;
 const num = (n: number) => (n === 9 ? "M" : String(n).padStart(2, "0"));
@@ -51,7 +52,9 @@ export async function montarSeccion(raiz: HTMLElement, e: Etapa): Promise<void> 
     s.dataset.p = p;
     sellos.append(s);
   });
-  capa.append(el("p", "num-etapa mono", e.n === 9 ? "Método" : `Etapa ${num(e.n)} / 08`), titulo1(e.titulo),
+  const numero = el("p", "num-etapa mono", e.n === 9 ? "Método" : `Etapa ${num(e.n)} / 08`);
+  numero.prepend(icono(e.icono));
+  capa.append(numero, titulo1(e.titulo),
     el("p", "conclusion", e.conclusion), sellos);
   cab.append(capa);
 

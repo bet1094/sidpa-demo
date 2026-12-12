@@ -1,3 +1,4 @@
+import { icono, type NombreIcono } from "../iconos";
 import { enTitulo } from "../formato";
 // Piezas comunes de las secciones: tarjetas, lectura de cifras, tablas y gráficos.
 import * as Plot from "@observablehq/plot";
@@ -20,8 +21,10 @@ export function sello(p: Procedencia) {
 }
 
 /** Tarjeta de cristal con título, subtítulo opcional y sello. */
-export function tarjeta(titulo: string, opciones: { sub?: string; sello?: Procedencia; ancho?: "completo" | "mitad" | "tercio" | "dos-tercios" } = {}, ...hijos: Node[]) {
-  const cab = h("header", { class: "tarjeta-cab" }, h("h3", {}, enTitulo(titulo)), opciones.sello ? sello(opciones.sello) : null);
+export function tarjeta(titulo: string, opciones: { sub?: string; sello?: Procedencia; ancho?: "completo" | "mitad" | "tercio" | "dos-tercios"; icono?: NombreIcono } = {}, ...hijos: Node[]) {
+  const h3 = h("h3", {}, enTitulo(titulo));
+  if (opciones.icono) h3.prepend(icono(opciones.icono));
+  const cab = h("header", { class: "tarjeta-cab" }, h3, opciones.sello ? sello(opciones.sello) : null);
   return h("section", { class: `tarjeta ${opciones.ancho ?? "completo"}` }, cab,
     opciones.sub ? h("p", { class: "tarjeta-sub" }, opciones.sub) : null, ...hijos);
 }
@@ -29,9 +32,9 @@ export function tarjeta(titulo: string, opciones: { sub?: string; sello?: Proced
 export function rejilla(...hijos: Node[]) { return h("div", { class: "rejilla" }, ...hijos); }
 
 /** Fila de lectura rápida: cifra grande + explicación. `alerta` marca la cifra en naranja. */
-export function lectura(items: { valor: string; texto: string; alerta?: boolean }[]) {
+export function lectura(items: { valor: string; texto: string; alerta?: boolean; icono?: NombreIcono }[]) {
   return h("div", { class: "lectura" }, ...items.map((i) =>
-    h("div", { class: `lectura-item${i.alerta ? " alerta" : ""}` }, h("strong", {}, i.valor), h("span", {}, i.texto))));
+    h("div", { class: `lectura-item${i.alerta ? " alerta" : ""}` }, i.icono ? icono(i.icono, "icono-lectura") : null, h("strong", {}, i.valor), h("span", {}, i.texto))));
 }
 
 export function nota(html: string) {
@@ -161,4 +164,11 @@ export function matrizUnidades(u: { orden: number[]; nivel: number[]; anomalia: 
 export function leyendaNiveles(conAnomalia = true) {
   return h("div", { class: "leyenda" }, ...NIVELES.map((n) => h("span", {}, h("i", { style: `background:${n.color}` }), n.nombre)),
     conAnomalia ? h("span", {}, h("i", { class: "anillo" }), "Anomalía real") : null);
+}
+
+/** Ilustración de línea (plano técnico) con pie. `src` es el nombre del archivo en public/media. */
+export function ilustracion(archivo: string, alt: string, pie: string) {
+  return h("figure", { class: "ilustracion" },
+    h("img", { src: `${import.meta.env.BASE_URL}media/${archivo}`, alt, loading: "lazy", decoding: "async" }),
+    h("figcaption", {}, pie));
 }

@@ -1,6 +1,6 @@
 import { cargar, type Unidades } from "../datos";
 import { dec, entero, pct } from "../formato";
-import { grafBarrasH, h, nota, rejilla, tablaSobria, tarjeta } from "../graficos/comunes";
+import { grafBarrasH, h, ilustracion, nota, rejilla, tablaSobria, tarjeta } from "../graficos/comunes";
 import { colorNivel, NIVELES } from "../graficos/tema";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -51,10 +51,18 @@ export async function render(el: HTMLElement): Promise<void> {
   });
   sel.addEventListener("change", pintar);
   pintar();
-  const lista = tarjeta("Unidades de un nivel", { sub: "Lista descargable para el equipo de inspección." }, h("div", { class: "filtros" }, sel, descargar), recuento, zona);
+  const lista = tarjeta("Unidades de un nivel", { sub: "Lista descargable para el equipo de inspección.", icono: "alerta" }, h("div", { class: "filtros" }, sel, descargar), recuento, zona);
   lista.classList.add("lista-nivel");
 
-  el.append(piramide, rejilla(cTasa, cReparto), tabla,
+  const inspeccion = tarjeta("Del aviso a la inspección", { icono: "lupa" },
+    h("div", { class: "ilustracion-fila invertida" },
+      ilustracion("ilustracion-cabezal.webp", "Despiece de un cabezal de inspección óptica: carcasa con disipador, prisma divisor de haz y filtros, objetivo, fuente de luz, placa con el chip de imagen y conectores estancos.",
+        "Ilustración genérica: despiece de un cabezal de inspección óptica con divisor de haz."),
+      h("div", { class: "ilustracion-texto" },
+        h("p", {}, "La prioridad no es un veredicto: indica qué unidades revisar primero. La revisión la hace el equipo de calidad, con instrumentos como este cabezal de inspección óptica, que ilumina la pieza y capta su imagen a través de un prisma."),
+        h("p", {}, "SIDPA no sustituye esa inspección: ordena la cola para que las unidades del nivel Crítico lleguen antes. La lista de cada nivel se descarga más abajo."))));
+
+  el.append(piramide, rejilla(cTasa, cReparto), tabla, inspeccion,
     nota(`Dos tercios de las anomalías quedan en el nivel Normal. Con un motor de rendimiento moderado, SIDPA aumenta la eficiencia de la inspección, pero no sustituye al control de calidad. Esta es la conclusión del TFM.`),
     lista);
   cTasa.append(grafBarrasH(niv.map((n, i) => ({ etiqueta: NIVELES[i].nombre, valor: n.tasa_anomalia, color: colorNivel(i + 1), texto: pct(n.tasa_anomalia, 1) })), { contenedor: cTasa, formato: (v) => pct(v, 0) }));
