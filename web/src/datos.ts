@@ -11,6 +11,7 @@ export interface Unidades {
   nivel: (1 | 2 | 3 | 4)[]; anomalia: number[]; ausencias: number[]; orden: number[];
 }
 export interface Simulador {
+  n_simulaciones: number; semilla: number;
   procedencia: Procedencia;
   banda_azar: { media: number[]; q_inf: number[]; q_sup: number[] };
   coste_inspeccion: number; coste_escape: number;
@@ -20,7 +21,7 @@ export interface ContribucionShap { sensor: string; valor_z: number; contribucio
 export interface Indicio { sensor: string; sentido: "elevado" | "reducido"; desviaciones: number; contribucion: number }
 
 export interface ShapLocal {
-  procedencia: Procedencia; base: number;
+  procedencia: Procedencia; base: number; n_sensores: number;
   unidades: Record<string, { contrib: ContribucionShap[]; resto: number; salida: number; puntuacion_final: number; indicios: Indicio[] }>;
 }
 export interface FilaMetodo {

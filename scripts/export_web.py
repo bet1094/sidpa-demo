@@ -5,6 +5,7 @@ Cada archivo es {"procedencia": ..., "datos": ...}. Cuando un archivo mezcla pro
 """
 from __future__ import annotations
 
+import inspect
 import json
 import sys
 from pathlib import Path
@@ -158,7 +159,7 @@ def _bloques(A) -> dict[str, dict]:
                                          "contribucion": round(d["contribucion"], 6)}
                                         for d in inf["indicios"]]}
     shap_local = {"procedencia": "recalculado", "base": round(float(A.shap_base), 6),
-                  "unidades": locales}
+                  "n_sensores": len(cols), "unidades": locales}
 
     priorizacion = {
         "procedencia": "recalculado",
@@ -175,6 +176,8 @@ def _bloques(A) -> dict[str, dict]:
         "procedencia": "simulacion",
         "banda_azar": {"media": _r(banda["media"].to_numpy()), "q_inf": _r(banda["q_inf"].to_numpy()),
                        "q_sup": _r(banda["q_sup"].to_numpy())},
+        "n_simulaciones": inspect.signature(pr.banda_azar).parameters["n_sim"].default,
+        "semilla": config.RANDOM_STATE,
         "coste_inspeccion": config.COSTE_INSPECCION,
         "coste_escape": config.COSTE_ESCAPE,
         "ratios_slider": RATIOS_SLIDER,

@@ -91,7 +91,7 @@ export async function render(el: HTMLElement): Promise<void> {
   const selClase = h("select", { name: "clase", "aria-label": "Clase real" },
     h("option", { value: "" }, "Todas las clases"), h("option", { value: "anomalas" }, "Solo anómalas (Fail)"), h("option", { value: "normales" }, "Solo normales (Pass)"));
   const selTop = h("select", { name: "top", "aria-label": "Mostrar las primeras" },
-    ...[50, 100, 250, 500, 1567].map((n) => h("option", n === 100 ? { value: String(n), selected: "" } : { value: String(n) }, n === 1567 ? "Todas" : `Primeras ${n}`)));
+    ...[50, 100, 250, 500, u.id.length].map((n) => h("option", n === 100 ? { value: String(n), selected: "" } : { value: String(n) }, n === u.id.length ? "Todas" : `Primeras ${n}`)));
   const recuento = h("p", { class: "tabla-recuento" });
   const zona = h("div");
   const pintar = () => {

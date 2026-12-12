@@ -4,18 +4,27 @@ import { entero } from "./formato";
 import { h } from "./graficos/comunes";
 import { ETAPAS } from "./etapas";
 import { hashDe, type NumEtapa } from "./rutas";
+import { aviso, titulo1 } from "./plantilla/seccion";
 
 const pendiente = (que: string) => h("span", { class: "pendiente" }, `[[pendiente: ${que}]]`);
 
-export async function montarProyecto(raiz: HTMLElement): Promise<void> {
+/** `vigente` dice si esta vista sigue siendo la actual cuando llegan los datos (navegación rápida). */
+export async function montarProyecto(raiz: HTMLElement, vigente: () => boolean = () => true): Promise<void> {
   raiz.replaceChildren();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const rt = (await cargar<any>("resumen")).datos.retrato;
+  let rt: any;
+  try {
+    rt = (await cargar<any>("resumen")).datos.retrato;
+  } catch (err) {
+    if (vigente()) aviso(raiz, err);
+    return;
+  }
+  if (!vigente()) return;
   const ultimo = `sensor_${String(rt.sensores - 1).padStart(3, "0")}`;
-  const cab = h("header", { class: "cabecera", style: "--fondo-img:url(media/fondo-proyecto.webp)" },
-    h("div", { class: "cabecera-capa" },
+  const cab = h("header", { class: "cabecera", style: `--fondo-img:url("${import.meta.env.BASE_URL}media/fondo-proyecto.webp")` },
+    h("div", { class: "cabecera-texto" },
       h("p", { class: "num-etapa mono" }, "Trabajo Fin de Máster"),
-      h("h1", { class: "titulo" }, "Sobre el proyecto"),
+      titulo1("Sobre el proyecto"),
       h("p", { class: "conclusion" }, "SIDPA es un sistema que detecta unidades anómalas en la fabricación de semiconductores, explica qué sensores las delatan y ordena el trabajo de inspección.")));
   const bloque = (titulo: string, ...hijos: (Node | string)[]) => h("section", { class: "tarjeta proyecto-bloque" }, h("h2", {}, titulo), ...hijos);
   const cuerpo = h("div", { class: "cuerpo proyecto" },

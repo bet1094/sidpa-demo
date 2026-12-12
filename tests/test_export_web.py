@@ -98,3 +98,9 @@ def test_metodo_referencia_sin_rutas_locales(rutas):
     assert ref["entorno_original"]["scikit-learn"] == "1.6.1"
     texto = rutas["metodo"].read_text("utf-8")
     assert "Usuario" not in texto and ":\\\\" not in texto and "Desktop" not in texto
+
+
+def test_parametros_de_simulacion_y_sensores(rutas):
+    s = _leer(rutas, "simulador")
+    assert s["n_simulaciones"] == 1000 and s["semilla"] == 42
+    assert _leer(rutas, "shap_local")["n_sensores"] == 265

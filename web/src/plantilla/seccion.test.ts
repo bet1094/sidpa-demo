@@ -37,3 +37,11 @@ describe("montarSeccion", () => {
     expect(enlaces).toEqual(["#/etapa/1", "#/etapa/3"]);
   });
 });
+
+describe("foco tras navegar", () => {
+  it("el título de la sección puede recibir el foco", async () => {
+    const raiz = document.createElement("div");
+    await montarSeccion(raiz, etapa({}));
+    expect(raiz.querySelector("h1")?.getAttribute("tabindex")).toBe("-1");
+  });
+});

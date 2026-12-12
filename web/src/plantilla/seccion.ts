@@ -13,6 +13,13 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, clase?: string, texto
   return x;
 }
 
+/** h1 de cada vista: enfocable por programa para anunciar la sección al navegar. */
+export function titulo1(texto: string) {
+  const t = el("h1", "titulo", texto);
+  t.tabIndex = -1;
+  return t;
+}
+
 export function aviso(destino: HTMLElement, e: unknown) {
   console.error(e);
   const a = el("p", "aviso", textos.errorDatos);
@@ -43,7 +50,7 @@ export async function montarSeccion(raiz: HTMLElement, e: Etapa): Promise<void> 
     s.dataset.p = p;
     sellos.append(s);
   });
-  capa.append(el("p", "num-etapa mono", e.n === 9 ? "Método" : `Etapa ${num(e.n)} / 08`), el("h1", "titulo", e.titulo),
+  capa.append(el("p", "num-etapa mono", e.n === 9 ? "Método" : `Etapa ${num(e.n)} / 08`), titulo1(e.titulo),
     el("p", "conclusion", e.conclusion), sellos);
   cab.append(capa);
 

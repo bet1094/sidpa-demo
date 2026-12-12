@@ -3,7 +3,7 @@ import { cargar, type Simulador, type Unidades } from "../datos";
 import { dec, entero, pct } from "../formato";
 import { grafGanancia, h, lectura, matrizUnidades, nota, rejilla, tablaSobria, tarjeta } from "../graficos/comunes";
 import { basePlot, C } from "../graficos/tema";
-import { curvaCoste, politicaOptima, resultadoInspeccion, sensibilidad } from "../simulador";
+import { curvaCoste, politicaOptima, puntoOptimo, resultadoInspeccion, sensibilidad } from "../simulador";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export async function render(el: HTMLElement): Promise<void> {
@@ -52,7 +52,7 @@ export async function render(el: HTMLElement): Promise<void> {
       zonaCurva.replaceChildren(grafGanancia(p.datos.curva, { corte: corteCurva, banda: s.banda_azar, alto: 340, contenedor: zonaCurva }));
     });
     const encima = r.detectadas > hi;
-    textoBanda.textContent = `La franja gris recoge el 90 % central de 1.000 selecciones aleatorias simuladas sobre SECOM (semilla 42). Para el ${dec(100 * f, 1)} % inspeccionado, el azar recupera entre ${entero(Math.round(lo))} y ${entero(Math.round(hi))} anomalías; SIDPA recupera ${entero(r.detectadas)}, ${encima ? "por encima de esa franja" : "dentro de esa franja"}.`;
+    textoBanda.textContent = `La franja gris recoge el 90 % central de ${entero(s.n_simulaciones)} selecciones aleatorias simuladas sobre SECOM (semilla ${s.semilla}). Para el ${dec(100 * f, 1)} % inspeccionado, el azar recupera entre ${entero(Math.round(lo))} y ${entero(Math.round(hi))} anomalías; SIDPA recupera ${entero(r.detectadas)}, ${encima ? "por encima de esa franja" : "dentro de esa franja"}.`;
   };
   rango.addEventListener("input", pintar);
   rango.addEventListener("change", pintar);
@@ -77,7 +77,7 @@ export async function render(el: HTMLElement): Promise<void> {
   let frameCoste = 0;
   const dibujarCoste = (rt: number, kOpt: number) => {
     const curva = curvaCoste(orden, y, s.coste_inspeccion, rt);
-    const optimo = curva[kOpt];
+    const optimo = puntoOptimo(curva, kOpt);
     zonaCoste.replaceChildren(Plot.plot({
       ...basePlot, width: Math.max(300, zonaCoste.clientWidth - 8 || 600), height: 300,
       x: { ...basePlot.x, label: "Unidades inspeccionadas", tickFormat: (v: number) => pct(v, 0), domain: [0, 1] },

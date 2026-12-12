@@ -43,7 +43,7 @@ async function mostrar() {
   window.scrollTo(0, 0);
   const e = etapaDeRuta(r);
   if (e) await montarSeccion(vista, e);
-  else if (r.tipo === "proyecto") montarProyecto(vista);
+  else if (r.tipo === "proyecto") await montarProyecto(vista, () => mio === turno);
   else limpiar = montarPortada(vista);
   if (mio !== turno) return;
   document.title = e ? `${e.titulo} · SIDPA` : r.tipo === "proyecto" ? "Sobre el proyecto · SIDPA" : "SIDPA · Detección y priorización de anomalías";

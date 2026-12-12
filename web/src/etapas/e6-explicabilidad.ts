@@ -49,7 +49,7 @@ function cascada(sl: ShapLocal, id: number, n: number, el: HTMLElement) {
   const c = u.contrib.slice(0, n);
   const resto = u.salida - sl.base - c.reduce((a, x) => a + x.contribucion, 0);
   let acum = sl.base;
-  const filas = [...c, { sensor: `Resto (${265 - n} sensores)`, contribucion: resto, valor_z: NaN }].map((x) => {
+  const filas = [...c, { sensor: `Resto (${sl.n_sensores - n} sensores)`, contribucion: resto, valor_z: NaN }].map((x) => {
     const ini = acum; acum += x.contribucion;
     return { etiqueta: x.sensor, ini, fin: acum, v: x.contribucion, z: x.valor_z };
   });
@@ -80,7 +80,7 @@ export async function render(el: HTMLElement): Promise<void> {
   const selTop = h("select", { name: "top-global", "aria-label": "Sensores mostrados" }, ...[10, 15, 20].map((n) => h("option", n === 15 ? { value: String(n), selected: "" } : { value: String(n) }, `${n} sensores`)));
   const gImp = h("div"), gBee = h("div");
   const global = tarjeta("SHAP global: qué sensores caracterizan las anomalías", { sello: "recalculado",
-    sub: `Muestra del TFM: las ${entero(nAnom)} anomalías y 400 unidades normales elegidas al azar con semilla 42 (${entero(muestra.size)} unidades).` },
+    sub: `Muestra del TFM: las ${entero(nAnom)} anomalías y ${entero(muestra.size - nAnom)} unidades normales elegidas al azar con semilla fija (${entero(muestra.size)} unidades).` },
   h("div", { class: "filtros" }, selTop), rejilla(h("div", { class: "tarjeta-col mitad" }, h("h4", { class: "mini" }, "Importancia media"), gImp), h("div", { class: "tarjeta-col mitad" }, h("h4", { class: "mini" }, "Dirección del efecto"), gBee)));
   const pintarGlobal = () => {
     const n = Number(selTop.value);
@@ -93,7 +93,7 @@ export async function render(el: HTMLElement): Promise<void> {
   const opciones = u.orden.slice(0, 300).map((idx) => h("option", idx === caso ? { value: String(idx), selected: "" } : { value: String(idx) },
     `Unidad ${u.id[idx]} · score ${dec(u.score[idx], 4)} · ${NIVELES[u.nivel[idx] - 1].nombre}${u.anomalia[idx] ? " · Fail real" : ""}`));
   const selUnidad = h("select", { name: "unidad-shap", "aria-label": "Unidad a explicar" }, ...opciones);
-  const entrada = h("input", { name: "unidad-libre", type: "number", min: "0", max: String(u.id.length - 1), placeholder: "u otra unidad (0–1.566)", "aria-label": "Número de otra unidad" });
+  const entrada = h("input", { name: "unidad-libre", type: "number", min: "0", max: String(u.id.length - 1), placeholder: `u otra unidad (0–${entero(u.id.length - 1)})`, "aria-label": "Número de otra unidad" });
   const selN = h("select", { name: "top-local", "aria-label": "Contribuciones mostradas" }, ...[6, 8, 10, 12].map((n) => h("option", n === 12 ? { value: String(n), selected: "" } : { value: String(n) }, `${n} contribuciones`)));
   const cCascada = tarjeta("Descomposición de la unidad", { ancho: "dos-tercios" });
   const cInforme = tarjeta("Informe de inspección", { ancho: "tercio" });

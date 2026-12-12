@@ -67,6 +67,11 @@ export function curvaCoste(orden: number[], y: number[], ci: number, ce: number)
   }));
 }
 
+/** Punto de la curva de coste para un k_opt (1-based, como lo da politicaOptima). */
+export function puntoOptimo(curva: PuntoCoste[], kOpt: number): PuntoCoste {
+  return curva[Math.min(Math.max(kOpt, 1), curva.length) - 1];
+}
+
 export function politicaOptima(orden: number[], y: number[], ci: number, ce: number): PoliticaOptima {
   const c = curvaCoste(orden, y, ci, ce);
   const n = c.length;

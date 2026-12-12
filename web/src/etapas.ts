@@ -132,11 +132,11 @@ export const ETAPAS: Etapa[] = [
     n: 8, slug: "simulador", titulo: "Simulador", fondo: "fondo-8", procedencias: ["simulacion"],
     conclusion: "Elige cuánto inspeccionar y cuánto cuesta un escape: SIDPA calcula la política óptima.",
     async cifras() {
-      const r = await d("resumen");
+      const [r, s] = await Promise.all([d("resumen"), d("simulador")]);
       return [
         { valor: pct(r.datos.detectadas_20, 0), etiqueta: "detectadas al 20 % inspeccionado" },
-        { valor: "1 : 20", etiqueta: "coste inspección : escape del TFM" },
-        { valor: "1.000", etiqueta: "selecciones aleatorias de referencia" },
+        { valor: `${entero(s.coste_inspeccion)} : ${entero(s.coste_escape)}`, etiqueta: "coste inspección : escape del TFM" },
+        { valor: entero(s.n_simulaciones), etiqueta: "selecciones aleatorias de referencia" },
       ];
     },
     render: contenido(() => import("./etapas/e8-simulador")),

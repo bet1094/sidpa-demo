@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fixtures from "../public/data/fixtures.json";
 import unidades from "../public/data/unidades.json";
 import {
-  detectadasNotebook, politicaOptima, redondeoPar, resultadoInspeccion, sensibilidad,
+  curvaCoste, detectadasNotebook, politicaOptima, puntoOptimo, redondeoPar, resultadoInspeccion, sensibilidad,
 } from "./simulador";
 
 const orden = unidades.orden as number[];
@@ -47,5 +47,18 @@ describe("simulador", () => {
 
   it("detectadas al 20 % como el notebook", () => {
     expect(detectadasNotebook(orden, y, 0.2)).toBeCloseTo(fixtures.detectadas_20, 10);
+  });
+});
+
+describe("punto óptimo de la curva de coste", () => {
+  it.each([2, 20, 100])("coincide con la política óptima (ratio %i)", (rt) => {
+    const po = politicaOptima(orden, y, 1, rt);
+    const p = puntoOptimo(curvaCoste(orden, y, 1, rt), po.k_opt);
+    expect(p.k).toBe(po.k_opt);
+    expect(p.frac).toBeCloseTo(po.frac_opt, 12);
+  });
+  it("no se sale de la curva si el óptimo es inspeccionarlo todo", () => {
+    const c = curvaCoste([0, 1, 2], [0, 0, 1], 1, 100);
+    expect(puntoOptimo(c, 3).k).toBe(3);
   });
 });
