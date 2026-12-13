@@ -14,7 +14,7 @@ describe("portada · créditos del TFM", () => {
     const c = raiz.querySelector(".portada-creditos")!;
     expect(c).not.toBeNull();
     const t = c.textContent!;
-    for (const s of ["Trabajo Fin de Máster", "Máster en Data Analytics", "2025-2026", "Betzabeth Querales", "Gabriel Marin"]) expect(t).toContain(s);
+    for (const s of ["Trabajo Fin de Máster", "Máster en Data Analytics", "2025-2026", "Betzabeth Querales", "Gabriel Marín"]) expect(t).toContain(s);
     const logo = c.querySelector("img")!;
     expect(logo.getAttribute("alt")).toBe("Universidad Internacional de Valencia");
     expect(logo.getAttribute("src")).toContain("media/logo-viu-claro.webp");
@@ -34,7 +34,7 @@ describe("Sobre el proyecto · autoría", () => {
     const el = document.createElement("div");
     await (await import("../proyecto")).montarProyecto(el);
     const t = el.querySelector(".pares")!.textContent!;
-    for (const s of ["Betzabeth Querales", "Gabriel Marin", "2025-2026"]) expect(t).toContain(s);
+    for (const s of ["Betzabeth Querales", "Gabriel Marín", "2025-2026"]) expect(t).toContain(s);
     expect(el.querySelector(".pares .pendiente")).toBeNull();
   });
 });

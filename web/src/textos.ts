@@ -18,7 +18,7 @@ export const textos = {
   metodologia: "Metodología y notas",
   errorDatos: "No se pudieron cargar los datos de esta sección. Recarga la página para intentarlo de nuevo.",
   cargando: "Cargando…",
-  pistaPortada: "Elige una etapa · o recorre la línea con las flechas",
+  pistaPortada: "Pulsa una estación de la línea para entrar en su página",
   listaEtapas: "Etapas del recorrido",
   metodo: "Método",
 };
@@ -30,5 +30,5 @@ export const tfm = {
   universidad: "Universidad Internacional de Valencia",
   convocatoria: "Convocatoria 2025-2026",
   autora: "Betzabeth Querales",
-  tutor: "Gabriel Marin",
+  tutor: "Gabriel Marín",
 };
