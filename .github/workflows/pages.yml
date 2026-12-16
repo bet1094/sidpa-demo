@@ -1,3 +1,4 @@
+# Publica web/ en https://bet1094.github.io/sidpa-demo/ (Settings → Pages → Source: GitHub Actions).
 name: Web de portafolio
 
 on:
