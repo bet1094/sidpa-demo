@@ -8,7 +8,7 @@
 // - fondo-3, fondo-6, fondo-8: fondos generativos en código (sin texto, sin IA).
 // - ilustracion-camara.webp, ilustracion-cabezal.webp: dibujos de despiece (línea negra sobre blanco) pasados a
 //   línea cian clara sobre transparente, para el fondo oscuro de la web.
-// - og.jpg: vista previa 1200×630 compuesta aquí con el título (texto puesto en código, no por IA).
+// - og.jpg: vista previa 1200×630, captura de la portada (docs/media_fuente/og-portada.jpg).
 // Uso: node scripts/optimizar-imagenes.mjs   (desde web/)
 import { existsSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -21,7 +21,7 @@ const DESTINO = resolve(aqui, "../public/media");
 const LIMITE = 300 * 1024;
 const ANCHO = 1920; // la fuente mide 1920 px: no se amplía
 const ALTO = 1080;
-const portada = resolve(FUENTE, "portada-canva-v1.jpg"); // base de los fondos derivados y de og.jpg
+const portada = resolve(FUENTE, "portada-canva-v1.jpg"); // base de los fondos derivados
 const fabrica = resolve(FUENTE, "portada-fabrica.webp");
 
 const buscar = (base) => ["jpg", "jpeg", "png", "webp"].map((x) => resolve(FUENTE, `${base}.${x}`)).find(existsSync);
@@ -87,13 +87,7 @@ function matriz() { // etapa 8: matriz de unidades con un barrido de inspección
 }
 
 async function og() {
-  const fondo = await sharp(portada).resize(1200, 630, { fit: "cover", position: "centre" }).modulate({ brightness: 0.72 }).toBuffer();
-  const velo = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#070F1A" stop-opacity=".92"/><stop offset=".6" stop-color="#070F1A" stop-opacity=".35"/><stop offset="1" stop-color="#070F1A" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="630" fill="url(#v)"/></svg>`);
-  const texto = (t, fuente, _f, w) => sharp({ text: { text: t, font: fuente, rgba: true, width: w, dpi: 72 } }).png().toBuffer();
-  const titulo = await texto('<span foreground="#E8EEF6" size="120pt" letter_spacing="12000">SIDPA</span>', "Segoe UI Light", null, 700);
-  const sub = await texto('<span foreground="#C9D6E6" size="30pt">Detección y priorización de anomalías\nen la fabricación de semiconductores</span>', "Segoe UI", null, 760);
-  const pie = await texto('<span foreground="#7FD8FF" size="17pt" letter_spacing="3000">TRABAJO FIN DE MÁSTER · DATOS SECOM (UCI)</span>', "Segoe UI", null, 760);
-  await sharp(fondo).composite([{ input: velo }, { input: titulo, left: 72, top: 150 }, { input: sub, left: 76, top: 330 }, { input: pie, left: 76, top: 500 }])
+  await sharp(resolve(FUENTE, "og-portada.jpg")).resize(1200, 630)
     .jpeg({ quality: 84, mozjpeg: true }).toFile(resolve(DESTINO, "og.jpg"));
   return { nombre: "og.jpg", kb: Math.round(statSync(resolve(DESTINO, "og.jpg")).size / 1024) };
 }

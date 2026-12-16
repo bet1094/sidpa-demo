@@ -127,7 +127,6 @@
 .proyecto { display: grid; gap: 1rem; }
 .proyecto-bloque h2 { font-family: var(--f-titulo); font-weight: 500; font-size: 1.3rem; margin: 0 0 .6rem; }
 .proyecto-bloque p { color: var(--texto-suave); line-height: 1.6; margin: 0; }
-.pendiente { font-family: var(--f-mono); font-size: .82rem; color: #F2A14C; background: rgba(242,161,76,.1); padding: .1rem .4rem; border-radius: 6px; }
 .enlaces { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
 .enlaces a, .cadena a { color: var(--luz); }
 .lectura:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }

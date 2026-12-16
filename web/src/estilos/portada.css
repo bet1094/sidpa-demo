@@ -109,3 +109,10 @@
   .portada-marca .emblema svg, .portada-fondo, .fabrica-barrido::before, .pulso-linea, .fabrica-luz { animation: none; }
   .portada::after { transition: none; }
 }
+/* Ventanas bajas (portátiles): titular compacto para no pisar los rótulos */
+@media (min-width: 900px) and (min-aspect-ratio: 17/10) {
+  .portada:not(.estrecha) .portada-titular { top: 4.2rem; max-width: 20rem; }
+  .portada:not(.estrecha) .portada-titular .titulo { font-size: clamp(2.8rem, 5.6vw, 5rem); }
+  .portada:not(.estrecha) .portada-sub { font-size: 1rem; margin: .6rem 0 0; }
+  .portada:not(.estrecha) .portada-pista { display: none; }
+}

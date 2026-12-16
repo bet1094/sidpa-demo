@@ -47,10 +47,10 @@ export function modoPortada(vw: number, vh: number): ModoPortada {
 }
 
 /** Escala y desplazamiento de la imagen: siempre a todo el ancho; si sobra alto la baja,
- *  si falta, recorta más techo que suelo (las estaciones están en la mitad inferior). */
+ *  si falta, recorta un poco de techo y de suelo: los rótulos no suben hasta el titular. */
 export function encuadre(vw: number, vh: number): { escala: number; dx: number; dy: number } {
   const escala = vw / IMAGEN.ancho;
   const alto = IMAGEN.alto * escala;
-  const dy = alto <= vh ? (vh - alto) * 0.75 : (vh - alto) * 0.7;
+  const dy = alto <= vh ? (vh - alto) * 0.75 : (vh - alto) * 0.4;
   return { escala, dx: 0, dy };
 }

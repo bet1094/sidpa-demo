@@ -9,11 +9,11 @@ Máster (Máster en Data Analytics, Universidad Internacional de Valencia) a par
 > Repository, 2008). La aplicación no está conectada a ninguna planta, no recibe datos en tiempo real
 > y no genera predicciones sobre producción nueva.
 
-## 🌐 Web de portafolio (3D)
+## 🌐 Web de portafolio
 
 **<https://bet1094.github.io/sidpa-demo/>** · versión estática de la demo, sin servidor: portada con
-un menú 3D (Three.js) y nueve secciones (las 8 etapas de SIDPA y Método) con las mismas cifras que la
-aplicación Streamlit. Funciona en el móvil (lista de etapas en lugar de la escena 3D) y sin WebGL.
+la imagen de la fábrica, animada y pulsable, y nueve secciones (las 8 etapas de SIDPA y Método) con las mismas cifras que la
+aplicación Streamlit. Funciona en el móvil (imagen con números y lista de etapas).
 
 | Carpeta | Qué hay |
 |---|---|

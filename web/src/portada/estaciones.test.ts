@@ -23,12 +23,13 @@ describe("encuadre de la imagen en la pantalla", () => {
     expect(f.dx).toBe(0);
     expect(f.dy).toBeGreaterThanOrEqual(0); // sobra alto: la imagen baja y deja sitio al titular
   });
-  it("en pantalla muy panorámica recorta más techo que suelo", () => {
-    const f = encuadre(1920, 900);
-    const sobra = IMAGEN.alto * f.escala - 900;
-    expect(sobra).toBeGreaterThan(0);
-    expect(-f.dy).toBeGreaterThan(sobra / 2); // se corta más por arriba
-    expect(-f.dy).toBeLessThanOrEqual(sobra);
+  it.each([[1366, 650], [1920, 900], [1200, 630]])("en ventanas bajas (%i × %i) ningún rótulo se corta ni sube al titular", (vw, vh) => {
+    const f = encuadre(vw, vh);
+    expect(IMAGEN.alto * f.escala).toBeGreaterThan(vh);
+    for (const { rotulo: [, y0, , y1] } of ESTACIONES) {
+      expect(y0 * f.escala + f.dy).toBeGreaterThan(60); // bajo la barra superior
+      expect(y1 * f.escala + f.dy).toBeLessThan(vh);
+    }
   });
   it("elige el modo compacto en móvil y pantallas estrechas o verticales", () => {
     expect(modoPortada(375, 812)).toBe("estrecha");

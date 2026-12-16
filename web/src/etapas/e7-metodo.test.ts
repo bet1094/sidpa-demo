@@ -62,11 +62,12 @@ describe("Método", () => {
 });
 
 describe("Sobre el proyecto", () => {
-  it("marca los huecos pendientes de la autora", async () => {
+  it("no enseña huecos pendientes al público", async () => {
     const { montarProyecto } = await import("../proyecto");
     const raiz = document.createElement("div");
     await montarProyecto(raiz);
-    expect(raiz.textContent).toContain("[[pendiente:");
+    expect(raiz.textContent).not.toContain("[[pendiente");
+    expect(raiz.textContent).toContain("Código en GitHub");
     expect(raiz.querySelector("h1")?.textContent).toBe("Sobre el Proyecto");
   });
 });

@@ -1,4 +1,4 @@
-// «Sobre el proyecto». Los huecos [[pendiente: …]] los completa la autora (spec §9).
+// «Sobre el proyecto». PDF, LinkedIn y correo se añaden en «Enlaces» cuando la autora los facilite.
 import { cargar } from "./datos";
 import { entero, enTitulo } from "./formato";
 import { h } from "./graficos/comunes";
@@ -7,8 +7,6 @@ import { hashDe, type NumEtapa } from "./rutas";
 import { aviso, titulo1 } from "./plantilla/seccion";
 import { icono, type NombreIcono } from "./iconos";
 import { tfm } from "./textos";
-
-const pendiente = (que: string) => h("span", { class: "pendiente" }, `[[pendiente: ${que}]]`);
 
 /** `vigente` dice si esta vista sigue siendo la actual cuando llegan los datos (navegación rápida). */
 export async function montarProyecto(raiz: HTMLElement, vigente: () => boolean = () => true): Promise<void> {
@@ -46,9 +44,6 @@ export async function montarProyecto(raiz: HTMLElement, vigente: () => boolean =
       h("p", {}, "Análisis en Python (pandas, scikit-learn, SHAP), con validación cruzada estratificada 5 × 3 y semilla fija. Esta web es estática: TypeScript, Three.js para la escena 3D y Observable Plot para los gráficos, con cifras exportadas de los artefactos del análisis.")),
     bloque("enlace", "Enlaces",
       h("ul", { class: "enlaces" },
-        h("li", {}, h("a", { href: "https://github.com/bet1094/sidpa-demo", rel: "noopener" }, "Código en GitHub")),
-        h("li", {}, pendiente("PDF del TFM")),
-        h("li", {}, pendiente("LinkedIn o portafolio")),
-        h("li", {}, pendiente("correo de contacto (opcional)")))));
+        h("li", {}, h("a", { href: "https://github.com/bet1094/sidpa-demo", rel: "noopener" }, "Código en GitHub")))));
   raiz.append(h("article", { class: "seccion" }, cab, cuerpo));
 }
