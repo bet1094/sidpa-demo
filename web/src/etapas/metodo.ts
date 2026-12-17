@@ -1,7 +1,10 @@
 import { cargar, type FilaMetodo } from "../datos";
 import { entero } from "../formato";
 import { h, lectura, nota, sello, tablaSobria, tarjeta } from "../graficos/comunes";
-import { tr } from "../idioma";
+import { idioma, tr } from "../idioma";
+import { textoMetodoEn } from "./metodo-en";
+
+const trad = (s: string) => (idioma() === "en" ? textoMetodoEn(s) : s);
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export async function render(el: HTMLElement): Promise<void> {
@@ -33,7 +36,7 @@ export async function render(el: HTMLElement): Promise<void> {
   const pintar = () => {
     const vista = conmutador.checked ? filas.filter((f) => !f.coincide) : filas;
     zona.replaceChildren(vista.length ? tablaSobria([tr("Indicador", "Indicator"), tr("Notebook (histórico)", "Notebook (record)"), tr("Demo (recalculado)", "Demo (recomputed)"), tr("Tolerancia", "Tolerance"), tr("Coincide", "Match"), tr("Nota", "Note")],
-      vista.map((f) => [f.indicador, f.notebook, f.demo, f.tolerancia, f.coincide ? "✓" : "✗", f.nota]), { numericas: [1, 2] })
+      vista.map((f) => [trad(f.indicador), f.notebook, f.demo, trad(f.tolerancia), f.coincide ? "✓" : "✗", trad(f.nota)]), { numericas: [1, 2] })
       : h("p", { class: "tabla-recuento" }, tr("Ninguna diferencia: todos los indicadores coinciden.", "No differences: every indicator matches.")));
   };
   conmutador.addEventListener("change", pintar);

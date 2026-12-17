@@ -10,7 +10,6 @@
 /* Sombra difusa tras el titular: la fábrica de fondo es clara y restaba contraste al texto. */
 .portada-titular::before { content: ""; position: absolute; inset: -4rem -6rem -3rem -5rem; z-index: -1;
   background: radial-gradient(ellipse at 30% 45%, rgba(7,15,26,.9) 0%, rgba(7,15,26,.6) 45%, rgba(7,15,26,0) 75%); }
-  filter: drop-shadow(0 0 10px rgba(127,216,255,.55)); }
 .portada-titular .titulo { font-size: clamp(3rem, 6.4vw, 5.6rem); font-weight: 600; letter-spacing: .06em; line-height: 1; outline: none;
   color: #F2F9FF; text-shadow: 0 0 28px rgba(127,216,255,.45), 0 2px 0 rgba(127,216,255,.35); }
 .portada-sub { font-size: clamp(1rem, 1.4vw, 1.15rem); color: #C9D6E6; margin: .9rem 0 1rem; max-width: 30rem; }
@@ -21,7 +20,7 @@
 .creditos-texto { border-left: 1px solid rgba(159,176,198,.3); padding-left: 1rem; display: grid; gap: .1rem; }
 .creditos-texto p { margin: 0; }
 .creditos-tipo { font-size: .66rem; color: var(--luz); text-transform: uppercase; letter-spacing: .14em; }
-.creditos-master { font-family: var(--f-titulo); font-size: 1.05rem; font-weight: 600; }
+.creditos-master { font-family: var(--f-titulo); font-size: 1.05rem; font-weight: 500; }
 .creditos-personas { font-size: .82rem; color: #C9D6E6; }
 .creditos-personas strong { color: var(--texto); font-weight: 600; }
 .portada-pista { font-size: .72rem; color: var(--luz); text-transform: uppercase; letter-spacing: .14em; margin: 0; }
@@ -68,7 +67,7 @@
   box-shadow: 0 0 0 1px rgba(7,15,26,.6), 0 0 18px rgba(127,216,255,.45), inset 0 0 14px rgba(127,216,255,.12);
   transition: transform .25s, box-shadow .25s, border-color .25s; }
 .rotulo { align-items: center; text-align: center; }
-.rotulo-titulo { font-family: var(--f-titulo); font-weight: 600; font-size: 17px; line-height: 1.12; text-transform: uppercase; letter-spacing: .02em; }
+.rotulo-titulo { font-family: var(--f-figtree); font-weight: 700; font-size: 15px; line-height: 1.15; text-transform: uppercase; letter-spacing: .04em; }
 .rotulo.metodo { border-color: rgba(95,208,255,.85); box-shadow: 0 0 0 1px rgba(7,15,26,.6), 0 0 18px rgba(95,208,255,.4), inset 0 0 14px rgba(95,208,255,.12); }
 .rotulo-corto { display: none; }
 .rotulo.activo, .rotulo:focus-visible { z-index: 5; transform: translateZ(50px) translateY(-4px); border-color: #BDEEFF;

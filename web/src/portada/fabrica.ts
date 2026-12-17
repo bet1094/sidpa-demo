@@ -4,7 +4,7 @@ import { ETAPAS } from "../etapas";
 import { h } from "../graficos/comunes";
 import { ESTACIONES, IMAGEN, LUCES, RUTAS, encuadre, modoPortada, type ModoPortada } from "./estaciones";
 import { hrefEtapa, pintarRespaldo } from "./respaldo";
-import { encajarTitular } from "./titular";
+import { encajarRotulos, encajarTitular } from "./titular";
 
 const SVG = "http://www.w3.org/2000/svg";
 const BASE = import.meta.env.BASE_URL;
@@ -84,7 +84,7 @@ export function montarFabrica(portada: HTMLElement, escenario: HTMLElement, list
     else f = { escala: ancho / IMAGEN.ancho, dx: 0, dy: 0 };
     escenario.style.setProperty("--escala", String(f.escala));
     pintar();
-    requestAnimationFrame(() => encajarTitular(portada));
+    requestAnimationFrame(() => { encajarRotulos(portada); encajarTitular(portada); });
   };
 
   const bucle = () => {
@@ -144,7 +144,7 @@ export function montarFabrica(portada: HTMLElement, escenario: HTMLElement, list
   window.addEventListener("pointermove", mover);
   window.addEventListener("resize", alRedimensionar);
   ajustar();
-  document.fonts?.ready.then(() => { if (!cerrado) encajarTitular(portada); });
+  document.fonts?.ready.then(() => { if (!cerrado) { encajarRotulos(portada); encajarTitular(portada); } });
 
   return () => {
     cerrado = true;

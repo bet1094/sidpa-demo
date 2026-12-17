@@ -17,3 +17,13 @@ describe("el titular de la portada no pisa los rótulos de las estaciones", () =
     expect(escalaQueEncaja(r(60, 80, 400, 300), [r(61, 81, 10, 10)], 0.6)).toBe(0.6);
   });
 });
+
+describe("rótulos de las estaciones", () => {
+  it("reduce la letra hasta que la palabra más larga cabe en el rótulo, sin bajar del mínimo", async () => {
+    const { tamanoQueCabe } = await import("./titular");
+    // ancho de texto proporcional al tamaño: 10 px de ancho por px de letra
+    expect(tamanoQueCabe((px) => px * 10, 130, 15, 10)).toBe(13);
+    expect(tamanoQueCabe((px) => px * 10, 200, 15, 10)).toBe(15);
+    expect(tamanoQueCabe((px) => px * 10, 50, 15, 10)).toBe(10);
+  });
+});
