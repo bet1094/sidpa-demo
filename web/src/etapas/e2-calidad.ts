@@ -39,7 +39,7 @@ export async function render(el: HTMLElement): Promise<void> {
   const embudo = tarjeta(tr("Sensores que quedan", "Sensors that remain"), { emoji: "🎛️", ancho: "mitad",
     sub: tr(`De ${entero(emb.iniciales)} a ${entero(emb.finales)} sensores.`, `From ${entero(emb.iniciales)} to ${entero(emb.finales)} sensors.`) },
     h("p", { class: "cifra-grande" }, `${entero(emb.iniciales)} → ${entero(emb.finales)}`));
-  const pasos = tarjeta(tr("Cómo se limpia", "How it is cleaned"), { emoji: "🧹", ancho: "mitad",
+  const pasos = tarjeta(tr("¿Cómo se limpia?", "How is it cleaned?"), { emoji: "🧹", ancho: "mitad",
     sub: tr("Se aprende solo de unidades correctas, en este orden:", "It is learned from good units only, in this order:") },
     h("ol", { class: "pasos" },
       h("li", {}, tr(`Quita los sensores con más del ${pct(aus.umbral, 0)} de lecturas vacías: −${emb.iniciales - emb.fiables}.`,

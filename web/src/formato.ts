@@ -19,9 +19,12 @@ const MENORES = new Set(["a", "al", "con", "de", "del", "e", "el", "en", "frente
 export function enTitulo(s: string): string {
   if (idioma() === "en") return s; // los títulos en inglés ya se escriben con sus mayúsculas
   let inicio = true;
-  return s.split(/(\s+)/).map((p) => {
-    if (/^\s+$/.test(p) || p === "") return p;
-    if (p === "·" || p === "—" || p === "–") { inicio = true; return p; }
+  return s.split(/(\s+)/).map((palabra) => {
+    if (/^\s+$/.test(palabra) || palabra === "") return palabra;
+    if (palabra === "·" || palabra === "—" || palabra === "–") { inicio = true; return palabra; }
+    // «¿» o «¡» delante: se aparta, se trata la palabra y se vuelve a poner.
+    const signo = /^[¿¡]/.test(palabra) ? palabra[0] : "";
+    const p = palabra.slice(signo.length);
     const tras = /[:·]$/.test(p);
     let r = p;
     const intacta = /[A-ZÁÉÍÓÚÑ0-9_]/.test(p.slice(1)) || /^[^a-záéíóúñü]/i.test(p) || /_/.test(p) || /^\p{Ll}/u.test(p) === false;
@@ -30,6 +33,6 @@ export function enTitulo(s: string): string {
       if (inicio || !MENORES.has(base)) r = p.charAt(0).toLocaleUpperCase("es") + p.slice(1);
     }
     inicio = tras;
-    return r;
+    return signo + r;
   }).join("");
 }

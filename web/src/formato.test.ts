@@ -20,3 +20,12 @@ describe("cifras según el idioma", () => {
     expect(f.enTitulo("How SIDPA ranks units")).toBe("How SIDPA ranks units");
   });
 });
+
+describe("títulos con pregunta", () => {
+  it("pone mayúscula a la palabra que sigue al ¿, también tras dos puntos", async () => {
+    const { enTitulo } = await import("./formato");
+    expect(enTitulo("¿cómo se limpia?")).toBe("¿Cómo Se Limpia?");
+    expect(enTitulo("Una unidad por dentro: ¿por qué es sospechosa?")).toBe("Una Unidad por Dentro: ¿Por Qué Es Sospechosa?");
+    expect(enTitulo("Unidad 634: ¿qué sensores pesaron más?")).toBe("Unidad 634: ¿Qué Sensores Pesaron Más?");
+  });
+});

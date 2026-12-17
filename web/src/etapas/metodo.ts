@@ -14,11 +14,11 @@ export async function render(el: HTMLElement): Promise<void> {
   const meta = m.meta, ref = m.referencia;
   const ok = filas.filter((f) => f.coincide).length;
 
-  const queEs = tarjeta(tr("Qué es esta web", "What this site is"), { emoji: "📋" },
+  const queEs = tarjeta(tr("¿Qué es esta web?", "What is this site?"), { emoji: "📋" },
     h("p", {}, tr("Una presentación navegable del sistema SIDPA desarrollado en el Trabajo Fin de Máster. Reproduce el notebook ", "A browsable presentation of SIDPA, the system built in the Master’s thesis. It reproduces the notebook "), h("code", {}, ref.fuente),
       tr(` sobre el conjunto público SECOM (McCann y Johnston, 2008, UCI Machine Learning Repository): ${entero(rt.unidades)} obleas fabricadas entre el ${rt.fecha_inicio} y el ${rt.fecha_fin}, con ${entero(rt.sensores)} sensores anonimizados y la etiqueta de control de calidad.`,
         ` on the public SECOM dataset (McCann and Johnston, 2008, UCI Machine Learning Repository): ${entero(rt.unidades)} wafers made between ${rt.fecha_inicio} and ${rt.fecha_fin}, with ${entero(rt.sensores)} anonymised sensors and the quality-control label.`)),
-    h("p", {}, h("b", {}, tr("Qué no es. ", "What it is not. ")), tr("No está conectada a una planta, no recibe datos en tiempo real y no genera predicciones sobre producción nueva. Las etiquetas «defectuosa» son las del propio conjunto SECOM.",
+    h("p", {}, h("b", {}, tr("¿Qué no es? ", "What is it not? ")), tr("No está conectada a una planta, no recibe datos en tiempo real y no genera predicciones sobre producción nueva. Las etiquetas «defectuosa» son las del propio conjunto SECOM.",
       "It is not connected to a plant, receives no real-time data and makes no predictions about new production. The “defective” labels are SECOM’s own.")),
     h("p", {}, h("b", {}, tr("Imágenes. ", "Images. ")), tr("La fábrica de la portada y los fondos son ilustraciones hechas con inteligencia artificial; no muestran una planta real.",
       "The factory on the home page and the backgrounds are AI-made illustrations; they do not show a real plant.")));

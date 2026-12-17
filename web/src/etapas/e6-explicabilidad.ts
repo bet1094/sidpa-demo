@@ -83,7 +83,7 @@ export async function render(el: HTMLElement): Promise<void> {
   const selTop = h("select", { name: "top-global", "aria-label": tr("Sensores mostrados", "Sensors shown") }, ...[10, 15, 20].map((n) => h("option", n === 15 ? { value: String(n), selected: "" } : { value: String(n) }, `${n} ${tr("sensores", "sensors")}`)));
   const gImp = h("div"), gBee = h("div");
   const global = tarjeta(tr("Peso de cada sensor", "Weight of each sensor"), { emoji: "🎛️", sello: "recalculado",
-    sub: tr(`Qué sensores pesaron más en la nota de rareza (SHAP). Muestra del TFM: las ${entero(nAnom)} defectuosas y ${entero(muestra.size - nAnom)} correctas elegidas al azar con semilla fija (${entero(muestra.size)} unidades).`,
+    sub: tr(`¿Qué sensores pesaron más en la nota de rareza (SHAP)? Muestra del TFM: las ${entero(nAnom)} defectuosas y ${entero(muestra.size - nAnom)} correctas elegidas al azar con semilla fija (${entero(muestra.size)} unidades).`,
       `Which sensors weighed most in the unusualness score (SHAP). Thesis sample: the ${entero(nAnom)} defective units and ${entero(muestra.size - nAnom)} good ones picked at random with a fixed seed (${entero(muestra.size)} units).`) },
   h("div", { class: "filtros" }, selTop), rejilla(h("div", { class: "tarjeta-col mitad" }, h("h4", { class: "mini" }, tr("Peso medio", "Average weight")), gImp), h("div", { class: "tarjeta-col mitad" }, h("h4", { class: "mini" }, tr("Hacia dónde empuja", "Which way it pushes")), gBee)));
   const pintarGlobal = () => {
@@ -108,7 +108,7 @@ export async function render(el: HTMLElement): Promise<void> {
     const id = actual;
     const f = await consultaUnidad(id);
     const d = sl.unidades[String(id)];
-    cCascada.querySelector("h3")!.lastChild!.textContent = enTitulo(tr(`Unidad ${id}: qué sensores pesaron más`, `Unit ${id}: which sensors weighed most`));
+    cCascada.querySelector("h3")!.lastChild!.textContent = enTitulo(tr(`Unidad ${id}: ¿qué sensores pesaron más?`, `Unit ${id}: which sensors weighed most?`));
     const n = Number(selN.value);
     [...cCascada.children].slice(1).forEach((c) => c.remove());
     cCascada.append(cascada(sl, id, n, cCascada),
@@ -133,7 +133,7 @@ export async function render(el: HTMLElement): Promise<void> {
   selN.addEventListener("change", pintarLocal);
 
   const local = h("section", { class: "bloque" },
-    h("h2", { class: "subtitulo" }, enTitulo(tr("Una unidad por dentro: por qué es sospechosa", "One unit up close: why it is suspicious"))),
+    h("h2", { class: "subtitulo" }, enTitulo(tr("Una unidad por dentro: ¿por qué es sospechosa?", "One unit up close: why is it suspicious?"))),
     h("div", { class: "filtros" }, selUnidad, entrada, selN),
     rejilla(cCascada, cInforme), avisos);
 

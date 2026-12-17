@@ -104,7 +104,7 @@ export async function render(el: HTMLElement): Promise<void> {
     sub: tr("Capítulo 9.2 del TFM. Coste total = revisar las k primeras unidades + las defectuosas que se escapan sin revisar. Los costes son supuestos ilustrativos, no medidos en planta.",
       "Chapter 9.2 of the thesis. Total cost = inspecting the first k units + the defective units that escape uninspected. Costs are illustrative assumptions, not measured on site.") },
   h("div", { class: "coste-cuerpo" },
-    h("div", {}, h("div", { class: "control" }, h("label", {}, tr("Cuánto más cuesta que se escape una defectuosa que revisar una unidad", "How much more an escaped defect costs than inspecting a unit")), h("div", { class: "control-fila" }, ratio, etRatio)), politica),
+    h("div", {}, h("div", { class: "control" }, h("label", {}, tr("¿Cuánto más cuesta que se escape una defectuosa que revisar una unidad?", "How much more does an escaped defect cost than inspecting a unit?")), h("div", { class: "control-fila" }, ratio, etRatio)), politica),
     zonaCoste),
   tablaSobria([tr("Escape : inspección", "Escape : inspection"), tr("% a revisar (óptimo)", "% to inspect (optimum)"), tr("Defectuosas encontradas", "Defective found"), "Total", tr("% encontradas", "% found")],
     sens.map((f) => [`${entero(f.ratio)} : 1`, pctDirecto(f.pct_inspeccionado, 1), entero(f.detectadas), entero(f.total), pctDirecto(f.pct_detectadas, 0)]), { numericas: [1, 2, 3, 4] }));

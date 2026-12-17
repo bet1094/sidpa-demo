@@ -131,7 +131,7 @@ export async function render(el: HTMLElement): Promise<void> {
     }
     avisoCampo.textContent = "";
     const f = await consultaUnidad(v);
-    izq.replaceChildren(fichaHTML(f), h("p", { class: "tabla-recuento" }, tr("Qué sensores pesaron más en esta nota: etapa Explicabilidad.", "Which sensors weighed most in this score: Explainability stage.")));
+    izq.replaceChildren(fichaHTML(f), h("p", { class: "tabla-recuento" }, tr("¿Qué sensores pesaron más en esta nota? Lo verás en la etapa Explicabilidad.", "Which sensors weighed most in this score? See the Explainability stage.")));
     der.replaceChildren(rankingPlot(u, f.id, der));
   };
   entrada.addEventListener("change", consultar);

@@ -38,7 +38,7 @@ export async function montarProyecto(raiz: HTMLElement, vigente: () => boolean =
     bloque("sensor", tr("Los datos", "The data"),
       h("p", {}, tr(`SECOM (McCann y Johnston, 2008), del UCI Machine Learning Repository: ${entero(rt.unidades)} unidades con ${entero(rt.sensores)} sensores anonimizados (sensor_000 a ${ultimo}) y la etiqueta de control de calidad. Al estar anonimizados, el sistema no atribuye significado físico a ningún sensor.`,
         `SECOM (McCann and Johnston, 2008), from the UCI Machine Learning Repository: ${entero(rt.unidades)} units with ${entero(rt.sensores)} anonymised sensors (sensor_000 to ${ultimo}) and the quality-control label. As they are anonymised, the system gives no sensor a physical meaning.`))),
-    bloque("ia", tr("Qué hace SIDPA", "What SIDPA does"),
+    bloque("ia", tr("¿Qué hace SIDPA?", "What does SIDPA do?"),
       h("ol", { class: "cadena" }, ...ETAPAS.filter((e) => e.n <= 8).map((e) => h("li", {}, h("a", { href: hashDe({ tipo: "etapa", n: e.n as NumEtapa }) }, e.titulo), ". ", e.conclusion)))),
     bloque("persona", tr("Autoría", "Authorship"),
       h("dl", { class: "pares" },

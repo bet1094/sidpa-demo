@@ -38,7 +38,7 @@ export async function render(el: HTMLElement): Promise<void> {
   const cola = tarjeta(tr("Cola de inspección", "Inspection queue"), { sello: "recalculado", ancho: "dos-tercios", emoji: "🚦",
     sub: tr(`Las ${entero(rt.unidades)} unidades ordenadas por su nota, fila a fila (arriba a la izquierda, la más rara).`, `All ${entero(rt.unidades)} units sorted by score, row by row (top left, the most unusual).`) },
   matrizUnidades(u), leyendaNiveles());
-  const rendimiento = tarjeta(tr("Cuánto ayuda", "How much it helps"), { ancho: "tercio", emoji: "🎯" }, medidor, lista);
+  const rendimiento = tarjeta(tr("¿Cuánto ayuda?", "How much does it help?"), { ancho: "tercio", emoji: "🎯" }, medidor, lista);
 
   const ganancia = tarjeta(tr("Curva de ganancia", "Gain curve"), { sello: "recalculado", ancho: "dos-tercios", emoji: "🎯",
     sub: tr(`Revisando el 20 % se encuentra el ${pct(d20, 0)} de las defectuosas; elegir al azar encontraría el 20 %.`, `Inspecting 20% finds ${pct(d20, 0)} of defective units; picking at random would find 20%.`) });

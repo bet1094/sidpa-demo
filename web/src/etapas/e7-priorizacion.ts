@@ -23,9 +23,9 @@ export async function render(el: HTMLElement): Promise<void> {
       h("span", { class: "escalon-accion" }, accionNivel(i + 1, p.datos.acciones[String(i + 1)])),
       h("span", { class: "escalon-anom" }, tr(`${entero(n.anomalias)} defectuosas · ${pct(n.tasa_anomalia, 1)} del nivel`, `${entero(n.anomalias)} defective · ${pct(n.tasa_anomalia, 1)} of the level`)))));
 
-  const cTasa = tarjeta(tr("Cuántas defectuosas hay en cada nivel", "How many defective units per level"), { emoji: "🚨", ancho: "mitad",
+  const cTasa = tarjeta(tr("¿Cuántas defectuosas hay en cada nivel?", "How many defective units are in each level?"), { emoji: "🚨", ancho: "mitad",
     sub: tr(`De cada 100 unidades del nivel, cuántas eran defectuosas. En toda la fábrica: ${pct(prevalencia, 1)}.`, `Out of every 100 units in the level, how many were defective. Across the factory: ${pct(prevalencia, 1)}.`) });
-  const cReparto = tarjeta(tr(`Dónde quedan las ${entero(totalAnom)} defectuosas`, `Where the ${entero(totalAnom)} defective units end up`), { emoji: "🗂️", ancho: "mitad",
+  const cReparto = tarjeta(tr(`¿Dónde quedan las ${entero(totalAnom)} defectuosas?`, `Where do the ${entero(totalAnom)} defective units end up?`), { emoji: "🗂️", ancho: "mitad",
     sub: tr("En qué nivel queda cada defectuosa real.", "Which level each truly defective unit lands in.") });
   const tabla = tarjeta(tr("Tabla de niveles", "Levels table"), { sello: "recalculado", emoji: "📋" }, tablaSobria(
     [tr("Nivel", "Level"), tr("Unidades", "Units"), tr("Defectuosas", "Defective"), tr("% del total", "% of total"), tr("Tasa de defectuosas", "Defective rate"), tr("% de defectuosas captadas", "% of defective captured"), tr("Veces la media", "Times the average")],
