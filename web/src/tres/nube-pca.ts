@@ -1,3 +1,4 @@
+import { tr } from "../idioma";
 // Nube de puntos PCA 3D: normales en azul acero, anómalas en blanco con halo. Arrastrar para girar.
 import * as THREE from "three";
 import { hayWebGL } from "./webgl";
@@ -6,7 +7,7 @@ export function montarNubePCA(el: HTMLElement, pca3: number[][], y: number[], _v
   if (!hayWebGL()) {
     el.append(Object.assign(document.createElement("p"), {
       className: "sin-webgl nota",
-      textContent: "Tu navegador no admite gráficos 3D (WebGL). El mapa 2D de la izquierda muestra la misma información.",
+      textContent: tr("Tu navegador no admite gráficos 3D (WebGL). El mapa 2D de la izquierda muestra la misma información.", "Your browser does not support 3D graphics (WebGL). The 2D map on the left shows the same information."),
     }));
     return () => {};
   }
@@ -17,7 +18,7 @@ export function montarNubePCA(el: HTMLElement, pca3: number[][], y: number[], _v
   renderer.setSize(ancho(), alto);
   renderer.domElement.className = "lienzo-3d";
   renderer.domElement.setAttribute("role", "img");
-  renderer.domElement.setAttribute("aria-label", "Nube de puntos de las tres primeras componentes principales. Arrastra para girar.");
+  renderer.domElement.setAttribute("aria-label", tr("Nube de puntos de las tres primeras componentes principales. Arrastra para girar.", "Point cloud of the first three principal components. Drag to rotate."));
   el.append(renderer.domElement);
 
   const escena = new THREE.Scene();

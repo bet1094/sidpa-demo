@@ -1,6 +1,7 @@
 import { ETAPAS } from "../etapas";
 import { irA, posicion, rutaDePosicion, type Ruta } from "../rutas";
 import { textos } from "../textos";
+import { cambiarIdioma, enlaceIdioma, idioma, type Idioma } from "../idioma";
 
 const visitadas = new Set<number>();
 
@@ -15,10 +16,11 @@ export function montarNavegacion(raiz: HTMLElement): Navegacion {
   top.className = "barra-sup";
   top.innerHTML = `<a class="marca" href="#/">${textos.marca}</a>
     <nav class="barra-enlaces"><a href="#/etapa/1">${textos.explorar}</a><a href="#/proyecto">${textos.sobre}</a></nav>`;
+  top.querySelector(".barra-enlaces")!.after(selectorIdioma());
 
   const riel = document.createElement("nav");
   riel.className = "riel";
-  riel.setAttribute("aria-label", "Etapas de SIDPA");
+  riel.setAttribute("aria-label", textos.etapasSidpa);
   const lista = document.createElement("ol");
   ETAPAS.forEach((e) => {
     const li = document.createElement("li");
@@ -59,4 +61,27 @@ export function montarNavegacion(raiz: HTMLElement): Navegacion {
       });
     },
   };
+}
+
+/** ES | EN: cada enlace abre la misma página en ese idioma (?lang=…) y recuerda la elección. */
+function selectorIdioma(): HTMLElement {
+  const nav = document.createElement("nav");
+  nav.className = "selector-idioma";
+  nav.setAttribute("aria-label", textos.cambiarIdioma);
+  (["es", "en"] as Idioma[]).forEach((l) => {
+    const a = document.createElement("a");
+    a.textContent = l.toUpperCase();
+    a.hreflang = l;
+    a.lang = l;
+    a.href = enlaceIdioma(l, location.href);
+    if (l === idioma()) a.setAttribute("aria-current", "true");
+    a.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      if (l !== idioma()) cambiarIdioma(l);
+    });
+    nav.append(a);
+  });
+  // El enlace sigue a la página actual (las rutas cambian con el hash).
+  window.addEventListener("hashchange", () => nav.querySelectorAll("a").forEach((a) => { a.href = enlaceIdioma(a.hreflang as Idioma, location.href); }));
+  return nav;
 }

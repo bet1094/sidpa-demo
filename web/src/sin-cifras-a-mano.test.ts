@@ -25,7 +25,7 @@ describe("ninguna cifra escrita a mano", () => {
     const t = el.textContent ?? "";
     expect(t).toContain("9.999");
     expect(t).toContain("777 sensores");
-    expect(t).toContain("Solo 55 unidades anómalas");
+    expect(t).toContain("Solo 55 unidades defectuosas");
   });
   it("Sobre el proyecto también", async () => {
     const el = document.createElement("div");

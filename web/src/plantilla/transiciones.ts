@@ -1,3 +1,4 @@
+import { idioma, type Idioma } from "../idioma";
 import gsap from "gsap";
 import { posicion, type Ruta } from "../rutas";
 
@@ -76,22 +77,31 @@ export function entrar(vista: HTMLElement, de: Ruta, a: Ruta) {
   vista.querySelectorAll<HTMLElement>(".cifra-valor").forEach((v) => contar(v));
 }
 
-/** Cuenta desde 0 hasta la cifra mostrada, respetando el formato español. */
+/** Lee una cifra mostrada («1.567», «8,5 %» en español; «1,567», «8.5%» en inglés). null si no es una cifra simple. */
+export function leerCifra(texto: string, l: Idioma): { pre: string; valor: number; decimales: number; post: string } | null {
+  const [mil, decimal] = l === "en" ? [",", "."] : [".", ","];
+  const e = (c: string) => `\\${c}`;
+  const re = new RegExp(`^()(\\d{1,3}(?:${e(mil)}\\d{3})*|\\d+)(${e(decimal)}\\d+)?(\\s?[%×]?)$`);
+  const m = re.exec(texto);
+  if (!m) return null;
+  const [, pre, ent, dec = "", post] = m;
+  return { pre, valor: Number(ent.split(mil).join("") + (dec ? "." + dec.slice(1) : "")), decimales: dec ? dec.length - 1 : 0, post };
+}
+
+/** Cuenta desde 0 hasta la cifra mostrada, en el formato del idioma de la página. */
 function contar(v: HTMLElement) {
   const texto = v.textContent ?? "";
-  const m = /^()(\d{1,3}(?:\.\d{3})*|\d+)(,\d+)?(\s?[%×]?)$/.exec(texto);
-  if (!m || texto.includes("→") || / de /.test(texto)) return;
-  const [, pre, ent, dec = "", post] = m;
-  const objetivo = Number(ent.replace(/\./g, "") + (dec ? "." + dec.slice(1) : ""));
-  const decimales = dec ? dec.length - 1 : 0;
-  const fmt = new Intl.NumberFormat("es-ES", { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+  const l = idioma();
+  const c = leerCifra(texto, l);
+  if (!c) return;
+  const fmt = new Intl.NumberFormat(l === "en" ? "en-US" : "es-ES", { minimumFractionDigits: c.decimales, maximumFractionDigits: c.decimales });
   const o = { x: 0 };
   gsap.to(o, {
-    x: objetivo, duration: 1.2, ease: "power2.out",
+    x: c.valor, duration: 1.2, ease: "power2.out",
     onUpdate: () => {
       let s = fmt.format(o.x);
-      if (!dec && o.x >= 1000) s = Math.round(o.x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      v.textContent = pre + s + post;
+      if (!c.decimales && o.x >= 1000) s = Math.round(o.x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, l === "en" ? "," : ".");
+      v.textContent = c.pre + s + c.post;
     },
     onComplete: () => { v.textContent = texto; },
   });

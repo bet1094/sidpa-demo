@@ -7,6 +7,7 @@ import type { Procedencia } from "../datos";
 import { dec, entero, pct } from "../formato";
 import { SELLOS } from "../textos";
 import { basePlot, C, colorNivel, NIVELES } from "./tema";
+import { tr } from "../idioma";
 
 export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, ...hijos: (Node | string | null | undefined)[]) {
   const x = document.createElement(tag);
@@ -77,11 +78,11 @@ export function grafGanancia(curva: { frac_inspeccionada: number; frac_detectada
     );
   }
   marcas.push(Plot.tip(curva, Plot.pointerX({ x: "frac_inspeccionada", y: "frac_detectada",
-    title: (d: { frac_inspeccionada: number; frac_detectada: number }) => `Inspeccionado ${pct(d.frac_inspeccionada, 1)}\nDetectadas ${pct(d.frac_detectada, 1)}` })));
+    title: (d: { frac_inspeccionada: number; frac_detectada: number }) => `${tr("Revisado", "Inspected")} ${pct(d.frac_inspeccionada, 1)}\n${tr("Encontradas", "Found")} ${pct(d.frac_detectada, 1)}` })));
   return Plot.plot({
     ...basePlot, width: ancho(o.contenedor), height: o.alto ?? 380,
-    x: { ...basePlot.x, label: "Unidades inspeccionadas", tickFormat: (v: number) => pct(v, 0), domain: [0, 1] },
-    y: { ...basePlot.y, label: "Anomalías detectadas", tickFormat: (v: number) => pct(v, 0), domain: [0, 1] },
+    x: { ...basePlot.x, label: tr("Unidades revisadas", "Units inspected"), tickFormat: (v: number) => pct(v, 0), domain: [0, 1] },
+    y: { ...basePlot.y, label: tr("Defectuosas encontradas", "Defective found"), tickFormat: (v: number) => pct(v, 0), domain: [0, 1] },
     marks: marcas,
   });
 }
@@ -125,7 +126,7 @@ export function grafHistograma(conteos: number[], bordes: number[], o: { umbral?
 export function grafNiveles(niveles: { nivel: string; unidades: number; tasa_anomalia: number }[], contenedor?: HTMLElement) {
   return grafBarrasH(niveles.map((n, i) => ({
     etiqueta: NIVELES[i].nombre, valor: n.unidades, color: NIVELES[i].color,
-    texto: `${entero(n.unidades)} · ${pct(n.tasa_anomalia, 1)} anómalas`,
+    texto: tr(`${entero(n.unidades)} · ${pct(n.tasa_anomalia, 1)} defectuosas`, `${entero(n.unidades)} · ${pct(n.tasa_anomalia, 1)} defective`),
   })), { contenedor, alto: 170 });
 }
 
@@ -142,7 +143,7 @@ export function matrizUnidades(u: { orden: number[]; nivel: number[]; anomalia: 
   svg.setAttribute("viewBox", `0 0 ${cols * paso} ${filas * paso}`);
   svg.setAttribute("class", "matriz");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `${entero(u.orden.length)} unidades ordenadas por puntuación`);
+  svg.setAttribute("aria-label", tr(`${entero(u.orden.length)} unidades ordenadas por su nota`, `${entero(u.orden.length)} units sorted by score`));
   const k = o.corte !== undefined ? Math.round(o.corte * u.orden.length) : u.orden.length;
   u.orden.forEach((idx, i) => {
     const r = document.createElementNS(ns, "rect");
@@ -155,7 +156,7 @@ export function matrizUnidades(u: { orden: number[]; nivel: number[]; anomalia: 
     if (i >= k) r.setAttribute("opacity", "0.18");
     if (u.anomalia[idx]) { r.setAttribute("stroke", C.anomalia); r.setAttribute("stroke-width", "1.6"); }
     const t = document.createElementNS(ns, "title");
-    t.textContent = `Posición ${i + 1} · Unidad ${u.id[idx]} · ${NIVELES[u.nivel[idx] - 1].nombre} · score ${dec(u.score[idx], 4)}${u.anomalia[idx] ? " · Fail real" : ""}`;
+    t.textContent = `${tr("Puesto", "Place")} ${i + 1} · ${tr("Unidad", "Unit")} ${u.id[idx]} · ${NIVELES[u.nivel[idx] - 1].nombre} · ${tr("nota", "score")} ${dec(u.score[idx], 4)}${u.anomalia[idx] ? tr(" · defectuosa", " · defective") : ""}`;
     r.append(t);
     svg.append(r);
   });
@@ -164,7 +165,7 @@ export function matrizUnidades(u: { orden: number[]; nivel: number[]; anomalia: 
 
 export function leyendaNiveles(conAnomalia = true) {
   return h("div", { class: "leyenda" }, ...NIVELES.map((n) => h("span", {}, h("i", { style: `background:${n.color}` }), n.nombre)),
-    conAnomalia ? h("span", {}, h("i", { class: "anillo" }), "Anomalía real") : null);
+    conAnomalia ? h("span", {}, h("i", { class: "anillo" }), tr("Defectuosa real", "Truly defective")) : null);
 }
 
 /** Ilustración de línea (plano técnico) con pie. `src` es el nombre del archivo en public/media. */

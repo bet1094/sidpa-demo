@@ -22,7 +22,7 @@ export function montarPortada(raiz: HTMLElement): () => void {
       h("div", { class: "creditos-texto" },
         h("p", { class: "mono creditos-tipo" }, `${tfm.tipo} · ${tfm.convocatoria}`),
         h("p", { class: "creditos-master" }, tfm.master),
-        h("p", { class: "creditos-personas" }, "Autora: ", h("strong", {}, tfm.autora), " · Tutor: ", h("strong", {}, tfm.tutor)))),
+        h("p", { class: "creditos-personas" }, `${textos.autora}: `, h("strong", {}, tfm.autora), ` · ${textos.tutor}: `, h("strong", {}, tfm.tutor)))),
     lista));
 
   return montarFabrica(raiz.querySelector<HTMLElement>(".portada")!, escenario, lista);

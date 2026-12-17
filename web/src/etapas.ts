@@ -30,15 +30,17 @@ const contenido = (cargarModulo: () => Promise<{ render: (el: HTMLElement) => Pr
 
 export const ETAPAS: Etapa[] = [
   {
-    n: 1, slug: "vision", icono: "vision", titulo: "Visión General", fondo: "fondo-1", procedencias: ["recalculado"],
-    conclusion: "Una línea de producción, cientos de sensores y pocas anomalías: el reto es encontrarlas sin inspeccionarlo todo.",
+    n: 1, slug: "vision", icono: "vision", titulo: tr("Visión General", "Overview"), fondo: "fondo-1", procedencias: ["recalculado"],
+    conclusion: tr("Una línea de producción, cientos de sensores y pocas unidades defectuosas: el reto es encontrarlas sin revisarlo todo.", "A production line, hundreds of sensors and few defective units: the challenge is to find them without inspecting everything."),
     async cifras() {
       const r = await d("resumen");
       const rt = r.datos.retrato;
       return [
-        { valor: entero(rt.unidades), etiqueta: "unidades fabricadas" },
-        { valor: entero(rt.anomalias), etiqueta: `anomalías reales (${pct(rt.prevalencia, 1)})` },
-        { valor: pct(r.datos.detectadas_20, 0), etiqueta: "de las anomalías, inspeccionando el 20 %" },
+        { emoji: "🏭", valor: entero(rt.unidades), etiqueta: tr("unidades fabricadas", "units manufactured") },
+        { emoji: "⚠️", valor: tr(`1 de cada ${Math.round(1 / rt.prevalencia)}`, `1 in ${Math.round(1 / rt.prevalencia)}`),
+          etiqueta: tr("salió defectuosa", "came out defective"), detalle: tr(`${entero(rt.anomalias)} unidades (${pct(rt.prevalencia, 1)})`, `${entero(rt.anomalias)} units (${pct(rt.prevalencia, 1)})`) },
+        { emoji: "🎯", alerta: true, valor: pct(r.datos.detectadas_20, 0),
+          etiqueta: tr("de las defectuosas, revisando solo 1 de cada 5", "of defective units, inspecting only 1 in 5"), detalle: tr("al azar sería el 20 %", "at random it would be 20%") },
       ];
     },
     render: contenido(() => import("./etapas/e1-vision")),
@@ -136,56 +138,57 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e5-puntuacion")),
   },
   {
-    n: 6, slug: "explicabilidad", icono: "explicabilidad", titulo: "Explicabilidad", fondo: "fondo-6", procedencias: ["recalculado"],
-    conclusion: "SHAP explica cada alerta: qué sensores la empujan y cuánto se desvían de lo normal.",
+    n: 6, slug: "explicabilidad", icono: "explicabilidad", titulo: tr("Explicabilidad", "Explainability"), fondo: "fondo-6", procedencias: ["recalculado"],
+    conclusion: tr("Cada aviso viene con su porqué: qué sensores pesaron más y cuánto se apartaron de lo normal.", "Every alert comes with its why: which sensors weighed most and how far they strayed from normal."),
     async cifras() {
       const e = await d("explicabilidad");
       const imp = e.datos.importancia[0];
       return [
-        { valor: imp.sensor, etiqueta: "sensor con más influencia media" },
-        { valor: entero(e.datos.importancia.length), etiqueta: "sensores explicados" },
-        { valor: `Unidad ${e.datos.caso}`, etiqueta: "caso analizado en el TFM" },
+        { emoji: "🎛️", valor: imp.sensor, etiqueta: tr("el sensor que más pesó de media", "the sensor that weighed most on average") },
+        { emoji: "🔎", valor: entero(e.datos.importancia.length), etiqueta: tr("sensores con su peso calculado", "sensors with their weight computed"), detalle: "SHAP" },
+        { emoji: "🕵️", alerta: true, valor: tr(`Unidad ${e.datos.caso}`, `Unit ${e.datos.caso}`), etiqueta: tr("el caso analizado en el TFM: era defectuosa", "the case analysed in the thesis: it was defective") },
       ];
     },
     render: contenido(() => import("./etapas/e6-explicabilidad")),
   },
   {
-    n: 7, slug: "priorizacion", icono: "priorizacion", titulo: "Priorización", fondo: "fondo-7", procedencias: ["recalculado"],
-    conclusion: "Cuatro niveles de prioridad convierten la puntuación en una cola de inspección.",
+    n: 7, slug: "priorizacion", icono: "priorizacion", titulo: tr("Priorización", "Prioritisation"), fondo: "fondo-7", procedencias: ["recalculado"],
+    conclusion: tr("Cuatro niveles de prioridad convierten la nota en una cola de inspección.", "Four priority levels turn the score into an inspection queue."),
     async cifras() {
       const p = await d("priorizacion");
       const c = p.datos.niveles[0];
       return [
-        { valor: entero(c.unidades), etiqueta: "unidades en nivel Crítico" },
-        { valor: pct(c.tasa_anomalia, 1), etiqueta: "tasa de anomalía en Crítico" },
-        { valor: `${dec(c.lift, 1)} ×`, etiqueta: "la tasa media" },
+        { emoji: "🚨", alerta: true, valor: tr(`1 de cada ${Math.round(1 / c.tasa_anomalia)}`, `1 in ${Math.round(1 / c.tasa_anomalia)}`),
+          etiqueta: tr("era defectuosa en el nivel Crítico", "was defective in the Critical level"), detalle: pct(c.tasa_anomalia, 1) },
+        { emoji: "📈", valor: `${dec(c.lift, 1)} ×`, etiqueta: tr("más que la media de la fábrica", "more than the factory average") },
+        { emoji: "🚦", valor: entero(c.unidades), etiqueta: tr("unidades en el nivel Crítico, las primeras a revisar", "units in the Critical level, the first to inspect") },
       ];
     },
     render: contenido(() => import("./etapas/e7-priorizacion")),
   },
   {
-    n: 8, slug: "simulador", icono: "simulador", titulo: "Simulador", fondo: "fondo-8", procedencias: ["simulacion"],
-    conclusion: "Elige cuánto inspeccionar y cuánto cuesta un escape: SIDPA calcula la política óptima.",
+    n: 8, slug: "simulador", icono: "simulador", titulo: tr("Simulador", "Simulator"), fondo: "fondo-8", procedencias: ["simulacion"],
+    conclusion: tr("Elige cuánto revisar y cuánto cuesta que se escape una defectuosa: SIDPA calcula lo más rentable.", "Choose how much to inspect and what an escaped defect costs: SIDPA works out the best option."),
     async cifras() {
       const [r, s] = await Promise.all([d("resumen"), d("simulador")]);
       return [
-        { valor: pct(r.datos.detectadas_20, 0), etiqueta: "detectadas al 20 % inspeccionado" },
-        { valor: `${entero(s.coste_inspeccion)} : ${entero(s.coste_escape)}`, etiqueta: "coste inspección : escape del TFM" },
-        { valor: entero(s.n_simulaciones), etiqueta: "selecciones aleatorias de referencia" },
+        { emoji: "🎯", alerta: true, valor: pct(r.datos.detectadas_20, 0), etiqueta: tr("de las defectuosas, revisando el 20 %", "of defective units, inspecting 20%") },
+        { emoji: "💰", valor: `${entero(s.coste_inspeccion)} : ${entero(s.coste_escape)}`, etiqueta: tr("coste de revisar : coste de que se escape (TFM)", "cost to inspect : cost of an escape (thesis)") },
+        { emoji: "🎲", valor: entero(s.n_simulaciones), etiqueta: tr("selecciones al azar para comparar", "random picks to compare against") },
       ];
     },
     render: contenido(() => import("./etapas/e8-simulador")),
   },
   {
-    n: 9, slug: "metodo", icono: "metodo", titulo: "Método", fondo: "fondo-metodo", procedencias: ["recalculado"],
-    conclusion: "Cada cifra de esta demo se contrasta, una a una, con el notebook original del TFM.",
+    n: 9, slug: "metodo", icono: "metodo", titulo: tr("Método", "Method"), fondo: "fondo-metodo", procedencias: ["recalculado"],
+    conclusion: tr("Cada cifra de esta demo se contrasta, una a una, con el notebook original del TFM.", "Every figure in this demo is checked, one by one, against the thesis’s original notebook."),
     async cifras() {
       const m = await d<{ datos: FilaMetodo[] }>("metodo");
       const ok = m.datos.filter((f) => f.coincide).length;
       return [
-        { valor: `${ok} de ${m.datos.length}`, etiqueta: "indicadores que coinciden" },
-        { valor: "SECOM", etiqueta: "conjunto de datos (UCI)" },
-        { valor: "5 × 3", etiqueta: "validación cruzada estratificada" },
+        { emoji: "✅", alerta: true, valor: tr(`${ok} de ${m.datos.length}`, `${ok} of ${m.datos.length}`), etiqueta: tr("cifras que coinciden con el notebook", "figures that match the notebook") },
+        { emoji: "🗄️", valor: "SECOM", etiqueta: tr("conjunto de datos público (UCI)", "public dataset (UCI)") },
+        { emoji: "🔁", valor: "5 × 3", etiqueta: tr("validación cruzada estratificada", "stratified cross-validation") },
       ];
     },
     render: contenido(() => import("./etapas/metodo")),

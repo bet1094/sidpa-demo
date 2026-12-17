@@ -65,7 +65,7 @@ export async function montarSeccion(raiz: HTMLElement, e: Etapa): Promise<void> 
     s.dataset.p = p;
     sellos.append(s);
   });
-  const numero = el("p", "num-etapa mono", e.n === 9 ? "Método" : `Etapa ${num(e.n)} / 08`);
+  const numero = el("p", "num-etapa mono", e.n === 9 ? textos.metodo : `${textos.etapa} ${num(e.n)} / 08`);
   numero.prepend(icono(e.icono));
   capa.append(numero, titulo1(e.titulo));
   if (e.n <= 8) { capa.dataset.num = num(e.n); capa.append(traza(e.n)); }
@@ -73,12 +73,12 @@ export async function montarSeccion(raiz: HTMLElement, e: Etapa): Promise<void> 
   cab.append(capa);
 
   const cifras = el("section", "cifras");
-  cifras.setAttribute("aria-label", "Cifras clave");
+  cifras.setAttribute("aria-label", textos.cifrasClave);
   const cuerpo = el("section", "cuerpo");
   sec.append(cab, cifras, cuerpo);
 
   const pie = el("nav", "pie");
-  pie.setAttribute("aria-label", "Etapas vecinas");
+  pie.setAttribute("aria-label", textos.etapasVecinas);
   const i = ETAPAS.findIndex((x) => x.n === e.n);
   if (i > 0) pie.append(enlacePie(ETAPAS[i - 1], "anterior"));
   if (i >= 0 && i < ETAPAS.length - 1) pie.append(enlacePie(ETAPAS[i + 1], "siguiente"));

@@ -15,6 +15,10 @@ import { entrar, salir, tomarNodo } from "./plantilla/transiciones";
 import { montarPortada } from "./portada";
 import { montarProyecto } from "./proyecto";
 import { leerRuta, type Ruta } from "./rutas";
+import { textos } from "./textos";
+import { idioma } from "./idioma";
+
+document.documentElement.lang = idioma();
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 const nav = montarNavegacion(app);
@@ -45,7 +49,7 @@ async function mostrar() {
   else if (r.tipo === "proyecto") await montarProyecto(vista, () => mio === turno);
   else limpiar = montarPortada(vista);
   if (mio !== turno) return;
-  document.title = e ? `${e.titulo} · SIDPA` : r.tipo === "proyecto" ? "Sobre el Proyecto · SIDPA" : "SIDPA · Detección y priorización de anomalías";
+  document.title = e ? `${e.titulo} · SIDPA` : r.tipo === "proyecto" ? `${textos.sobre} · SIDPA` : textos.tituloPagina;
   entrar(vista, de, r);
   (vista.querySelector("h1") as HTMLElement | null)?.focus?.({ preventScroll: true });
 }

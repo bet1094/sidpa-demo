@@ -93,3 +93,11 @@ body[data-vista="inicio"] .riel { opacity: 0; pointer-events: none; }
   .pie-enlace.siguiente { grid-column: 1; }
   .seccion { padding-bottom: 6rem; }
 }
+
+/* Selector de idioma ES | EN */
+.selector-idioma { display: flex; gap: 2px; margin-left: 1.2rem; padding: 2px; border: 1px solid rgba(169,193,210,.35); border-radius: 4px; font-family: var(--f-figtree); }
+.selector-idioma a { padding: .2rem .55rem; border-radius: 3px; font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: #A9C1D2; text-decoration: none; }
+.selector-idioma a:hover { color: #EAF4FB; }
+.selector-idioma a[aria-current] { background: #5FD0FF; color: #04121F; }
+.selector-idioma a:focus-visible { outline: 2px solid #EAF4FB; outline-offset: 2px; }
+.barra-sup .barra-enlaces { margin-left: auto; }
