@@ -25,7 +25,10 @@ export async function montarProyecto(raiz: HTMLElement, vigente: () => boolean =
     h("div", { class: "cabecera-texto" },
       h("p", { class: "num-etapa mono" }, "Trabajo Fin de Máster"),
       titulo1("Sobre el Proyecto"),
-      h("p", { class: "conclusion" }, "SIDPA es un sistema que detecta unidades anómalas en la fabricación de semiconductores, explica qué sensores las delatan y ordena el trabajo de inspección.")));
+      h("p", { class: "conclusion" }, "SIDPA es un sistema que detecta unidades anómalas en la fabricación de semiconductores, explica qué sensores las delatan y ordena el trabajo de inspección."),
+      h("div", { class: "botones-perfil" },
+        h("a", { class: "boton-perfil secundario", href: tfm.github, target: "_blank", rel: "noopener noreferrer" }, "GitHub"),
+        h("a", { class: "boton-perfil", href: tfm.linkedin, target: "_blank", rel: "noopener noreferrer" }, "LinkedIn"))));
   const bloque = (ic: NombreIcono, titulo: string, ...hijos: (Node | string)[]) => h("section", { class: "tarjeta proyecto-bloque" }, h("h2", {}, icono(ic), enTitulo(titulo)), ...hijos);
   const cuerpo = h("div", { class: "cuerpo proyecto" },
     bloque("fabrica", "El problema",

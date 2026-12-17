@@ -31,4 +31,6 @@ export const tfm = {
   convocatoria: "Convocatoria 2025-2026",
   autora: "Betzabeth Querales",
   tutor: "Gabriel Marín",
+  github: "https://github.com/bet1094",
+  linkedin: "https://www.linkedin.com/in/betzabeth-querales",
 };

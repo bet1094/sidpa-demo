@@ -202,3 +202,12 @@
   .kpi-icono, .kpi-icono svg, .kpi-icono svg *, .kpi-barra i { animation: none !important; }
   .kpi:hover { transform: none; }
 }
+
+/* Botones al perfil de la autora (Sobre el Proyecto) */
+.botones-perfil { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.boton-perfil { display: inline-flex; align-items: center; justify-content: center; min-width: 9.5rem; padding: .8rem 1.4rem; border-radius: 4px;
+  font-family: "Figtree", var(--f-texto, system-ui), sans-serif; font-weight: 700; font-size: 1rem; text-decoration: none;
+  background: #5FD0FF; color: #04121F; border: 1.5px solid #5FD0FF; transition: transform .15s, box-shadow .15s; }
+.boton-perfil.secundario { background: transparent; color: #EAF4FB; border-color: rgba(234,244,251,.55); }
+.boton-perfil:hover, .boton-perfil:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(95,208,255,.3); outline: none; }
+.boton-perfil:focus-visible { outline: 2px solid #EAF4FB; outline-offset: 3px; }
