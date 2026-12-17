@@ -19,13 +19,14 @@ describe("portada · créditos del TFM", () => {
     expect(logo.getAttribute("alt")).toBe("Universidad Internacional de Valencia");
     expect(logo.getAttribute("src")).toContain("media/logo-viu-claro.webp");
   });
-  it("lleva un emblema junto al título SIDPA, decorativo para lectores de pantalla", async () => {
+  it("el título es solo el texto SIDPA (sin símbolo), con su bajada y un único botón al recorrido", async () => {
     const { montarPortada } = await import("./index");
     const raiz = document.createElement("div");
     montarPortada(raiz);
-    const em = raiz.querySelector(".portada-marca .emblema")!;
-    expect(em.getAttribute("aria-hidden")).toBe("true");
-    expect(em.querySelector("svg")).not.toBeNull();
+    expect(raiz.querySelector(".portada-titular h1")?.textContent).toBe("SIDPA");
+    expect(raiz.querySelector(".emblema")).toBeNull();
+    const botones = [...raiz.querySelectorAll<HTMLAnchorElement>(".portada-titular a.boton")];
+    expect(botones.map((b) => [b.textContent, b.getAttribute("href")])).toEqual([["Ver el recorrido", "#/etapa/1"]]);
   });
 });
 

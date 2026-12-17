@@ -1,4 +1,5 @@
 import type { Procedencia } from "./datos";
+import { tr } from "./idioma";
 
 export const SELLOS: Record<Procedencia, string> = {
   recalculado: "Recalculado sobre SECOM",
@@ -18,7 +19,8 @@ export const textos = {
   metodologia: "Metodología y notas",
   errorDatos: "No se pudieron cargar los datos de esta sección. Recarga la página para intentarlo de nuevo.",
   cargando: "Cargando…",
-  pistaPortada: "Pulsa una estación de la línea para entrar en su página",
+  pistaPortada: tr("o pulsa una estación de la línea", "or click any station on the line"),
+  verRecorrido: tr("Ver el recorrido", "See the walkthrough"),
   listaEtapas: "Etapas del recorrido",
   metodo: "Método",
 };

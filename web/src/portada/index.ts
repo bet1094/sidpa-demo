@@ -1,14 +1,8 @@
 // Portada (#/): la fábrica viva y pulsable (imagen + capas HTML/SVG, sin WebGL), titular y créditos del TFM.
 import { h } from "../graficos/comunes";
 import { textos, tfm } from "../textos";
-import { emblema } from "./emblema";
 import { montarFabrica } from "./fabrica";
 
-function marcaEmblema() {
-  const s = h("span", { class: "emblema", "aria-hidden": "true" });
-  s.innerHTML = emblema(); // SVG propio, sin datos externos
-  return s;
-}
 
 export function montarPortada(raiz: HTMLElement): () => void {
   const escenario = h("div", { class: "portada-escenario" });
@@ -18,11 +12,11 @@ export function montarPortada(raiz: HTMLElement): () => void {
     h("div", { class: "portada-velo", "aria-hidden": "true" }),
     escenario,
     h("header", { class: "portada-titular" },
-      h("div", { class: "portada-marca" },
-        marcaEmblema(),
-        h("h1", { class: "titulo", tabindex: "-1" }, textos.marca)),
+      h("h1", { class: "titulo", tabindex: "-1" }, textos.marca),
       h("p", { class: "portada-sub" }, textos.subtitulo),
-      h("p", { class: "portada-pista mono" }, textos.pistaPortada)),
+      h("div", { class: "portada-accion" },
+        h("a", { class: "boton", href: "#/etapa/1" }, textos.verRecorrido),
+        h("span", { class: "portada-pista" }, textos.pistaPortada))),
     h("footer", { class: "portada-creditos" },
       h("img", { src: `${import.meta.env.BASE_URL}media/logo-viu-claro.webp`, alt: tfm.universidad, width: "301", height: "120" }),
       h("div", { class: "creditos-texto" },

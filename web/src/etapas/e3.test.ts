@@ -35,7 +35,7 @@ describe("etapa 3 · Exploración", () => {
     vi.resetModules();
     const { ETAPAS } = await import("../etapas");
     const c = await ETAPAS[2].cifras();
-    expect(c[2].valor).toBe("99 de 190"); // 99 en ruido + 91 en el grupo
+    expect(c[1].valor).toBe("99 de 190"); // 99 en ruido + 91 en el grupo
     vi.doUnmock("../datos");
   });
 });

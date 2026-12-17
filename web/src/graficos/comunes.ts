@@ -22,9 +22,10 @@ export function sello(p: Procedencia) {
 }
 
 /** Tarjeta de cristal con título, subtítulo opcional y sello. */
-export function tarjeta(titulo: string, opciones: { sub?: string; sello?: Procedencia; ancho?: "completo" | "mitad" | "tercio" | "dos-tercios"; icono?: NombreIcono } = {}, ...hijos: Node[]) {
+export function tarjeta(titulo: string, opciones: { sub?: string; sello?: Procedencia; ancho?: "completo" | "mitad" | "tercio" | "dos-tercios"; icono?: NombreIcono; emoji?: string } = {}, ...hijos: Node[]) {
   const h3 = h("h3", {}, enTitulo(titulo));
   if (opciones.icono) h3.prepend(icono(opciones.icono));
+  if (opciones.emoji) h3.prepend(h("span", { class: "emoji-titulo", "aria-hidden": "true" }, opciones.emoji));
   const cab = h("header", { class: "tarjeta-cab" }, h3, opciones.sello ? sello(opciones.sello) : null);
   return h("section", { class: `tarjeta ${opciones.ancho ?? "completo"}` }, cab,
     opciones.sub ? h("p", { class: "tarjeta-sub" }, opciones.sub) : null, ...hijos);
@@ -32,9 +33,9 @@ export function tarjeta(titulo: string, opciones: { sub?: string; sello?: Proced
 
 export function rejilla(...hijos: Node[]) { return h("div", { class: "rejilla" }, ...hijos); }
 
-/** Fila de lectura rápida: cifra grande + explicación. `alerta` marca la cifra en naranja. */
-export function lectura(items: { valor: string; texto: string; alerta?: boolean; icono?: NombreIcono }[]) {
-  return h("div", { class: "lectura" }, ...items.map((i) => pintarKpi({ valor: i.valor, etiqueta: i.texto, icono: i.icono, alerta: i.alerta }, "lectura")));
+/** Fila de lectura rápida: cifra grande + explicación. `alerta` marca el hallazgo en celeste. */
+export function lectura(items: { valor: string; texto: string; alerta?: boolean; icono?: NombreIcono; emoji?: string; detalle?: string }[]) {
+  return h("div", { class: "lectura" }, ...items.map((i) => pintarKpi({ ...i, etiqueta: i.texto }, "lectura")));
 }
 
 export function nota(html: string) {
@@ -108,10 +109,10 @@ export function grafEmbudo(etapas: { etiqueta: string; valor: number }[], conten
 export function grafHistograma(conteos: number[], bordes: number[], o: { umbral?: number; etiquetaX: string; contenedor?: HTMLElement; log?: boolean }) {
   const datos = conteos.map((c, i) => ({ x1: bordes[i], x2: bordes[i + 1], c }));
   const marcas: Plot.Markish[] = [
-    Plot.rectY(datos, { x1: "x1", x2: "x2", y: "c", fill: (d: { x1: number }) => (o.umbral !== undefined && d.x1 >= o.umbral ? "#F2A14C" : C.serie), insetLeft: 1, insetRight: 1 }),
+    Plot.rectY(datos, { x1: "x1", x2: "x2", y: "c", fill: (d: { x1: number }) => (o.umbral !== undefined && d.x1 >= o.umbral ? C.serie : C.secundario), insetLeft: 1, insetRight: 1 }),
     Plot.tip(datos, Plot.pointerX({ x1: "x1", x2: "x2", y: "c", title: (d: { x1: number; x2: number; c: number }) => `${dec(d.x1, 2)} – ${dec(d.x2, 2)}\n${entero(d.c)}` })),
   ];
-  if (o.umbral !== undefined) marcas.push(Plot.ruleX([o.umbral], { stroke: "#F2A14C", strokeDasharray: "3,3" }));
+  if (o.umbral !== undefined) marcas.push(Plot.ruleX([o.umbral], { stroke: "#5FD0FF", strokeDasharray: "3,3" }));
   return Plot.plot({
     ...basePlot, width: ancho(o.contenedor), height: 280,
     x: { ...basePlot.x, label: o.etiquetaX },

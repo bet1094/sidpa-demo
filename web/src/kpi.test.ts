@@ -65,3 +65,27 @@ describe("pintarKpi", () => {
     expect(el.querySelector(".kpi-icono")!.getAttribute("data-icono")).toBe("comparacion");
   });
 });
+
+describe("tarjetas con emoji para leer en 5 segundos", () => {
+  it("con emoji: lo pone junto a la cifra, sin icono animado, y añade la línea técnica en gris", async () => {
+    const { pintarKpi } = await import("./kpi");
+    const c = pintarKpi({ valor: "28", etiqueta: "sensores descartados", emoji: "📡", detalle: "más del 50 % ausente" }, "lectura");
+    const e = c.querySelector(".kpi-emoji")!;
+    expect(e.textContent).toBe("📡");
+    expect(e.getAttribute("aria-hidden")).toBe("true");
+    expect(c.querySelector("svg")).toBeNull();
+    expect(c.querySelector(".kpi-detalle")?.textContent).toBe("más del 50 % ausente");
+    expect(c.firstElementChild).toBe(e);
+  });
+  it("lo destacado se marca con la clase destacada (celeste), nunca con alerta naranja", async () => {
+    const { pintarKpi } = await import("./kpi");
+    const c = pintarKpi({ valor: "13 de 104", etiqueta: "x", emoji: "⚠️", alerta: true }, "lectura");
+    expect(c.classList.contains("destacada")).toBe(true);
+    expect(c.classList.contains("alerta")).toBe(false);
+  });
+  it("la barra de porcentaje también entiende el formato inglés", async () => {
+    const { medidor } = await import("./kpi");
+    expect(medidor("8.5%")).toBeCloseTo(0.085);
+    expect(medidor("32 %")).toBeCloseTo(0.32);
+  });
+});

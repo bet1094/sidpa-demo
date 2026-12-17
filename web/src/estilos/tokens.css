@@ -1,13 +1,15 @@
 :root {
   --ink: #0E2238; --navy: #1F4068; --navy-deep: #16263A; --navy-soft: #8DA2BE;
   --steel-bg: #F1F3F6; --rule: #E1E6EC; --muted: #5F6B7A; --baseline: #A3ADB9;
-  --orange: #E8590C; --orange-mid: #F59F4A; --orange-pale: #FBD5A8; --green: #2B8A5E;
-  --luz: #7FD8FF;
-  --fondo: #070F1A;
-  --texto: #E8EEF6; --texto-suave: #9FB0C6;
+  --orange: #5FD0FF; --orange-mid: #5FD0FF; --orange-pale: #A9C1D2; --green: #2B8A5E;
+  --luz: #5FD0FF; --secundario: #2C587A;
+  --fondo: #071626;
+  --texto: #EAF4FB; --texto-suave: #A9C1D2;
   --cristal: rgba(14, 34, 56, 0.55); --borde-cristal: rgba(127, 216, 255, 0.16);
-  --f-titulo: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
-  --f-texto: "Inter", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --f-titulo: "Newsreader", Georgia, serif;
+  --f-texto: "Figtree", system-ui, sans-serif;
+  --f-mono: "Figtree", system-ui, sans-serif;
+  --f-marca: "Newsreader", Georgia, serif;
+  --f-figtree: "Figtree", system-ui, sans-serif;
   --r: 16px;
 }

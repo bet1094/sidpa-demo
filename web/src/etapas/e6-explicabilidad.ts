@@ -7,7 +7,7 @@ import { consultaUnidad } from "./e5-puntuacion";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const ancho = (el: HTMLElement) => Math.max(300, Math.min(920, el.clientWidth - 8 || 560));
-const POS = "#F2A14C", NEG = "#7FD8FF";
+const POS = "#5FD0FF", NEG = "#2C587A";
 
 function importancia(imp: any[], top: number, el: HTMLElement) {
   const d = imp.slice(0, top);

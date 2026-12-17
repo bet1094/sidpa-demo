@@ -84,11 +84,11 @@ export async function render(el: HTMLElement): Promise<void> {
       y: { ...basePlot.y, label: "Coste total (unidades de coste)" },
       marks: [
         Plot.line(curva, { x: "frac", y: "coste", stroke: C.serie, strokeWidth: 2 }),
-        Plot.ruleX([optimo.frac], { stroke: "#F2A14C", strokeOpacity: 0.55, strokeDasharray: "4 3" }),
-        Plot.dot([optimo], { x: "frac", y: "coste", r: 6, fill: "#F2A14C", stroke: C.superficie, strokeWidth: 2 }),
+        Plot.ruleX([optimo.frac], { stroke: "#5FD0FF", strokeOpacity: 0.55, strokeDasharray: "4 3" }),
+        Plot.dot([optimo], { x: "frac", y: "coste", r: 6, fill: "#5FD0FF", stroke: C.superficie, strokeWidth: 2 }),
         // Arriba del todo, junto a la línea vertical: nunca encima de la curva.
         Plot.text([optimo], { x: "frac", frameAnchor: "top", text: () => `Óptimo: ${pct(optimo.frac, 1)}`, ...etiquetaOptimo(optimo.frac),
-          dy: 6, fill: "#F2A14C", stroke: C.superficie, strokeWidth: 5, paintOrder: "stroke", fontSize: 14, fontWeight: 600 }),
+          dy: 6, fill: "#5FD0FF", stroke: C.superficie, strokeWidth: 5, paintOrder: "stroke", fontSize: 14, fontWeight: 600 }),
         Plot.tip(curva, Plot.pointerX({ x: "frac", y: "coste", title: (d: any) => `Inspeccionado ${pct(d.frac, 1)}\nCoste ${entero(d.coste)}\nDetectadas ${entero(d.detectadas)}` })),
       ],
     }));

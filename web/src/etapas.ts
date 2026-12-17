@@ -2,10 +2,11 @@ import type { NombreIcono } from "./iconos";
 // Registro de las 8 etapas y de Método: metadatos, cifras clave de cabecera y contenido.
 import { cargar, type FilaMetodo, type Procedencia } from "./datos";
 import { dec, entero, pct } from "./formato";
+import { tr } from "./idioma";
 import type { Ruta } from "./rutas";
 
 /** Cifra clave de la cabecera. `icono` fija el icono a mano; si falta, se elige por lo que dice la etiqueta. */
-export interface Cifra { valor: string; etiqueta: string; icono?: NombreIcono }
+export interface Cifra { valor: string; etiqueta: string; icono?: NombreIcono; emoji?: string; detalle?: string; alerta?: boolean }
 export interface Etapa {
   n: number;                    // 1–8; 9 = Método
   slug: string;
@@ -43,62 +44,93 @@ export const ETAPAS: Etapa[] = [
     render: contenido(() => import("./etapas/e1-vision")),
   },
   {
-    n: 2, slug: "calidad", icono: "calidad", titulo: "Calidad", fondo: "fondo-2", procedencias: ["recalculado"],
-    conclusion: "Antes de modelar hay que depurar: solo se quedan los sensores fiables, variables y no redundantes.",
+    n: 2, slug: "calidad", icono: "calidad", titulo: tr("Calidad", "Quality"), fondo: "fondo-2", procedencias: ["recalculado"],
+    conclusion: tr("Antes de buscar fallos hay que limpiar los datos: solo se quedan los sensores que aportan información.",
+      "Before looking for faults, the data must be cleaned: only the sensors that carry useful information stay."),
     async cifras() {
       const c = await d("calidad");
-      const e = c.datos.auditoria.embudo;
+      const a = c.datos.auditoria, e = a.embudo;
       return [
-        { valor: `${entero(e.iniciales)} → ${entero(e.finales)}`, etiqueta: "sensores tras la depuración" },
-        { valor: entero(c.datos.auditoria.ausencias.sensores_criticos), etiqueta: "con exceso de ausencias" },
-        { valor: entero(c.datos.auditoria.redundancia.pares_altos), etiqueta: "pares de sensores redundantes" },
+        { emoji: "🎛️", alerta: true, valor: `${entero(e.iniciales)} → ${entero(e.finales)}`,
+          etiqueta: tr("sensores que aportan información", "sensors that carry useful information"),
+          detalle: tr("el resto estaba vacío, no cambiaba o repetía a otro", "the rest were empty, never changed or duplicated another") },
+        { emoji: "📡", valor: entero(a.ausencias.sensores_criticos),
+          etiqueta: tr("sensores descartados: les faltaba más de la mitad de los datos", "sensors dropped: over half their readings were missing"),
+          detalle: tr(`más del ${pct(a.ausencias.umbral, 0)} de lecturas ausentes`, `over ${pct(a.ausencias.umbral, 0)} missing readings`) },
+        { emoji: "👯", valor: entero(a.redundancia.pares_altos),
+          etiqueta: tr("parejas de sensores que medían casi lo mismo", "sensor pairs that recorded almost the same thing"),
+          detalle: tr(`correlación |r| > ${dec(a.redundancia.umbral, 2)}`, `correlation |r| > ${dec(a.redundancia.umbral, 2)}`) },
       ];
     },
     render: contenido(() => import("./etapas/e2-calidad")),
   },
   {
-    n: 3, slug: "exploracion", icono: "exploracion", titulo: "Exploración", fondo: "fondo-3",
+    n: 3, slug: "exploracion", icono: "exploracion", titulo: tr("Exploración", "Exploration"), fondo: "fondo-3",
     procedencias: ["recalculado", "historico", "anadida"],
-    conclusion: "Las anomalías no forman grupos propios: se mezclan con las unidades normales.",
+    conclusion: tr("Las unidades defectuosas no forman un grupo aparte: se mezclan con las correctas.",
+      "Defective units do not form a group of their own: they blend in with the good ones."),
     async cifras() {
       const x = await d("exploracion");
       const v = x.pca2.varianza as number[];
       const t = x.dbscan.tabla;
       const totalAnom = t.ruido.anomala + t.grupo.anomala;
+      const grupos = entero(x.dbscan.grupos);
       return [
-        { valor: pct(v[0] + v[1], 1), etiqueta: "de varianza en dos componentes" },
-        { valor: entero(x.dbscan.grupos), etiqueta: "grupo encontrado por DBSCAN" },
-        { valor: `${entero(t.ruido.anomala)} de ${entero(totalAnom)}`, etiqueta: "anomalías aisladas como ruido" },
+        { emoji: "🔍", alerta: true, valor: x.dbscan.grupos === 1 ? tr("1 grupo", "1 group") : tr(`${grupos} grupos`, `${grupos} groups`),
+          etiqueta: tr("en el mapa: las defectuosas se mezclan con las correctas", "on the map: defective units blend in with good ones"),
+          detalle: tr("agrupamiento por densidad (DBSCAN)", "density clustering (DBSCAN)") },
+        { emoji: "⚠️", valor: tr(`${entero(t.ruido.anomala)} de ${entero(totalAnom)}`, `${entero(t.ruido.anomala)} of ${entero(totalAnom)}`),
+          etiqueta: tr(`defectuosas quedan sueltas; las otras ${entero(t.grupo.anomala)} se esconden entre las correctas`,
+            `defective units stand apart; the other ${entero(t.grupo.anomala)} hide among good ones`),
+          detalle: tr("aisladas como «ruido» por DBSCAN", "isolated as “noise” by DBSCAN") },
+        { emoji: "🗺️", valor: entero(x.anomalia.length),
+          etiqueta: tr("unidades dibujadas en un mapa: cada punto es una unidad", "units drawn on a map: each dot is one unit"),
+          detalle: tr(`2 ejes (PCA) que resumen el ${pct(v[0] + v[1], 1)} de la variación`, `2 axes (PCA) summarising ${pct(v[0] + v[1], 1)} of the variation`) },
       ];
     },
     render: contenido(() => import("./etapas/e3-exploracion")),
   },
   {
-    n: 4, slug: "comparacion", icono: "comparacion", titulo: "Detección · Comparación", fondo: "fondo-4",
+    n: 4, slug: "comparacion", icono: "comparacion", titulo: tr("Detección · Comparación", "Detection · Comparison"), fondo: "fondo-4",
     procedencias: ["recalculado", "historico"],
-    conclusion: "Cuatro detectores no supervisados compiten en validación cruzada a la prevalencia real.",
+    conclusion: tr("Se probaron cuatro modelos que buscan lo raro; Isolation Forest fue el que mejor ordenó las defectuosas.",
+      "Four models that look for the unusual were tested; Isolation Forest ranked defective units best."),
     async cifras() {
       const det = await d("deteccion");
       const m = motorDe(det);
       return [
-        { valor: entero(det.datos.resumen.length), etiqueta: "detectores comparados" },
-        { valor: dec(m.pr_m, 3), etiqueta: `PR-AUC de ${m.modelo}` },
-        { valor: `${dec(m.pr_m / det.datos.linea_base_pr_auc, 1)} ×`, etiqueta: "la línea base del azar" },
+        { emoji: "🥇", alerta: true, valor: m.modelo,
+          etiqueta: tr("el modelo que mejor ordenó las defectuosas: es el que usa SIDPA", "the model that ranked defective units best: SIDPA uses it"),
+          detalle: tr(`PR-AUC ${dec(m.pr_m, 3)}, media de ${m.n} pruebas`, `PR-AUC ${dec(m.pr_m, 3)}, average of ${m.n} runs`) },
+        { emoji: "🎯", valor: `${dec(m.pr_m / det.datos.linea_base_pr_auc, 1)} ×`,
+          etiqueta: tr("mejor que una lista hecha al azar", "better than a random list"),
+          detalle: tr(`PR-AUC frente al ${dec(det.datos.linea_base_pr_auc, 3)} del azar`, `PR-AUC against ${dec(det.datos.linea_base_pr_auc, 3)} for chance`) },
+        { emoji: "🏁", valor: entero(det.datos.resumen.length),
+          etiqueta: tr("modelos probados para encontrar lo raro", "models tested to find the unusual"),
+          detalle: tr("validación cruzada 5 × 3, sin usar las etiquetas", "5 × 3 cross-validation, without using labels") },
       ];
     },
     render: contenido(() => import("./etapas/e4-comparacion")),
   },
   {
-    n: 5, slug: "puntuacion", icono: "puntuacion", titulo: "Detección · Puntuación", fondo: "fondo-5", procedencias: ["recalculado"],
-    conclusion: "El motor asigna a cada unidad una puntuación de anomalía y las ordena de más a menos sospechosa.",
+    n: 5, slug: "puntuacion", icono: "puntuacion", titulo: tr("Detección · Puntuación", "Detection · Scoring"), fondo: "fondo-5", procedencias: ["recalculado"],
+    conclusion: tr("Cada unidad recibe una nota de rareza y la lista se ordena de la más rara a la más normal.",
+      "Each unit gets an unusualness score and the list is sorted from most to least unusual."),
     async cifras() {
-      const det = await d("deteccion");
-      const u = await d<J>("unidades");
-      const top = u.score[u.orden[0]];
+      const [det, u, p] = await Promise.all([d("deteccion"), d<J>("unidades"), d("priorizacion")]);
+      const i = u.orden[0];
+      const fallo = u.anomalia[i] === 1;
       return [
-        { valor: det.datos.motor, etiqueta: "motor de puntuación" },
-        { valor: entero(u.id.length), etiqueta: "unidades puntuadas" },
-        { valor: dec(top, 4), etiqueta: "puntuación más alta" },
+        { emoji: "🥇", alerta: true, valor: tr(`Unidad ${u.id[i]}`, `Unit ${u.id[i]}`),
+          etiqueta: fallo ? tr("la primera de la lista, y de verdad era defectuosa", "first on the list, and it really was defective")
+            : tr("la primera de la lista: la más fuera de lo común", "first on the list: the most unusual"),
+          detalle: tr(`nota de rareza ${dec(u.score[i], 3)}, la más alta`, `unusualness score ${dec(u.score[i], 3)}, the highest`) },
+        { emoji: "🌡️", valor: entero(u.id.length),
+          etiqueta: tr("unidades con su nota de rareza, de la más rara a la más normal", "units with an unusualness score, from most to least unusual"),
+          detalle: tr(`calculada por ${det.datos.motor}`, `computed by ${det.datos.motor}`) },
+        { emoji: "🚦", valor: tr(`${p.datos.niveles.length} niveles`, `${p.datos.niveles.length} levels`),
+          etiqueta: tr("Crítico, Alto, Vigilancia y Normal: por dónde empezar a revisar", "Critical, High, Watch and Normal: where to start inspecting"),
+          detalle: tr("se detallan en Priorización", "detailed in Prioritisation") },
       ];
     },
     render: contenido(() => import("./etapas/e5-puntuacion")),
