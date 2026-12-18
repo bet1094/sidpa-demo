@@ -75,15 +75,6 @@ streamlit run app.py
 La aplicación se abre en <http://localhost:8501>. Los artefactos del modelo ya vienen en `models/`,
 así que arranca en segundos sin entrenar nada.
 
-## 🔗 Compartir la demo sin instalar nada (Streamlit Community Cloud)
-
-1. Sube esta carpeta a un repositorio de GitHub (incluidas `data/` y `models/`).
-2. Entra en <https://share.streamlit.io> con tu cuenta de GitHub y pulsa **Create app**.
-3. Elige el repositorio, la rama `main` y el fichero principal `app.py`.
-4. En **Advanced settings**, selecciona Python 3.13.
-5. Pulsa **Deploy**. Obtendrás una URL pública `https://<nombre>.streamlit.app` que cualquiera puede
-   abrir desde el navegador.
-
 ## 🧠 Reproducir los artefactos
 
 ```bash
