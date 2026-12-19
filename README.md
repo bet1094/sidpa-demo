@@ -43,9 +43,11 @@ primera vez hay que activar Pages en el repositorio: *Settings → Pages → Sou
 
 | Página | Contenido |
 |---|---|
+| Inicio | Las 1.567 unidades de SECOM recorren una cinta 3D por las 8 etapas; cada una toma el color de su nivel de prioridad |
 | Visión general | Unidades, sensores 590 → 265, prevalencia, PR-AUC y ROC-AUC, cola de inspección, curva de ganancia, distribución de prioridades |
-| Calidad de datos | Valores ausentes, sensores constantes, redundancia, embudo de reducción, estado de cada sensor con filtros |
-| Detección | Comparativa de los 4 detectores, puntuaciones, ranking filtrable, consulta individual |
+| Calidad de datos | Valores ausentes, sensores constantes, redundancia, embudo de reducción, estado de cada sensor con filtros; pestaña Exploración (PCA, DBSCAN, Fuzzy C-Means) |
+| Detección | Comparativa de los 4 detectores |
+| Puntuación | Puntuaciones del detector elegido, ranking filtrable, consulta individual |
 | Explicabilidad | SHAP global, SHAP local de cualquier unidad, caso de la unidad 634, informe de inspección |
 | Priorización | Niveles Crítico, Alto, Vigilancia y Normal; anomalías por nivel; descarga de listas |
 | Simulador | % de unidades a inspeccionar, anomalías recuperadas, comparación con 1.000 selecciones aleatorias, análisis de coste |
@@ -78,7 +80,9 @@ así que arranca en segundos sin entrenar nada.
 ## 🧠 Reproducir los artefactos
 
 ```bash
-# 1) Cifras de referencia leídas del notebook original (solo lectura)
+# 1) Cifras de referencia leídas del notebook original (solo lectura).
+#    SIDPA.ipynb no está en este repositorio: su extracto ya está en
+#    models/referencia_notebook.json (con el SHA-256 del notebook), y es lo que usan las pruebas.
 python scripts/extract_notebook_reference.py "ruta/a/SIDPA.ipynb"
 
 # 2) Auditoría, validación cruzada 5x3, puntuación out-of-fold, modelo final y SHAP
@@ -98,6 +102,7 @@ pytest -q
 * `tests/test_engine.py`: datos, auditoría, pipeline, priorización y SHAP frente a las cifras del notebook.
 * `tests/test_fidelity.py`: cifras clave del TFM (1.567 unidades, 590 → 265 sensores, 104 anomalías,
   6,64 %, Isolation Forest, PR-AUC 0,139, ROC-AUC 0,578, 32 % al 20 %, unidad 634) y tabla de fidelidad completa.
+* `tests/test_export_web.py`: los JSON que exporta `scripts/export_web.py` para la web: archivos completos, cifras del TFM, procedencia de cada bloque y sin rutas locales.
 * `tests/test_app.py`: cada página se ejecuta sin excepciones y los controles (sliders, filtros,
   consulta individual) cambian los resultados.
 
@@ -108,6 +113,7 @@ app.py                     navegación y estilo
 views/                     una página por módulo (solo presentación)
 src/
   config.py                parámetros del notebook
+  exploration.py           PCA, DBSCAN y Fuzzy C-Means (capítulo 5 del TFM)
   data_processing.py       carga de SECOM, auditoría y pipeline de depuración
   anomaly_detection.py     detectores, validación cruzada, puntuación out-of-fold
   explainability.py        SHAP global y local, informe de inspección
@@ -117,6 +123,8 @@ src/
   visualizations.py        figuras Plotly y matriz de unidades (SVG)
   theme.py                 tokens de color, CSS y plantilla Plotly
   ui.py                    componentes (tarjetas, cabeceras, medidor, sellos)
+  vistas/                  pestaña Exploración
+  cinta3d/                 cinta 3D de la página Inicio (Three.js)
 scripts/                   generación de artefactos y capturas
 static/                    imágenes de fondo servidas por Streamlit (sensor, anomalías, planta)
 assets/                    logotipo e icono
@@ -124,7 +132,8 @@ assets/                    logotipo e icono
 models/                    artefactos generados (CSV, NPZ, joblib, JSON)
 data/                      SECOM (UCI)
 tests/                     pruebas
-docs/                      auditoría y sistema de diseño
+docs/                      auditoría del notebook, sistema de diseño y registro de imágenes
+web/                       web estática de GitHub Pages (ver arriba)
 screenshots/               capturas de la aplicación
 ```
 
