@@ -1,16 +1,11 @@
 # Fase 1: auditoría del notebook SIDPA.ipynb
 
-Notebook analizado: `Desktop/TFM/SIDPA.ipynb` (45 celdas, 891 KB, Julio 2026). Abierto **solo en
+Notebook analizado: `SIDPA.ipynb` (45 celdas, 891 KB, Julio 2026). Abierto **solo en
 lectura**; no se ha modificado. SHA-256 registrado en `models/referencia_notebook.json`.
 
-## 1. Archivos de la carpeta del TFM
+## 1. Archivos del TFM
 
-| Archivo | Uso en la demo |
-|---|---|
-| `SIDPA.ipynb` | Fuente única del código y de las cifras de referencia |
-| `TFM_SIDPA_FINAL*.docx`, `Defensa_TFM_SIDPA.pdf/pptx`, guiones y chuletas | Documentación; no contienen datos ni modelos |
-| `DIAGRAMA_SIDPA_corregido.png`, `_MOCKUP_*.png`, `_PREVIEW_*.png` | Imágenes del documento; no se usan |
-| `TESIS DE MI PROFESOR.pdf` | Ajeno al sistema; no se usa |
+La única fuente de código y de cifras de referencia es `SIDPA.ipynb`. El resto de archivos del TFM (memoria y defensa) son documentación y no contienen datos ni modelos.
 
 No hay en la carpeta ningún modelo guardado (`.joblib`, `.pkl`), ni CSV de resultados, ni las
 figuras exportadas: el notebook los escribía en Google Drive (`/content/drive/MyDrive/TFM_SIDPA`).
@@ -18,8 +13,8 @@ figuras exportadas: el notebook los escribía en Google Drive (`/content/drive/M
 ## 2. Datos
 
 * **SECOM** (UCI): `secom.data` (1.567 × 590) y `secom_labels.data` (etiqueta −1/1 y marca temporal).
-* El notebook los descarga de `archive.ics.uci.edu`. Existía una copia local en `Downloads/secom.zip`
-  (idéntica en las dos versiones descargadas), que es la que se incluye en `data/`.
+* El notebook los descarga de `archive.ics.uci.edu`. La copia incluida en `data/` es
+  la misma descarga de UCI.
 * Convención: 1 = anomalía (Fail), 0 = normal (Pass). Periodo 19/07/2008 a 17/10/2008.
 
 ## 3. Transformaciones, modelos y parámetros
@@ -41,7 +36,7 @@ figuras exportadas: el notebook los escribía en Google Drive (`/content/drive/M
 
 | Objeto | Estado | Decisión |
 |---|---|---|
-| Datos SECOM | Disponibles (`Downloads/secom.zip`) | Copiados a `data/` |
+| Datos SECOM | Disponibles (descarga de UCI) | Copiados a `data/` |
 | Cifras impresas en el notebook | Disponibles en las salidas guardadas | Extraídas a `models/referencia_notebook.json` |
 | `evaluacion_detectores.csv` | **No disponible** (caché en Google Drive) | Reconstruido: IF, Mahalanobis y PCA recalculados pliegue a pliegue |
 | Autoencoder (evaluación) | No reproducible bit a bit y requiere TensorFlow | Se muestra la fila histórica del notebook, marcada como tal. Recalculable con `--autoencoder` |
