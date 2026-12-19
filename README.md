@@ -115,10 +115,9 @@ así que arranca en segundos sin entrenar nada.
 ### Artefactos del modelo
 
 ```bash
-# 1) Cifras de referencia leídas del notebook original (solo lectura).
-#    SIDPA.ipynb no está en este repositorio: su extracto ya está en
-#    models/referencia_notebook.json (con el SHA-256 del notebook), y es lo que usan las pruebas.
-python scripts/extract_notebook_reference.py "ruta/a/SIDPA.ipynb"
+# 1) Cifras de referencia leídas del notebook original del TFM (solo lectura).
+#    Regenera models/referencia_notebook.json, que guarda el SHA-256 del notebook.
+python scripts/extract_notebook_reference.py notebooks/SIDPA.ipynb
 
 # 2) Auditoría, validación cruzada 5x3, puntuación out-of-fold, modelo final y SHAP
 python scripts/build_artifacts.py
@@ -127,6 +126,9 @@ python scripts/build_artifacts.py --autoencoder
 ```
 
 Si `data/` está vacía, el script descarga SECOM de UCI igual que el notebook.
+
+Comprobado el 2026-12-19: `extract_notebook_reference.py` sobre `notebooks/SIDPA.ipynb` regenera
+`models/referencia_notebook.json` sin ninguna diferencia en las cifras.
 
 ### Pruebas
 
@@ -174,6 +176,7 @@ primera vez hay que activar Pages en el repositorio: *Settings → Pages → Sou
 ## Archivos
 
 ```
+notebooks/SIDPA.ipynb      notebook original del TFM (Google Colab), fuente de todas las cifras
 app.py                     navegación y estilo
 views/                     una página por módulo (solo presentación)
 src/
