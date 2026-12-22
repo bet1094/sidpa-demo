@@ -50,6 +50,19 @@ revise primero las unidades con más probabilidad de ser defectuosas?
 | Error de reconstrucción PCA | 0,104 ± 0,039 | 0,554 ± 0,062 |
 
 - **Priorización:** el nivel Crítico tiene 32 unidades y 7 son defectuosas (21,9 %, frente al 6,6 % general).
+- **¿La ventaja de Isolation Forest es real?** Comparando pliegue a pliegue (los mismos 15 para todos los
+  detectores, [`scripts/compare_detectors.py`](scripts/compare_detectors.py)):
+
+| Métrica | Frente a | Pliegues que gana IF | Diferencia mediana | Wilcoxon p |
+|---|---|---:|---:|---:|
+| PR-AUC | Mahalanobis | 11 de 15 | +0,025 | 0,012 |
+| PR-AUC | Error PCA | 11 de 15 | +0,029 | 0,005 |
+| ROC-AUC | Mahalanobis | 6 de 15 | −0,023 | 0,60 |
+| ROC-AUC | Error PCA | 8 de 15 | +0,010 | 0,39 |
+
+  En PR-AUC, la métrica con la que se eligió, la ventaja es consistente. En ROC-AUC no hay diferencia.
+  Los pliegues de una validación repetida comparten datos, así que estos valores p son optimistas.
+  El autoencoder no entra porque no tiene resultados por pliegue.
 
 ## Cómo lo hice
 
@@ -193,7 +206,7 @@ src/
   ui.py                    componentes (tarjetas, cabeceras, medidor, sellos)
   vistas/                  pestaña Exploración
   cinta3d/                 cinta 3D de la página Inicio (Three.js)
-scripts/                   generación de artefactos y capturas
+scripts/                   generación de artefactos, capturas y comparación de detectores
 static/                    imágenes de fondo servidas por Streamlit (sensor, anomalías, planta)
 assets/                    logotipo e icono
 .streamlit/config.toml     tema y servido de static/
